@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nanbeige · The Miniature Chinese World</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <div id="intro" class="intro">
+        <div class="intro-card">
+          <p class="seal" data-seal></p>
+          <h1>The Miniature Chinese World</h1>
+          <p class="subtitle">一座会呼吸的案上园林</p>
+          <p class="blurb">
+            Orbit a living Jiangnan garden: flying-eave pavilions, koi water,
+            lantern dusk, and tiny lives going about their day.
+          </p>
+          <button id="enter" type="button">Enter the garden</button>
+        </div>
+      </div>
+
+      <header id="hud" class="hud hidden">
+        <div class="brand">
+          <span class="brand-seal" data-seal></span>
+          <div>
+            <strong>The Miniature Chinese World</strong>
+            <em id="mood-label">Golden hour</em>
+          </div>
+        </div>
+        <div class="controls">
+          <label class="slider">
+            <span>Time</span>
+            <input id="time-slider" type="range" min="0" max="1000" value="560" />
+          </label>
+          <button id="cycle-btn" type="button" class="chip active">Day cycle</button>
+          <button id="sound-btn" type="button" class="chip">Sound</button>
+        </div>
+      </header>
+
+      <nav id="views" class="views hidden" aria-label="Camera views">
+        <button data-view="overview" class="chip active">Overview</button>
+        <button data-view="pavilion" class="chip">Pavilion</button>
+        <button data-view="pond" class="chip">Koi pond</button>
+        <button data-view="bridge" class="chip">Bridge</button>
+        <button data-view="teahouse" class="chip">Tea house</button>
+        <button data-view="nightwalk" class="chip">Lantern walk</button>
+      </nav>
+
+      <aside id="hint" class="hint hidden">
+        Drag to orbit · Scroll to zoom · Right-drag to pan · Click a lantern
+      </aside>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

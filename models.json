@@ -32,7 +32,7 @@
     },
     {
       "id": "astra",
-      "name": "GPT-6.2 Astra",
+      "name": "Astra 6.2",
       "logo": "openai",
       "via": "Codex",
       "src": "astra/index.html",
@@ -52,7 +52,7 @@
     },
     {
       "id": "gemini-helium-xhigh",
-      "name": "Gemini Helium",
+      "name": "Gemini 4 Helium",
       "logo": "gemini",
       "via": "Antigravity",
       "effort": "xhigh",
@@ -60,6 +60,27 @@
       "src": "worlds/gemini-helium-xhigh/index.html",
       "poster": "gallery/posters/gemini-helium-xhigh.jpg",
       "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoYAA8APu1iqU2ppaQiMAgBMB2JZACdMoBOO57rApcoG4v01kLGgAD+Hh7mNmSSvuaAMI89Scoxv/tpHdYxFVIQyhyJ8cUaBzDybQVyhPB+XeV+al3xalZzuRKM7jNHWY8MFynbwFTLVmVwyQrFa3dZd9AAAA=="
+    },
+    {
+      "id": "grok-4-7-xhigh",
+      "name": "Grok 4.7",
+      "logo": "grok",
+      "via": "Grok Build",
+      "effort": "xhigh",
+      "minutes": 21,
+      "src": "worlds/grok-4-7-xhigh/index.html",
+      "poster": "gallery/posters/grok-4-7-xhigh.jpg",
+      "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYAA8APu1iqk2ppaQiMAgBMB2JYgCdMoADY/KxvTIn+m6SwAD+kbIEg7xHQLeoHiY1oPcPRlghUmSeWQpszkTqm2Lb1IcTB242LfHCIgy8KULE1+SKfO4djqB1VnvjTO/4S6vhkHrkQzTjwAA="
+    },
+    {
+      "id": "composer-2-5",
+      "name": "Composer 2.5",
+      "logo": "grok",
+      "via": "Grok Build",
+      "minutes": 3,
+      "src": "worlds/composer-2-5/index.html",
+      "poster": "gallery/posters/composer-2-5.jpg",
+      "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JQBOgBDqu39SXzNX0r9AA/q5rSr8+pUEteLhcvI6e1kOjAt+9WkamluVIJVWCrVzBcsyRibWFX7R3HCIgoNsa58TegAAA"
     },
     {
       "id": "deepseek-v4-1-flash",

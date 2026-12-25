@@ -1,0 +1,25 @@
+{
+  "name": "miniature-chinese-world",
+  "version": "1.0.0",
+  "description": "南北阁 — The Miniature Chinese World, an interactive procedural 3D diorama.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "keywords": [
+    "three.js",
+    "miniature",
+    "chinese-garden"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/noto-serif-sc": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}
