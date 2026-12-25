@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Miniature Chinese World</title>
+<meta name="claude:search" content="An interactive 3D diorama of a classical Chinese garden growing in a porcelain tray on a scholar's table. Orbit, pan and zoom around two pavilions, koi ponds, a moon bridge, boats and dozens of tiny animated residents; change the season and the hour, follow anyone, launch a lantern festival or wake a dragon. Painted in malachite green, azurite blue and vermilion. A penjing, tabletop tilt-shift world, or living miniature.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23a92a1b'/%3E%3Cpath d='M4 13c6 0 9-4 12-8 3 4 6 8 12 8M9 14v12M23 14v12M7 26h18' stroke='%23fbeedd' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/controls/OrbitControls.js": "./vendor/three/OrbitControls.js" } }</script>
+</head>
+<body>
+<canvas id="world" tabindex="0" aria-label="A miniature Chinese garden in 3D. Drag to look around, pinch or scroll to zoom, tap people to meet them."></canvas>
+
+<header><div class="seal"></div><h1>The Miniature Chinese World</h1></header>
+
+<section id="slip" role="status" aria-live="polite">
+  <div id="who"></div><p id="what"></p><button id="go" type="button" hidden>Follow</button>
+  <button id="shut" type="button" aria-label="Close"><svg viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+</section>
+
+<nav id="scroll" aria-label="World controls">
+  <div id="sheet">
+    <div id="keys">
+      <button type="button" data-season="spring" aria-pressed="true"><b lang="zh">春</b>Spring</button>
+      <button type="button" data-season="summer" aria-pressed="false"><b lang="zh">夏</b>Summer</button>
+      <button type="button" data-season="autumn" aria-pressed="false"><b lang="zh">秋</b>Autumn</button>
+      <button type="button" data-season="winter" aria-pressed="false"><b lang="zh">冬</b>Winter</button>
+      <i></i>
+      <button type="button" id="festival"><b lang="zh">灯</b>Festival</button>
+      <button type="button" id="stroll" aria-pressed="false"><b lang="zh">游</b>Stroll</button>
+      <button type="button" id="sound" aria-pressed="false"><b lang="zh">声</b>Sound</button>
+    </div>
+    <div id="time">
+      <button type="button" id="flow" aria-pressed="true" aria-label="Pause time"><svg viewBox="0 0 18 18"><path class="halt" d="M6 4v10M12 4v10"/><path class="go" d="M6 3.5v11l8-5.5z"/></svg></button>
+      <input id="hour" type="range" min="5" max="29" step="0.05" value="17.2" aria-label="Time of day">
+      <span id="when">Golden hour</span>
+      <button type="button" id="home" aria-label="Return to the opening view"><svg viewBox="0 0 18 18"><path d="M1.5 7.5c4 0 6-2.5 7.5-5 1.5 2.5 3.5 5 7.5 5M4 8.5V15h10V8.5M9 15v-3.5"/></svg></button>
+      <button type="button" id="roll" aria-label="Roll up the controls"><svg viewBox="0 0 18 18"><path d="M3.5 6.5L9 12l5.5-5.5"/></svg></button>
+    </div>
+  </div>
+  <span class="rod l"></span><span class="rod r"></span>
+</nav>
+<button id="unroll" type="button">Unroll controls</button>
+
+<div id="veil"><div class="seal"></div><p id="doing">Grinding the ink</p><div id="bar"><div id="ink"></div></div></div>
+<noscript>This world is drawn with JavaScript and WebGL.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

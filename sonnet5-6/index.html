@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Miniature Chinese World</title>
+<meta name="claude:search" content="An interactive 3D miniature diorama of a traditional Chinese world sitting in a celadon tray on a scholar's desk: pavilions, a pagoda, a water town, koi ponds, bridges, bamboo and karst mountains, with boats, villagers, cranes and a day-night cycle. Orbit, zoom, feed the koi, ride a sampan, follow villagers, launch a lantern festival and hunt for hidden creatures. Procedural three.js tilt-shift world, like a living penjing landscape or a tiny Chinese garden come to life.">
+<meta name="theme-color" content="#0d1113">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#0d1113;--glass:rgba(13,17,19,.74);--paper:#f3ead8;--dim:#b9b2a3;--jade:#7cc7ab;--cinnabar:#c23a2b;--gold:#d9a63c;--line:rgba(243,234,216,.14)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--ink);color:var(--paper);font:15px/1.45 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:none}
+.zh{font-family:"Ma Shan Zheng","STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC",serif;font-weight:400}
+.en{font-family:"Cormorant Garamond",Georgia,serif}
+button{font:inherit;color:inherit}
+body.clean #title,body.clean #topr,body.clean #dock,body.clean #hint{opacity:0;pointer-events:none}
+#title,#topr,#dock{transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Interactive 3D miniature Chinese world"></canvas>
+
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#1d2a2a 0%,#0d1113 70%);transition:opacity 1.2s ease}
+#loader.gone{opacity:0;pointer-events:none}
+#loader .box{text-align:center;padding:24px;max-width:420px}
+#loader .seal{margin:0 auto 18px}
+#loader h1{margin:0;font-size:clamp(44px,11vw,72px);line-height:1.05;letter-spacing:.06em}
+#loader p{margin:6px 0 26px;font-size:21px;color:var(--dim);font-style:italic}
+.track{height:3px;background:var(--line);border-radius:3px;overflow:hidden;width:min(280px,70vw);margin:0 auto}
+#loadBar{height:100%;width:0;background:linear-gradient(90deg,var(--cinnabar),var(--gold));transition:width .4s ease}
+#loadLabel{margin-top:12px;font-size:14px;color:var(--dim)}
+.seal{display:inline-grid;place-items:center;width:46px;height:62px;background:var(--cinnabar);color:#f7e9d6;border-radius:4px;font-size:17px;line-height:1.02;padding:4px 0;box-shadow:inset 0 0 0 2px rgba(255,235,210,.35)}
+.seal span{display:block}
+</style>
+<div id="loader"><div class="box">
+  <div class="seal zh" aria-label="南北阁"><span>南<br>北<br>阁</span></div>
+  <h1 class="zh">微缩中华</h1>
+  <p class="en">The Miniature Chinese World</p>
+  <div class="track"><div id="loadBar"></div></div>
+  <div id="loadLabel">Preparing the desk…</div>
+</div></div>
+
+<style>
+#title{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));display:flex;gap:12px;align-items:center;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+#title h2{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:.04em}
+#title .sub{font-size:clamp(16px,2.6vw,20px);font-style:italic;color:#efe3cc;margin-top:2px}
+#title .seal{width:38px;height:52px;font-size:14px}
+#topr{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--glass);border:1px solid var(--line);cursor:pointer}
+.pill .zh{font-size:20px;color:var(--gold)}
+.pill:focus-visible,.db:focus-visible,#time:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.round{width:44px;justify-content:center;padding:0;font-size:18px}
+</style>
+<header id="title">
+  <div class="seal zh" aria-hidden="true"><span>南<br>北<br>阁</span></div>
+  <div><h2 class="zh">微缩中华</h2><div class="sub en">The Miniature Chinese World</div></div>
+</header>
+<div id="topr">
+  <button class="pill" id="found" aria-label="Discoveries"><span class="zh">觅</span><span id="foundN">0/4</span></button>
+  <button class="pill round" id="bInfo" aria-label="About and help"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+</div>
+
+<style>
+#dock{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(760px,calc(100% - 24px));background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:10px 12px 8px}
+.timeRow{display:flex;align-items:center;gap:12px}
+.tread{display:flex;align-items:baseline;gap:8px;flex:none}
+#shichen{font-size:26px;color:var(--gold);line-height:1}
+#clock{font-variant-numeric:tabular-nums;font-size:15px}
+#shichenEn{font-size:13px;color:var(--dim)}
+#time{flex:1;-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer}
+#time::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#141a35 0%,#1d2550 20%,#e0774a 26%,#f2c98a 32%,#9cc7e0 45%,#a8cde0 60%,#f2b26a 70%,#d8603a 75%,#24264a 82%,#141a35 100%)}
+#time::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#141a35 0%,#1d2550 20%,#e0774a 26%,#f2c98a 32%,#9cc7e0 45%,#a8cde0 60%,#f2b26a 70%,#d8603a 75%,#24264a 82%,#141a35 100%)}
+#time::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--paper);border:3px solid var(--cinnabar);box-shadow:0 1px 6px rgba(0,0,0,.4)}
+#time::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--cinnabar)}
+.presets{display:flex;gap:4px;flex:none}
+.presets button{background:none;border:0;color:var(--dim);font-size:13px;min-height:44px;padding:0 6px;cursor:pointer;border-radius:8px}
+.presets button:hover{color:var(--paper)}
+.btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:2px}
+.db{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;background:none;border:0;border-radius:12px;cursor:pointer;color:var(--paper);font-size:13px;padding:4px 2px}
+.db svg{width:22px;height:22px}
+.db:hover{background:rgba(243,234,216,.07)}
+.db.on{background:rgba(124,199,171,.16);color:var(--jade)}
+@media (max-width:560px){
+  #dock{padding:8px 8px 6px;border-radius:18px}
+  .presets{display:none}
+  #shichenEn{display:none}
+  #title .sub{display:none}
+  #title .seal{display:none}
+  .db{min-height:48px;font-size:13px}
+}
+</style>
+<nav id="dock" aria-label="Controls">
+  <div class="timeRow">
+    <div class="tread"><span id="shichen" class="zh">申时</span><span id="clock">17:00</span><span id="shichenEn">Hour of the Monkey</span></div>
+    <input id="time" type="range" min="0" max="24" step="0.01" value="16.6" aria-label="Time of day">
+    <div class="presets"><button data-time="6.3">Dawn</button><button data-time="12">Noon</button><button data-time="17.3">Dusk</button><button data-time="21.5">Night</button></div>
+  </div>
+  <div class="btns">
+    <button class="db on" id="bPlay" aria-pressed="true"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span id="playLabel">Pause</span></button>
+    <button class="db" id="bTour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/></svg><span>Tour</span></button>
+    <button class="db" id="bRide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3 2 15 2 18 0"/><path d="M7 14a5 4 0 0 1 10 0"/><path d="M2 19c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/></svg><span>Ride</span></button>
+    <button class="db" id="bFollow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6M8 21l4-7 4 7M7 11h10"/></svg><span>Follow</span></button>
+    <button class="db" id="bFest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v3M12 19v3"/><ellipse cx="12" cy="12" rx="6" ry="7"/><path d="M9 5h6M9 19h6M12 5v14"/></svg><span>Festival</span></button>
+    <button class="db" id="bSound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Sound</span></button>
+  </div>
+</nav>
+
+<style>
+#card{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 136px);width:min(360px,calc(100% - 32px));background:rgba(243,234,216,.96);color:#1c1a17;border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#card[hidden]{display:none}
+#cardZh{font-size:30px;line-height:1.05;color:#7a1c12}
+#cardPy{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-style:italic;margin-left:6px}
+#cardDesc{margin:6px 0 10px;font-size:15px}
+.cardBtns{display:flex;gap:8px}
+.cardBtns button{min-height:44px;padding:0 16px;border-radius:22px;border:0;cursor:pointer;font-size:14px}
+#cardFollow{background:#1c1a17;color:var(--paper)}
+#cardClose{background:rgba(28,26,23,.1);color:#1c1a17}
+#toast{position:fixed;z-index:8;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 72px);transform:translate(-50%,-10px);max-width:min(520px,calc(100% - 32px));background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast b{font-family:"Ma Shan Zheng","KaiTi",serif;font-weight:400;color:var(--gold);font-size:20px}
+#hint{position:fixed;z-index:4;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 140px);transform:translateX(-50%);color:#f3ead8;font-size:14px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;transition:opacity 1s;pointer-events:none;width:min(560px,calc(100% - 32px))}
+#hint.show{opacity:.95}
+</style>
+<div id="card" hidden role="dialog" aria-label="Villager">
+  <div><span id="cardZh" class="zh"></span><span id="cardPy"></span></div>
+  <div id="cardDesc"></div>
+  <div class="cardBtns"><button id="cardFollow">Follow</button><button id="cardClose">Close</button></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="hint">Drag to look around · pinch or scroll to zoom · tap the water to feed the koi · tap a villager to say hello</div>
+
+<style>
+#about{position:fixed;z-index:20;inset:0;display:grid;place-items:center;background:rgba(5,8,9,.55);padding:16px}
+#about[hidden]{display:none}
+#about .panel{width:min(520px,100%);max-height:calc(100% - 32px);overflow:auto;background:#f3ead8;color:#1c1a17;border-radius:18px;padding:22px 22px 18px}
+#about h3{margin:0;font-size:34px;line-height:1.05;color:#7a1c12}
+#about .en{font-size:21px;font-style:italic}
+#about p{margin:10px 0;font-size:15px}
+#about ul{list-style:none;padding:0;margin:8px 0 14px}
+#about li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(28,26,23,.1);font-size:15px;color:#6b6457}
+#about li span{font-family:"Ma Shan Zheng","KaiTi",serif;font-size:22px;width:52px;flex:none;color:#b9b2a3}
+#about li.got{color:#1c1a17}
+#about li.got span{color:#c23a2b}
+#about .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;font-size:14px;margin:12px 0}
+#about .how b{font-weight:500}
+#aboutClose{min-height:44px;padding:0 20px;border-radius:22px;border:0;background:#1c1a17;color:#f3ead8;cursor:pointer;font-size:14px}
+#about small{display:block;color:#6b6457;margin-top:10px;font-size:13px}
+</style>
+<div id="about" hidden role="dialog" aria-label="About">
+  <div class="panel">
+    <h3 class="zh">觅 · 南北阁</h3>
+    <div class="en">A tiny world on a scholar's desk</div>
+    <p>Everything here — mountains, roofs, people, water, music — is generated by code. The day turns on its own; dusk lights the lanterns.</p>
+    <div class="how">
+      <div><b>Drag</b> to orbit</div><div><b>Pinch / scroll</b> to zoom</div>
+      <div><b>Two fingers / right-drag</b> to pan</div><div><b>Tap water</b> to feed koi</div>
+      <div><b>Tap a villager</b> to meet them</div><div><b>Tap a boat</b> to ride it</div>
+    </div>
+    <p><b>Discoveries.</b> Four creatures are hiding. Look closely:</p>
+    <ul id="secretList"></ul>
+    <button id="aboutClose">Back to the world</button>
+    <small>Made by 南北阁 with three.js. Keys: Space pauses time, T starts the tour, H hides the controls.</small>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

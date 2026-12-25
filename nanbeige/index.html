@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d1a24" />
+  <title>The Miniature Chinese World · 南北阁</title>
+  <link rel="stylesheet" href="./styles.css" />
+<script type="importmap">{"imports": {"three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/", "three/examples/jsm/": "./vendor/three/addons/"}}</script>
+</head>
+<body>
+  <main id="app" aria-label="Interactive 3D miniature Chinese world">
+    <div id="scene" aria-hidden="true"></div>
+
+    <div class="sky-vignette" aria-hidden="true"></div>
+
+    <header class="brand-panel">
+      <div class="brand-seal" aria-hidden="true">
+        <span>南</span><span>北</span>
+      </div>
+      <div class="brand-copy">
+        <h1>The Miniature Chinese World</h1>
+        <p>The Miniature Chinese World · 南北阁 · 亭</p>
+      </div>
+    </header>
+
+    <aside class="controls" aria-label="World controls">
+      <div class="control-group" title="Mood lighting">
+        <span class="control-label">Mood</span>
+        <div class="segmented" role="group" aria-label="Day or night mood">
+          <button class="control active" data-mood="golden" aria-pressed="true" aria-label="Golden hour mood">
+            <span class="mood-icon" aria-hidden="true">☀</span>
+            <span>Golden hour</span>
+          </button>
+          <button class="control" data-mood="night" aria-pressed="false" aria-label="Night mood">
+            <span class="mood-icon" aria-hidden="true">✦</span>
+            <span>Night</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Atmosphere</span>
+        <button class="control" id="breezeToggle" data-action="breeze" aria-pressed="true" aria-label="Toggle gentle breeze">
+          <span class="control-dot" aria-hidden="true"></span>
+          <span>Breeze</span>
+        </button>
+      </div>
+
+    </aside>
+
+    <div class="hint" id="hint">
+      <span class="hint-icon" aria-hidden="true">✥</span>
+      <span>拖拽旋转 · 滚轮缩放 · 右键平移 · 点击亭阁轻触故事</span>
+    </div>
+
+    <div class="info-card" id="infoCard" aria-live="polite">
+      <button class="info-close" id="infoClose" aria-label="Close story">×</button>
+      <p class="info-eyebrow" id="infoEyebrow">Landmark</p>
+      <h2 id="infoTitle">亭阁</h2>
+      <p id="infoText">静候时光流转，亭中一隅，自有清音。</p>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="loading-seal">
+        <span>南</span><span>北</span>
+      </div>
+      <p>正在雕琢一方微世界</p>
+      <div class="loading-line"><span></span></div>
+    </div>
+
+    <div class="fallback" id="fallback" hidden>
+      <strong>无法进入三维世界</strong>
+      <p>请使用支持 WebGL 的现代浏览器，并通过 <code>npm start</code> 启动本地服务。</p>
+    </div>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
+

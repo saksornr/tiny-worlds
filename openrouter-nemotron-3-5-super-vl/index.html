@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微型中国世界 · The Miniature Chinese World</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/three.module.js",
+    "three/addons/": "./js/"
+  }
+}
+</script>
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+
+  <div id="error"></div>
+
+  <div id="ui">
+    <div class="panel">
+      <h1>微型中国世界</h1>
+      <div class="subtitle">The Miniature Chinese World · 微缩手工艺宇宙</div>
+      <div class="controls">
+        <button id="btnTime" title="暂停 / 恢复时间流动（昼夜循环）">时钟：运行中</button>
+        <button id="btnRotate" title="开启 / 关闭自动环绕">环视：关闭</button>
+        <label class="slider"><span>流速</span><input type="range" id="spd" min="0" max="3" step="0.1" value="1"></label>
+      </div>
+      <div class="hint">拖拽旋转 · 滚轮缩放 · 右键平移<br>Drag to orbit • Scroll to zoom • Right-click to pan</div>
+    </div>
+    <div id="clock" class="clock">06:40 · 黎明</div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

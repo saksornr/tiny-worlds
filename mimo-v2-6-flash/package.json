@@ -1,0 +1,19 @@
+{
+  "name": "miniature-chinese-world",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The Miniature Chinese World — an interactive procedural 3D diorama",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^6.4.6"
+  }
+}

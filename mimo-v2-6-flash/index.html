@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>小千世界 · The Miniature Chinese World</title>
+<style>
+  :root{
+    --ink:#1d1a17;
+    --paper:#f4efe4;
+    --seal:#b4342a;
+    --gold:#d8b46a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0d0b0a;}
+  body{font-family:"Kaiti SC","STKaiti","KaiTi","Noto Serif CJK SC","Source Han Serif SC","Songti SC",Georgia,"Times New Roman",serif;}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+
+  /* ---------- cinematic overlays ---------- */
+  #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
+    background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(12,8,6,.28) 78%, rgba(8,5,4,.62) 100%);
+    mix-blend-mode:multiply;}
+  #grain{position:fixed;inset:-50%;pointer-events:none;z-index:6;opacity:.05;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.9'/></svg>");
+    animation:grain 1.2s steps(4) infinite;}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(2%,1%)}}
+
+  /* ---------- loader ---------- */
+  #loader{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at 50% 40%, #241d18 0%, #14100d 60%, #0b0908 100%);
+    color:var(--paper);transition:opacity 1.1s ease .15s;}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .seal{width:74px;height:74px;border:2px solid var(--seal);border-radius:10px;display:flex;align-items:center;justify-content:center;
+    color:var(--seal);font-size:30px;letter-spacing:2px;box-shadow:0 0 34px rgba(180,52,42,.35);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 24px rgba(180,52,42,.25)}50%{transform:scale(1.05);box-shadow:0 0 44px rgba(180,52,42,.5)}}
+  #loader h1{margin-top:26px;font-size:30px;font-weight:400;letter-spacing:.28em;text-indent:.28em;color:#efe6d4}
+  #loader p{margin-top:10px;font-size:13px;letter-spacing:.34em;text-indent:.34em;color:#a99a86}
+  #bar{margin-top:34px;width:230px;height:2px;background:rgba(244,239,228,.14);overflow:hidden;border-radius:2px}
+  #bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--seal),var(--gold));transition:width .3s ease}
+  #stage{margin-top:14px;font-size:12px;letter-spacing:.2em;color:#8d8071;min-height:16px}
+
+  /* ---------- title ---------- */
+  #title{position:fixed;top:22px;left:26px;z-index:10;color:var(--paper);pointer-events:none;
+    text-shadow:0 2px 18px rgba(0,0,0,.75);opacity:0;transform:translateY(-8px);transition:opacity 1.2s ease .4s,transform 1.2s ease .4s}
+  #title.show{opacity:1;transform:none}
+  #title .zh{font-size:30px;letter-spacing:.22em;line-height:1.1}
+  #title .en{font-size:12.5px;letter-spacing:.34em;margin-top:8px;color:#e6d9be;text-transform:uppercase}
+  #title .rule{width:56px;height:2px;margin-top:12px;background:linear-gradient(90deg,var(--seal),rgba(216,180,106,0))}
+  #title .sub{font-size:11.5px;letter-spacing:.16em;margin-top:10px;color:#cbbda6;font-style:italic}
+
+  /* ---------- HUD ---------- */
+  #hud{position:fixed;top:22px;right:24px;z-index:12;display:flex;flex-direction:column;align-items:flex-end;gap:9px;
+    opacity:0;transition:opacity 1s ease .8s}
+  #hud.show{opacity:1}
+  .grp{display:flex;gap:7px;background:rgba(22,17,14,.5);border:1px solid rgba(244,239,228,.16);padding:7px 9px;border-radius:12px;
+    backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+  .grp .lbl{font-size:10.5px;letter-spacing:.2em;color:#b9ab93;align-self:center;margin-right:4px}
+  button{font-family:inherit;color:#e9dfcc;background:transparent;border:1px solid rgba(244,239,228,.2);border-radius:8px;
+    padding:6px 11px;font-size:12.5px;letter-spacing:.1em;cursor:pointer;transition:all .25s ease;white-space:nowrap}
+  button:hover{background:rgba(244,239,228,.12);border-color:rgba(244,239,228,.4)}
+  button.on{background:linear-gradient(180deg,rgba(180,52,42,.85),rgba(140,38,30,.85));border-color:rgba(244,239,228,.5);color:#fff3e2;
+    box-shadow:0 2px 14px rgba(180,52,42,.4)}
+  button .zh{font-size:13px}
+
+  #hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10;color:#e8ddc9;font-size:12px;
+    letter-spacing:.14em;background:rgba(20,15,12,.5);border:1px solid rgba(244,239,228,.14);padding:8px 18px;border-radius:20px;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:center;opacity:0;transition:opacity 1s ease 1.4s;
+    text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  #hint.show{opacity:1}
+  #hint b{color:var(--gold);font-weight:400}
+  #credit{position:fixed;left:26px;bottom:18px;z-index:10;color:rgba(233,222,201,.55);font-size:10.5px;letter-spacing:.18em;
+    opacity:0;transition:opacity 1s ease 1.8s}
+  #credit.show{opacity:1}
+  @media (max-width:760px){
+    #title .zh{font-size:22px} #hint{font-size:11px;padding:7px 12px;width:92%}
+    #hud{top:auto;bottom:70px;right:12px;left:12px;align-items:center}
+  }
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+
+  <header id="title">
+    <div class="zh">小千世界</div>
+    <div class="en">The Miniature Chinese World</div>
+    <div class="rule"></div>
+    <div class="sub">掌中天地 · a handcrafted universe on a table</div>
+  </header>
+
+  <nav id="hud">
+    <div class="grp" id="timeGrp">
+      <span class="lbl">时辰</span>
+      <button data-time="day"><span class="zh">晨光</span> Day</button>
+      <button data-time="golden" class="on"><span class="zh">暮色</span> Golden</button>
+      <button data-time="night"><span class="zh">夜阑</span> Night</button>
+      <button data-time="auto"><span class="zh">流转</span> Auto</button>
+    </div>
+    <div class="grp" id="viewGrp">
+      <span class="lbl">视角</span>
+      <button id="btnOrbit"><span class="zh">环游</span> Auto-orbit</button>
+      <button id="btnTop"><span class="zh">俯瞰</span> Bird's-eye</button>
+      <button id="btnReset"><span class="zh">归位</span> Reset</button>
+    </div>
+  </nav>
+
+  <div id="hint"><b>拖拽</b> 旋转 · <b>滚轮</b> 缩放 · <b>右键</b> 平移 &nbsp;&nbsp;|&nbsp;&nbsp; drag to orbit · scroll to zoom · right-drag to pan</div>
+  <div id="credit">南 北 阁 · procedural three.js diorama — no external assets</div>
+
+  <div id="loader">
+    <div class="seal">南阁</div>
+    <h1>小千世界</h1>
+    <p>THE MINIATURE CHINESE WORLD</p>
+    <div id="bar"><i></i></div>
+    <div id="stage">研墨 preparing…</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

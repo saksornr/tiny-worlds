@@ -1,0 +1,165 @@
+{
+  "models": [
+    {
+      "id": "opus5-6",
+      "name": "Opus 5.6",
+      "logo": "claude",
+      "effort": "xhigh",
+      "minutes": 58,
+      "src": "opus5-6/index.html",
+      "poster": "gallery/posters/opus5-6.jpg"
+    },
+    {
+      "id": "sonnet5-6",
+      "name": "Sonnet 5.6",
+      "logo": "claude",
+      "effort": "xhigh",
+      "minutes": 34,
+      "src": "sonnet5-6/dist/index.html",
+      "poster": "gallery/posters/sonnet5-6.jpg"
+    },
+    {
+      "id": "astra6-3",
+      "name": "Astra 6.3",
+      "logo": "openai",
+      "effort": "xhigh",
+      "minutes": 24,
+      "src": "astra6-3/index.html",
+      "poster": "gallery/posters/astra6-3.jpg"
+    },
+    {
+      "id": "astra",
+      "name": "GPT-6.2 Astra",
+      "logo": "openai",
+      "via": "Codex",
+      "src": "astra/index.html",
+      "poster": "gallery/posters/astra.jpg"
+    },
+    {
+      "id": "gemini-4-neon-xhigh",
+      "name": "Gemini 4 Neon",
+      "logo": "gemini",
+      "via": "Antigravity",
+      "effort": "xhigh",
+      "minutes": 26,
+      "src": "worlds/gemini-4-neon-xhigh/index.html",
+      "poster": "gallery/posters/gemini-4-neon-xhigh.jpg"
+    },
+    {
+      "id": "gemini-helium-xhigh",
+      "name": "Gemini Helium",
+      "logo": "gemini",
+      "via": "Antigravity",
+      "effort": "xhigh",
+      "minutes": 12,
+      "src": "worlds/gemini-helium-xhigh/index.html",
+      "poster": "gallery/posters/gemini-helium-xhigh.jpg"
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "logo": "deepseek",
+      "via": "OpenCode",
+      "note": "Hit the free usage limit after the build was written",
+      "minutes": 85,
+      "src": "worlds/deepseek-v4-1-flash/index.html",
+      "poster": "gallery/posters/deepseek-v4-1-flash.jpg"
+    },
+    {
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "logo": "muse",
+      "via": "OpenCode",
+      "minutes": 17,
+      "src": "worlds/muse-ember-1-1/index.html",
+      "poster": "gallery/posters/muse-ember-1-1.jpg"
+    },
+    {
+      "id": "hy4-1-flash",
+      "name": "Hy4.1 Flash",
+      "logo": "hunyuan",
+      "src": "worlds/hy4-1-flash/index.html",
+      "poster": "gallery/posters/hy4-1-flash.jpg"
+    },
+    {
+      "id": "flint-v1-1",
+      "name": "Flint 1.1",
+      "logo": "opencode",
+      "via": "OpenCode",
+      "minutes": 45,
+      "src": "worlds/flint-v1-1/index.html",
+      "poster": "gallery/posters/flint-v1-1.jpg"
+    },
+    {
+      "id": "big-pickle",
+      "name": "Big Pickle",
+      "logo": "opencode",
+      "via": "OpenCode",
+      "minutes": 12,
+      "src": "worlds/big-pickle/index.html",
+      "poster": "gallery/posters/big-pickle.jpg"
+    },
+    {
+      "id": "iceman",
+      "name": "Iceman",
+      "logo": "opencode",
+      "via": "OpenCode",
+      "minutes": 12,
+      "src": "worlds/iceman/index.html",
+      "poster": "gallery/posters/iceman.jpg"
+    },
+    {
+      "id": "openrouter-nemotron-3-5-super-vl",
+      "name": "Nemotron 3.5 Super VL",
+      "logo": "nvidia",
+      "via": "OpenRouter",
+      "minutes": 34,
+      "note": "Crashes on start: pathMat is not defined",
+      "unfinished": true
+    },
+    {
+      "id": "nanbeige",
+      "name": "Nanbeige4.3-3B",
+      "via": "Claude Code",
+      "note": "Playable repair made in Codex",
+      "src": "nanbeige/index.html",
+      "poster": "gallery/posters/nanbeige.jpg",
+      "seal": "南北",
+      "versions": [
+        {
+          "label": "Playable repair",
+          "src": "nanbeige/index.html"
+        },
+        {
+          "label": "Original run",
+          "src": "runs/original/index.html"
+        }
+      ]
+    },
+    {
+      "id": "mimo-v2-6-flash",
+      "name": "MiMo V2.6 Flash",
+      "logo": "mimo",
+      "via": "OpenCode",
+      "note": "Stopped twice on a provider streaming error",
+      "unfinished": true
+    },
+    {
+      "id": "openrouter-nemotron-3-ultra-550b",
+      "name": "Nemotron 3 Ultra 550B",
+      "logo": "nvidia",
+      "via": "OpenRouter",
+      "note": "The provider rejected the request",
+      "unfinished": true
+    },
+    {
+      "id": "nemotron-3-5-lightning",
+      "name": "Nemotron 3.5 Lightning",
+      "logo": "nvidia",
+      "via": "OpenCode",
+      "note": "Does not start: syntax error in its scene code",
+      "minutes": 10,
+      "unfinished": true
+    }
+  ]
+}

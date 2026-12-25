@@ -1,0 +1,21 @@
+{
+  "name": "miniature-chinese-world",
+  "version": "1.0.0",
+  "description": "微缩中华 · The Miniature Chinese World — a procedural three.js diorama by 南北阁",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node tools/postbuild.mjs",
+    "preview": "vite preview --port 4173",
+    "start": "vite"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "type": "module"
+}

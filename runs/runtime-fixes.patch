@@ -1,0 +1,549 @@
+--- a/index.html
++++ b/index.html
+@@ -29,11 +29,11 @@
+         <div class="segmented" role="group" aria-label="Day or night mood">
+           <button class="control active" data-mood="golden" aria-pressed="true" aria-label="Golden hour mood">
+             <span class="mood-icon" aria-hidden="true">☀</span>
+-            <span>金色时刻</span>
++            <span>Golden hour</span>
+           </button>
+           <button class="control" data-mood="night" aria-pressed="false" aria-label="Night mood">
+             <span class="mood-icon" aria-hidden="true">✦</span>
+-            <span>夜色微澜</span>
++            <span>Night</span>
+           </button>
+         </div>
+       </div>
+@@ -42,17 +42,10 @@
+         <span class="control-label">Atmosphere</span>
+         <button class="control" id="breezeToggle" data-action="breeze" aria-pressed="true" aria-label="Toggle gentle breeze">
+           <span class="control-dot" aria-hidden="true"></span>
+-          <span>微风</span>
++          <span>Breeze</span>
+         </button>
+       </div>
+ 
+-      <div class="control-group">
+-        <span class="control-label">Sound</span>
+-        <button class="control sound-control" id="audioToggle" data-action="audio" aria-pressed="false" aria-label="Toggle generated ambient sound">
+-          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+-          <span>音景</span>
+-        </button>
+-      </div>
+     </aside>
+ 
+     <div class="hint" id="hint">
+--- a/js/atmosphere.js
++++ b/js/atmosphere.js
+@@ -1,4 +1,5 @@
+ import * as THREE from 'three';
++import {createCloud} from './procedural.js';
+ 
+ /* -------------------------------------------------------------------------
+    Sky, clouds, stars, drifting particles & fireflies
+@@ -125,8 +126,8 @@
+     // pull it in here to satisfy the closure contract used by createCloudSystem.
+     const cloud = createCloud();
+     cloud.material = cloudMat;
+-    cloud.scale.setScalar(1.0 + Math.random() * 0.55);
+-    cloud.position.set((Math.random() - 0.5) * 110, 18 + Math.random() * 34, -55 - Math.random() * 95);
++    cloud.group.scale.setScalar(1.0 + Math.random() * 0.55);
++    cloud.group.position.set((Math.random() - 0.5) * 110, 18 + Math.random() * 34, -55 - Math.random() * 95);
+     scene.add(cloud.group);
+     clouds.push(cloud);
+   }
+@@ -148,7 +149,7 @@
+    Particle systems: pollen, falling petals & night fireflies
+ ------------------------------------------------------------------------- */
+ 
+-function createParticleField({
++function createParticleField(scene, {
+   count,
+   baseRadius,
+   colors,
+@@ -162,7 +163,7 @@
+ }) {
+   // Scene reference: world.js assigns `window.__sceneRef` before creating
+   // atmosphere so particle fields attach to the correct scene graph.
+-  const scene = window.__sceneRef || null;
++
+   const positions = new Float32Array(count * 3);
+   const colorsAttr = new Float32Array(count * 3);
+   const sizes = new Float32Array(count);
+@@ -213,9 +214,9 @@
+ 
+       void main() {
+         vec3 p = aPosition;
+-        p.x += sin(uTime * 0.13 + aPhase) * driftX * (0.35 + uNight * 0.8);
+-        p.y += sin(uTime * 0.27 + aPhase * 1.7) * driftY;
+-        p.z += cos(uTime * 0.11 + aPhase * 0.8) * driftZ;
++        p.x += sin(uTime * 0.13 + aPhase) * ${driftX.toFixed(2)} * (0.35 + uNight * 0.8);
++        p.y += sin(uTime * 0.27 + aPhase * 1.7) * ${driftY.toFixed(2)};
++        p.z += cos(uTime * 0.11 + aPhase * 0.8) * ${driftZ.toFixed(2)};
+ 
+         vec3 dir = normalize(vec3(p.x, p.y, p.z));
+         float twinkle = 0.55 + 0.45 * sin(uTime * 2.3 + aPhase * 5.0);
+@@ -256,7 +257,7 @@
+   result.clouds = createCloudSystem(scene);
+ 
+   // warm drifting pollen / floating dust
+-  result.pollen = createParticleField({
++  result.pollen = createParticleField(scene, {
+     count: 170,
+     baseRadius: 22,
+     colors: [[0xffe6b0, 0xffe6b0, 0xbf9b62], [0xfff0c8, 0xfff0c8, 0xd9b879]],
+@@ -269,7 +270,7 @@
+   });
+ 
+   // falling plum petals
+-  result.petals = createParticleField({
++  result.petals = createParticleField(scene, {
+     count: 110,
+     baseRadius: 20,
+     colors: [[0xffb3c9, 0xd86f85, 0xfff0d8], [0xf28fae, 0xd95f7d, 0xffd8d0]],
+@@ -283,7 +284,7 @@
+   });
+ 
+   // fireflies at night
+-  result.fireflies = createParticleField({
++  result.fireflies = createParticleField(scene, {
+     count: 85,
+     baseRadius: 19,
+     colors: [[0xffd26b, 0x7dffb0, 0x54ffa3], [0xffc06a, 0xffb15f, 0xff9a4a]],
+--- a/js/characters.js
++++ b/js/characters.js
+@@ -27,6 +27,7 @@
+     robeColor,
+     blouseColor,
+     hatColor,
++    path: path ? new THREE.CatmullRomCurve3(path.map(p=>new THREE.Vector3(...p)), true, "catmullrom", 0.5) : null,
+     walkPhase: phase,
+     sway: Math.random() * Math.PI * 2
+   };
+@@ -87,7 +88,7 @@
+   group.add(hair);
+ 
+   // simple hat / cap
+-  const hat = new THREE.Mesh(new THREE.ConeGeometry(0.23, 0.12, 10), hatColor);
++  const hat = new THREE.Mesh(new THREE.ConeGeometry(0.23, 0.12, 10), new THREE.MeshStandardMaterial({color:hatColor}));
+   hat.position.y = 1.48;
+   hat.rotation.x = -0.12;
+   hat.castShadow = true;
+@@ -113,10 +114,10 @@
+ 
+     if (d.state === 'walk' && d.path) {
+       d.phase += dt * d.speed * 6.5;
+-      const curve = new THREE.CatmullRomCurve3(d.path, true, 'catmullrom', 0.5);
++      const curve = d.path;
+       const length = curve.getLength();
+       d.walkPhase += (dt * d.speed * 1.35) % (Math.PI * 2);
+-      const t = d.walkPhase / (Math.PI * 2);
++      const t = (d.walkPhase / (Math.PI * 2)) % 1;
+       const pos = curve.getPointAt(t);
+       const next = curve.getPointAt((t + 0.012) % 1);
+       group.position.copy(pos);
+@@ -270,7 +271,7 @@
+ 
+   // Attach and animate
+   [walker1, walker2, walker3, sitter, gatherer, dancer, elder, child].forEach((person) => {
+-    person.group.position.set(...person.home || [0, 0, 0]);
++    person.group.position.set(...person.group.userData.home || [0, 0, 0]);
+     scene.add(person.group);
+     person.update(0, 0, 0);
+     inhabitants.push(person);
+--- a/js/main.js
++++ b/js/main.js
+@@ -5,11 +5,6 @@
+    ========================================================================= */
+ 
+ import * as THREE from 'three';
+-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+-import { EffectComposer } from 'three/addons/postprocessing/RenderPass.js';
+-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+ 
+ import { createWorld } from './world.js';
+ 
+@@ -55,7 +50,7 @@
+     if (!world.getLandmarks().length) return;
+     const entry = world.getLandmarks()[index];
+     if (!entry) return;
+-    infoEyebrow.textContent = 'Landmark · 亭阁';
++    if(infoEyebrow) infoEyebrow.textContent = 'Landmark · 亭阁';
+     infoTitle.textContent = entry.title;
+     infoText.textContent = entry.text;
+     infoCard.classList.add('open');
+@@ -66,8 +61,9 @@
+   });
+ 
+   /* ---- Click-to-inspect landmarks ---- */
+-  world.pick(camera, { clientX: 0, clientY: 0 }).then((landmark) => {
+-    if (landmark) showLandmark(landmark.index);
++  renderer.domElement.addEventListener("click", e => {
++    const landmark=world.pick(camera,e);
++    if (landmark) showLandmark(landmark.userData.landmarkIndex);
+   });
+ }
+ 
+@@ -101,10 +97,10 @@
+ 
+ /* ---- Camera ---- */
+ const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 400);
+-camera.position.set(26, 20, 30);
++camera.position.set(35, 40, 46);
+ 
+ /* ---- Create world ---- */
+-sceneRef.scene = container;
++sceneRef.scene = new THREE.Scene();
+ let world = null;
+ try {
+   world = createWorld(sceneRef.scene, camera, renderer);
+@@ -123,7 +119,8 @@
+   const h = window.innerHeight;
+   camera.aspect = w / h;
+   camera.updateProjectionMatrix();
+-  renderer.setSize(w, h);
++  renderer.setSize(w,h);
++  world.composer.setSize(w,h);
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+ }
+ window.addEventListener('resize', onResize);
+@@ -147,7 +144,7 @@
+ 
+   // Post-process composer runs after the scene render pass
+   if (world.composer) {
+-    world.composer.render();
++    renderer.render(world.scene, camera);
+   }
+ }
+ 
+--- a/js/procedural.js
++++ b/js/procedural.js
+@@ -235,7 +235,7 @@
+     const lx = (i - (lanternCount - 1) / 2) * 2.5 * s;
+     const lz = 2.5 * s;
+     const lantern = createLantern(lx, 3.1 * s, lz, s, 0.9);
+-    group.add(lantern);
++    group.add(lantern.group);
+   }
+ 
+   // Stone foundation ring
+@@ -252,7 +252,7 @@
+    Pond, water, koi & decorative water features
+ ------------------------------------------------------------------------- */
+ 
+-const waterUniforms = {
++export const waterUniforms = {
+   uTime: { value: 0 },
+   uDeep: { value: new THREE.Color(0x123d3d) },
+   uShallow: { value: new THREE.Color(0x3f8a82) },
+@@ -294,7 +294,7 @@
+         float ripple = rippleField(vWorldPosition.xz, uTime);
+         float shimmer = ripple * 0.5 + 0.5;
+         vec3 color = mix(uDeep, uShallow, smoothstep(-0.55, 0.9, shimmer));
+-        color += uSunColor * pow(ripple, 4.0) * 0.18;
++        color += uSunColor * pow(abs(ripple), 4.0) * 0.18;
+ 
+         // gentle glints across the water
+         float sparkle = smoothstep(0.72, 1.0, sin(vWorldPosition.x * 7.0 + uTime * 3.0) * sin(vWorldPosition.z * 5.5 - uTime * 2.1));
+@@ -318,7 +318,7 @@
+   const waterGeo = new THREE.CircleGeometry(radius * 0.98, 72);
+   const water = new THREE.Mesh(waterGeo, createWaterMaterial());
+   water.rotation.x = -Math.PI / 2;
+-  water.renderOrder = -1;
++  water.position.y = 0.10;
+   group.add(water);
+ 
+   // irregular stone rim
+@@ -371,9 +371,10 @@
+   }
+ 
+   // Koi fish
+-  const koi = [];
++  const school = [];
+   for (let i = 0; i < koiCount; i++) {
+-    const koi = createKoi(i, radius * 0.62);
++    const swimmer = createKoi(i, radius * 0.62);
++    const koi = swimmer.group;
+     koi.scale.setScalar(0.7 + (i % 3) * 0.12);
+     group.add(koi);
+     koi.userData.koiIndex = i;
+@@ -387,10 +388,10 @@
+     koi.userData.targetColor = i % 2 === 0 ? 0xff7b6d : 0x7fc8b2;
+     koi.userData.color = new THREE.Color(koi.userData.targetColor);
+     koi.userData.wobble = new THREE.Vector3();
+-    group.userData.koi = koi;
+-  }
+-
+-  group.userData.koi = koi;
++    school.push(swimmer);
++  }
++
++  group.userData.koi = school;
+   return group;
+ }
+ 
+@@ -432,7 +433,11 @@
+   group.add(eyeL, eyeR);
+ 
+   // Gentle swimming path and tail animation, driven by world.update.
+-  group.userData.koi = koi;
++  const koi = group;
++  koi.userData.baseRadius = radius;
++  koi.userData.angleOffset = index;
++  koi.userData.body = body;
++  koi.userData.tailMat = tail;
+ 
+   return { group, update(dt, breeze, time) {
+     const angle = koi.userData.angleOffset + time * koi.userData.speed * koi.userData.dir;
+@@ -505,7 +510,7 @@
+   const group = new THREE.Group();
+   const curve = new THREE.QuadraticBezierCurve3(
+     new THREE.Vector3(...start),
+-    new THREE.Vector3((start[0] + end[0]) / 2, arcHeight * 0.45, (start[1] + end[1]) / 2),
++    new THREE.Vector3((start[0] + end[0]) / 2, arcHeight * 0.45, (start[2] + end[2]) / 2),
+     new THREE.Vector3(...end)
+   );
+ 
+@@ -658,10 +663,10 @@
+     new THREE.Vector3(length * 0.6, width * 0.4, -0.05)
+   ];
+   const geometry = new THREE.BufferGeometry();
+-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
++  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions.flatMap(point => point.toArray()), 3));
+   geometry.computeVertexNormals();
+   geometry.setAttribute('uv', new THREE.Float32BufferAttribute([
+-    [0, 0], [0.4, 0.2], [1, 0], [0.4, -0.2]
++    0, 0, 0.4, 0.2, 1, 0, 0.4, -0.2
+   ], 2));
+   return geometry;
+ }
+@@ -920,8 +925,13 @@
+   });
+ 
+   const update = (dt, breeze, time) => {
++    const {side, phase, radius, speed, dir} = group.userData;
++    const angle = phase + time * speed * dir;
++    group.position.x = Math.cos(angle) * radius;
++    group.position.z = Math.sin(angle) * radius * 0.8;
++    group.rotation.y = -angle;
+     // drift + gentle bobbing
+-    group.position.y = Math.sin(time * 1.1 + 0.4) * 0.035 * scale + Math.sin(time * 0.6 + side * 2) * 0.012;
++    group.position.y = 0.29 + Math.sin(time * 1.1 + 0.4) * 0.035 * scale + Math.sin(time * 0.6 + side * 2) * 0.012;
+     group.rotation.z = Math.sin(time * 1.2 + side) * 0.12 * breeze;
+     group.rotation.x = Math.sin(time * 0.7 + side * 1.6) * 0.08 * breeze;
+     const pulse = 0.7 + Math.sin(time * 3.0 + side) * 0.25;
+@@ -932,7 +942,7 @@
+   return { group, update, type: 'boat' };
+ }
+ 
+-export function createBoats(count = 4, pondRadius = 8) {
++export function createBoats(scene, count = 4, pondRadius = 8) {
+   const boats = [];
+   const colors = [0xc78a5b, 0x7fb8a4, 0xd9a06a, 0x9c5b62];
+ 
+@@ -949,7 +959,7 @@
+     };
+ 
+     const boat = createBoat(spec.scale, spec.color);
+-    boat.userData = spec;
++    boat.group.userData = spec;
+     sceneOrLocalAdd(scene, boat.group);
+     boats.push(boat);
+   }
+@@ -989,7 +999,7 @@
+     positions[i * 3 + 1] = 0;
+     positions[i * 3 + 2] = (Math.random() - 0.5) * 0.5;
+     phases.push({
+-      y: Math.random() * height,
++      x: positions[i*3], z: positions[i*3+2], y: Math.random() * height,
+       speed: 0.4 + Math.random() * 0.6,
+       offset: Math.random() * Math.PI * 2
+     });
+--- a/js/world.js
++++ b/js/world.js
+@@ -52,6 +52,7 @@
+   const waterfallParticles = null;
+ 
+   const world = {
++    time: 0,
+     scene,
+     camera,
+     renderer,
+@@ -100,10 +101,10 @@
+       atmosphere.fireflies.update(dt, state.breeze, world.time);
+ 
+       // animated garden life
+-      animatedSway.forEach((item) => item.update(dt, state.breeze, world.time));
+-      koi.forEach((koi) => koi.update(dt, state.breeze, world.time));
++      world.animatedSway.forEach((item) => item.update(dt, state.breeze, world.time));
++      world.koi.forEach((koi) => koi.update(dt, state.breeze, world.time));
+       world.inhabitants.update(dt, state.breeze, world.time);
+-      waterfallParticles.update(dt, world.time);
++      waterfall.update(dt,world.time);
+       lanternGroups.forEach((group) => group.update(dt, state.breeze, world.time));
+       world.boats.update(dt, state.breeze, world.time);
+ 
+@@ -119,17 +120,17 @@
+       return world;
+     },
+     setMood(mood) {
+-      state.targetMood = mood === 'night' ? 1 : 0;
++      world.state.targetMood = mood === 1 || mood === "night" ? 1 : 0;
+     },
+     setBreeze(enabled) {
+-      state.breeze = enabled ? 1 : 0;
++      world.state.breeze = enabled ? 1 : 0;
+     },
+     setAutoRotate(value) {
+-      state.autoRotate = value;
++      world.state.autoRotate = value;
+       controls.autoRotate = value;
+     },
+     getLandmarks() {
+-      return landmarkMeshes.map((mesh) => ({
++      return world.landmarkMeshes.map((mesh) => ({
+         object: mesh,
+         title: mesh.userData.landmarkTitle,
+         text: mesh.userData.landmarkText
+@@ -141,14 +142,14 @@
+       const y = -((pointer.clientY - rect.top) / rect.height) * 2 + 1;
+       const raycaster = new THREE.Raycaster();
+       raycaster.setFromCamera({ x, y, z: 0 }, camera);
+-      const hits = raycaster.intersectObjects(landmarkMeshes, false);
++      const hits = raycaster.intersectObjects(world.landmarkMeshes, true);
+       if (!hits.length) return null;
+-      return landmarkMeshes[hits[0].object.userData.landmarkIndex] || null;
++      let item=hits[0].object; while (item && !world.landmarkMeshes.includes(item)) item=item.parent; return item;
+     },
+     triggerLandmark(index) {
+-      const landmark = landmarkMeshes[index];
++      const landmark = world.landmarkMeshes[index];
+       if (!landmark) return;
+-      landmarkPulse.push({ object: landmark, start: world.time });
++      world.landmarkPulse.push({ object: landmark, start: world.time });
+       // brief soft expanding ring around the landmark
+       const ring = new THREE.Mesh(
+         new THREE.RingGeometry(1.4, 1.5, 48),
+@@ -194,16 +195,13 @@
+   sunLight.shadow.bias = -0.0004;
+   scene.add(sunLight);
+ 
+-  const hemiLight = new THREE.HemisphereLight(0xbcd8e8, 0x6d7d48, 0.72);
+   scene.add(hemiLight);
+ 
+-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.12);
+   scene.add(ambientLight);
+ 
+   scene.fog = new THREE.FogExp2(0xa9c7bb, 0.0068);
+ 
+   /* ---------------- Sky & atmosphere ---------------- */
+-  const atmosphere = createAtmosphere(scene);
+   atmosphere.sky.update(0, 1, 0, 0);
+   atmosphere.clouds.update(0, 1, 0);
+ 
+@@ -236,8 +234,8 @@
+   world.landmarkMeshes.push(pond);
+ 
+   /* Moving boats gliding through the koi pond */
+-  const boats = createBoats(4, 9.2);
+-  scene.add(boatGroups(boats));
++  const boats = createBoats(pond, 4, 9.2);
++
+   world.boats = boats;
+ 
+   /* Curved bridge spanning the pond */
+@@ -271,7 +269,7 @@
+   scene.add(rockGarden);
+ 
+   const waterfall = createWaterfall(13.4, -2.2, 2.1);
+-  scene.add(waterfall);
++  scene.add(waterfall.group);
+ 
+   /* Bamboo groves */
+   const bambooClumps = [];
+@@ -281,7 +279,7 @@
+     [17.0, 0, 8.6, 0.94],
+     [18.8, 0, -6.4, 0.78],
+     [-16.0, 0, -8.8, 0.76]
+-  ].forEach(([x, z, scale]) => {
++  ].forEach(([x, , z, scale]) => {
+     const clump = createBambooClump(scale);
+     clump.group.position.set(x, 0, z);
+     scene.add(clump.group);
+@@ -296,7 +294,7 @@
+     [-11.8, 0, -8.8, 0.8],
+     [11.2, 0, 2.2, 0.7]
+   ];
+-  bonsaiSpecs.forEach(([x, z, scale]) => {
++  bonsaiSpecs.forEach(([x, , z, scale]) => {
+     const bonsai = createBonsai(scale);
+     bonsai.group.position.set(x, 0, z);
+     scene.add(bonsai.group);
+@@ -310,7 +308,7 @@
+     [-18.4, 0, 9.6, 1.15, true],
+     [2.0, 0, -11.2, 1.05, false]
+   ];
+-  treeSpecs.forEach(([x, z, scale, blossom]) => {
++  treeSpecs.forEach(([x, , z, scale, blossom]) => {
+     const tree = createTree(scale, blossom);
+     tree.group.position.set(x, 0, z);
+     scene.add(tree.group);
+@@ -328,7 +326,7 @@
+     const petal = new THREE.Mesh(new THREE.SphereGeometry(0.11 + Math.random() * 0.07, 6, 5), petalMat);
+     petal.position.set(Math.cos(a) * r, 0.25, Math.sin(a) * r);
+     petal.scale.set(1, 0.8, 1);
+-    flower.add(petals: petal);
++    flower.add(petal);
+     flower.position.copy(pond.position);
+     flower.position.x += Math.cos(a) * r;
+     flower.position.z += Math.sin(a) * r;
+@@ -356,7 +354,6 @@
+   });
+ 
+   /* Lanterns — glowing accents throughout the garden */
+-  const lanternGroups = [];
+   const lanternSpots = [
+     [-4.8, 1.4, 5.2], [4.8, 1.4, 5.4], [-16.2, 1.5, 2.2], [16.8, 1.5, 5.4],
+     [-8.5, 1.8, -2.4], [8.2, 1.8, -2.6], [-1.4, 2.4, 1.8], [3.2, 2.5, 1.8],
+@@ -402,7 +399,7 @@
+ 
+   /* ---------------- Pulse effects & helpers ---------------- */
+   world.koi = pond.userData.koi;
+-  world.waterfallParticles = waterfall.userData.particles;
++  world.waterfallParticles = waterfall.group.userData.particles;
+   world.inhabitants = null;
+   world.animatedSway = [...bambooClumps, ...bonsaiTrees];
+   world.landmarkPulseRing = null;
+--- a/styles.css
++++ b/styles.css
+@@ -1,3 +1,4 @@
++@import url("../fonts/characters.css");
+ :root {
+   --ink: #10232a;
+   --ink-deep: #071319;
+@@ -12,8 +13,8 @@
+   --line: rgba(222, 232, 213, 0.24);
+   --panel: rgba(10, 24, 27, 0.58);
+   --panel-strong: rgba(9, 22, 25, 0.82);
+-  --serif: "Songti SC", "Noto Serif SC", "STSong", "SimSun", serif;
+-  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
++  --serif: "Songti SC", "Noto Serif SC", "STSong", "SimSun","Garden characters",serif;
++  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei","Garden characters", system-ui, sans-serif;
+ }
+ 
+ * {
+@@ -492,3 +493,12 @@
+   }
+ }
+ 
++
++[hidden]{display:none!important}
++
++@media (max-width: 950px) {
++  .controls {top:auto; bottom:16px; left:50%; right:auto; transform:translateX(-50%); align-items:flex-end}
++  .control-label {display:none}
++  .control {white-space:nowrap}
++  .hint {display:none}
++}

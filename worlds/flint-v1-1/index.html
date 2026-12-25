@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Miniature Chinese World</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0b0f14; font-family: Georgia, 'Times New Roman', serif; }
+  #ui { position: fixed; top: 12px; left: 12px; color: #f3ead8; pointer-events: none; z-index: 10; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  #ui h1 { font-size: 20px; margin: 0; font-weight: normal; letter-spacing: 2px; }
+  #ui .sub { font-size: 12px; opacity: .85; margin-top: 2px; }
+  #controls { position: fixed; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 10; }
+  .btn { pointer-events: auto; background: rgba(20,26,32,.72); color: #f3ead8; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; backdrop-filter: blur(4px); }
+  .btn:hover { background: rgba(60,72,84,.8); }
+  .btn.active { border-color: #e8c468; color: #ffd97a; }
+  #help { position: fixed; inset: 0; background: rgba(10,14,20,.92); color: #f3ead8; z-index: 20; display: none; align-items: center; justify-content: center; font-family: Georgia, serif; }
+  #help h2 { margin-top: 0; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene" style="position:fixed;inset:0;width:100%;height:100%;display:block;"></canvas>
+<div id="ui">
+  <h1>🏮 The Miniature Chinese World 🏮</h1>
+  <div class="sub">a tiny diorama of pavilions, koi ponds, boats &amp; daily life</div>
+</div>
+<div id="controls">
+  <button class="btn" id="btnMood">Lighting: Day</button>
+  <button class="btn" id="btnAuto">Auto-orbit: off</button>
+  <button class="btn" id="btnReset">Reset view</button>
+  <button class="btn" id="btnCycle">Auto-cycle: off</button>
+  <button class="btn" id="btnHelp">How to play</button>
+</div>
+<div id="help">
+  <div>
+    <h2>The Miniature Chinese World</h2>
+    <p>Drag to orbit &middot; scroll to zoom &middot; right-drag to pan.</p>
+    <p>Buttons: Lighting cycles Day / Golden Hour / Night. Auto-orbit and Reset view are also there.</p>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

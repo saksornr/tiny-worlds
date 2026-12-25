@@ -1,0 +1,293 @@
+// Everything on the page comes from models.json. The address holds the state:
+//   #            every model        #previews      2 × 3 previews
+//   #opus5-6     one world          #opus5-6+iceman  two worlds side by side
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const grid = $('#grid'), stage = $('#stage'), crumb = $('#crumb');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let paperTimer, timer, awake, zooming = false, started = false;
+let models = [], byId = {}, open = [], last, picked, state = { level: 'index', ids: [] };
+
+const plate = m => el('span', { className: 'plate' }, mark(m));
+const facts = m => [m.via, m.effort, m.minutes && `${m.minutes} min`].filter(Boolean).join(', ');
+const mark = m => m.logo
+  ? el('span', { className: 'mark' }, el('img', { src: `gallery/logos/${m.logo}.svg`, alt: '' }))
+  : el('span', { className: 'mark seal', ariaHidden: 'true', textContent: m.seal ?? m.name[0] });
+
+try {
+  const r = await fetch('models.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error(r.status);
+  models = (await r.json()).models.sort((a, b) => !a.src - !b.src);
+  byId = Object.fromEntries(models.map(m => [m.id, m]));
+  open = models.filter(m => m.src);
+  last = open[0]?.id;
+  build();
+  state = read(); draw();
+  addEventListener('hashchange', () => go(read()));
+} catch (e) {
+  console.error(e);
+  $('#problem').hidden = false;
+  $('#problem').textContent = location.protocol === 'file:'
+    ? 'This page has to be served over HTTP. Run “python3 -m http.server 8000” in this folder, then open http://127.0.0.1:8000.'
+    : 'The model list (models.json) could not be loaded. Check that it exists and is valid JSON, then reload.';
+}
+
+function build() {
+  for (const m of models) {
+    const view = el('div', { className: 'view' });
+    if (m.poster) view.append(el('img', { className: 'shot', src: m.poster, alt: '', decoding: 'async' }));
+    if (!m.src) view.append(el('p', { className: 'none', textContent: m.note ?? 'No finished world' }));
+    const label = el('div', { className: 'label' }, plate(m),
+      el('span', {}, el('strong', { textContent: m.name }), el('small', { textContent: m.src ? facts(m) : 'No world' })));
+    const button = el('button', { className: 'open', type: 'button', ariaLabel: m.src ? m.name : `${m.name}, no finished world` });
+    const cell = el('li', { className: m.src ? 'cell' : 'cell off' }, view, label, button);
+    cell.dataset.id = m.id;
+    button.onclick = () => {
+      if (state.level === 'index') { last = m.id; return visit('previews'); }
+      if (!m.src) return;
+      if (picked && picked !== m.id) return visit(`${picked}+${m.id}`);
+      visit(m.id);
+    };
+    if (m.src) {
+      const add = el('button', { className: 'add', type: 'button', textContent: 'Compare', ariaLabel: `Compare ${m.name}`, ariaPressed: 'false' });
+      add.onclick = () => picked && picked !== m.id ? visit(`${picked}+${m.id}`) : pick(picked === m.id ? null : m.id);
+      cell.append(add);
+      cell.onpointerenter = e => { if (e.pointerType === 'mouse') { wake(cell, m); if (state.level === 'index') paper(m, 180); } };
+      cell.onpointerleave = () => sleep();
+    }
+    grid.append(cell);
+  }
+  fit();
+  addEventListener('resize', fit);
+}
+
+// Choose the column count that shows every model on one screen with the squarest cells.
+function fit() {
+  const w = innerWidth, h = innerHeight - $('#bar').offsetHeight - 14, n = models.length;
+  let best;
+  for (let c = 2; c <= Math.max(2, Math.floor(w / (w < 600 ? 92 : 118))); c++) {
+    const r = Math.ceil(n / c), ratio = (w / c) / Math.max(116, h / r);
+    const score = Math.abs(Math.log(ratio / (w < 600 ? .75 : 1.15))) + (r * c - n) / n * 3 + (h / r < 116 ? 2 : 0);
+    if (!best || score < best.score) best = { c, r, score };
+  }
+  grid.style.setProperty('--cols', best.c);
+  grid.style.setProperty('--rows', best.r);
+}
+
+function read() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'previews') return { level: 'wall', ids: [] };
+  const ids = h.split('+').filter(id => byId[id]?.src).slice(0, 2);
+  return ids.length ? { level: ids.length > 1 ? 'pair' : 'world', ids } : { level: 'index', ids: [] };
+}
+const visit = hash => { location.hash = hash; };
+
+function go(next) {
+  sleep();
+  if (!document.startViewTransition || calm.matches || document.hidden) { state = next; return draw(); }
+  tag();
+  zooming = true;
+  const t = document.startViewTransition(() => { state = next; draw(); tag(); });
+  t.finished.finally(() => { zooming = false; document.querySelectorAll('.cell,.pane').forEach(n => { n.style.viewTransitionName = ''; }); });
+}
+// The same name on a cell and on the full world is what makes one zoom into the other.
+function tag() {
+  const shown = new Set();
+  stage.querySelectorAll('.pane').forEach(p => { p.style.viewTransitionName = shown.has(p.dataset.id) ? '' : `m-${p.dataset.id}`; shown.add(p.dataset.id); });
+  grid.querySelectorAll('.cell').forEach(c => { c.style.viewTransitionName = stage.hidden ? `m-${c.dataset.id}` : ''; });
+}
+
+function draw() {
+  const { level, ids } = state, full = ids.length > 0;
+  document.body.dataset.level = level;
+  if (ids[0]) last = ids[0];
+  if (level !== 'wall') pick(null);
+  grid.hidden = full; stage.hidden = !full;
+  stage.replaceChildren(...ids.map((id, i) => pane(byId[id], i)));
+  $('h1').hidden = full; crumb.hidden = !full;
+  crumb.replaceChildren(...(full ? heading() : []));
+  document.title = (full ? ids.map(id => byId[id].name).join(' and ') + ' · ' : '') + 'The Miniature Chinese World';
+  paper(byId[last]);
+  for (const b of $('#zoom').children) b.dataset.zoom === level ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+  if (level === 'wall') {
+    const cell = grid.querySelector(`[data-id="${CSS.escape(last)}"]`);
+    cell.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (started) cell.querySelector('.open').focus({ preventScroll: true });
+  } else scrollTo({ top: 0, behavior: 'instant' });
+  started = true;
+}
+
+function heading() {
+  if (state.level === 'pair') return [el('b', { textContent: 'Side by side' })];
+  const m = byId[state.ids[0]], step = (d, path, label) => {
+    const b = el('button', { type: 'button', className: 'step', ariaLabel: label });
+    b.innerHTML = `<svg viewBox="0 0 18 18" aria-hidden="true"><path d="${path}"/></svg>`;
+    b.onclick = () => shift(d); return b;
+  };
+  const out = [step(-1, 'M11 3.5L5.5 9l5.5 5.5', 'Previous model'), step(1, 'M7 3.5L12.5 9 7 14.5', 'Next model'), plate(m), el('b', { textContent: m.name })];
+  if (m.versions) {
+    const s = el('select', { ariaLabel: 'Version' }, ...m.versions.map(v => el('option', { value: v.src, textContent: v.label })));
+    s.onchange = () => { stage.querySelector('iframe').src = s.value; };
+    out.push(el('span', { className: 'menu' }, s));
+  }
+  return out;
+}
+// Wallpaper: the nearest world's picture, faded in once it has loaded.
+function paper(m, wait = 0) {
+  clearTimeout(paperTimer);
+  if (!m?.poster) m = open[0];
+  if (!m) return;
+  paperTimer = setTimeout(async () => {
+    const wall = $('#wall');
+    if (wall.dataset.paper === m.id) return;
+    wall.dataset.paper = m.id;
+    const img = el('img', { src: m.poster, alt: '' });
+    try { await img.decode(); } catch { return; }
+    if (wall.dataset.paper !== m.id) return;
+    const before = [...wall.children];
+    const soft = blurred(img);
+    wall.append(soft); soft.offsetWidth; soft.classList.add('on');
+    setTimeout(() => before.forEach(b => b.remove()), 1000);
+  }, wait);
+}
+
+// Blur a thumbnail once instead of asking the browser to blur a full screen on every frame.
+function blurred(img, w = 120, h = 75) {
+  const c = el('canvas', { width: w, height: h }), x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(img, 0, 0, w, h);
+  const px = x.getImageData(0, 0, w, h);
+  let a = Float32Array.from(px.data), b = new Float32Array(a.length);
+  const run = (n, m, step, line, r) => {   // box blur along one axis, edges clamped
+    for (let j = 0; j < m; j++) for (let ch = 0; ch < 3; ch++) {
+      const at = i => a[(j * line + Math.min(n - 1, Math.max(0, i)) * step) * 4 + ch];
+      let sum = 0;
+      for (let i = -r; i <= r; i++) sum += at(i);
+      for (let i = 0; i < n; i++) { b[(j * line + i * step) * 4 + ch] = sum / (2 * r + 1); sum += at(i + r + 1) - at(i - r); }
+    }
+    [a, b] = [b, a];
+  };
+  for (let i = 0; i < 3; i++) { run(w, h, 1, w, 3); run(h, w, w, 1, 3); }
+  for (let i = 0; i < a.length; i += 4) {
+    const grey = a[i] * .3 + a[i + 1] * .59 + a[i + 2] * .11;
+    for (let ch = 0; ch < 3; ch++) px.data[i + ch] = grey + (a[i + ch] - grey) * 1.8;
+  }
+  x.putImageData(px, 0, 0);
+  return c;
+}
+
+// Real refraction at the rim of each floating control. Only Chromium can bend a backdrop with an
+// SVG filter; other browsers keep the plain frosted glass from the stylesheet.
+if (navigator.userAgentData?.brands.some(b => b.brand === 'Chromium') && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
+  const watch = new ResizeObserver(list => list.forEach(e => bend(e.target)));
+  for (const n of document.querySelectorAll('.lead,#zoom,#brief,#pick')) watch.observe(n);
+}
+function bend(node) {
+  const w = node.offsetWidth, h = node.offsetHeight;
+  if (!w || !h) return;
+  const c = el('canvas', { width: w, height: h }), x = c.getContext('2d'), px = x.createImageData(w, h);
+  const r = h / 2, rim = 15;
+  for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k += 4) {
+    const cx = Math.min(Math.max(i + .5, r), w - r), dx = i + .5 - cx, dy = j + .5 - r, d = Math.hypot(dx, dy) || 1;
+    const t = Math.max(0, 1 - (r - d) / rim), push = Math.min(1, t) ** 2.2;   // 0 inside, 1 at the edge
+    px.data[k] = 128 - dx / d * push * 127; px.data[k + 1] = 128 - dy / d * push * 127; px.data[k + 2] = 128; px.data[k + 3] = 255;
+  }
+  x.putImageData(px, 0, 0);
+  const id = `lens-${node.id || 'lead'}`;
+  document.getElementById(id)?.remove();
+  $('#lenses').insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+  node.style.setProperty('--lens', `url(#${id})`);
+  node.style.setProperty('--frost', '9px');
+}
+
+const shift = d => visit(open[(open.findIndex(m => m.id === state.ids[0]) + d + open.length) % open.length].id);
+
+function pane(m, i) {
+  const box = el('div', {});
+  if (m.poster) box.append(el('img', { className: 'shot', src: m.poster, alt: '' }));
+  const f = frame(m);
+  f.allow = 'fullscreen; autoplay';
+  box.append(f);
+  const p = el('section', { className: 'pane', ariaLabel: m.name }, box);
+  p.dataset.id = m.id;
+  if (state.level === 'pair') {
+    const s = el('select', { ariaLabel: i ? 'Model on the right' : 'Model on the left' }, ...open.map(o => el('option', { value: o.id, textContent: o.name, selected: o === m, disabled: o.id === state.ids[1 - i] })));
+    s.onchange = () => visit(state.ids.map((id, j) => j === i ? s.value : id).join('+'));
+    p.prepend(el('header', {}, plate(m), el('span', { className: 'menu' }, s), el('small', { textContent: facts(m) }), el('a', { href: `#${m.id}`, textContent: 'Full' })));
+  }
+  return p;
+}
+
+function frame(m) {
+  const f = el('iframe', { src: m.src, title: `${m.name}’s miniature world` });
+  f.addEventListener('load', () => {
+    f.classList.add('ready');
+    // Escape still steps back out after someone has clicked inside a world.
+    try { f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) back(); }); } catch {}
+  });
+  return f;
+}
+
+// Resting the pointer on a preview runs that world in place, one at a time.
+function wake(cell, m) {
+  sleep();
+  if (state.level !== 'wall' || calm.matches || navigator.connection?.saveData) return;
+  timer = setTimeout(() => {
+    if (zooming) return wake(cell, m);
+    const view = cell.querySelector('.view');
+    awake = frame(m); awake.tabIndex = -1; awake.inert = true;
+    awake.style.setProperty('--s', Math.max(view.clientWidth / 1280, view.clientHeight / 800));
+    view.append(awake);
+  }, 600);
+}
+function sleep() { clearTimeout(timer); awake?.remove(); awake = null; }
+
+function pick(id) {
+  picked = id;
+  $('#pick').hidden = !id;
+  if (id) $('#pick span').textContent = `${byId[id].name} with… choose a second model`;
+  grid.querySelectorAll('.add').forEach(b => {
+    const mine = b.parentNode.dataset.id === id;
+    b.ariaPressed = String(mine);
+    b.textContent = mine ? 'Chosen' : 'Compare';
+  });
+}
+$('#pick button').onclick = () => pick(null);
+
+function back() {
+  if (picked) return pick(null);
+  if (state.ids.length) visit('previews'); else if (state.level === 'wall') visit('');
+}
+$('#zoom').onclick = e => {
+  const z = e.target.closest('button')?.dataset.zoom;
+  if (!z || !models.length || z === state.level) return;
+  if (z === 'index') return visit('');
+  if (z === 'wall') return visit('previews');
+  const a = byId[last]?.src ? last : open[0].id;
+  if (z === 'world') return visit(a);
+  visit(`${a}+${open[(open.findIndex(m => m.id === a) + 1) % open.length].id}`);
+};
+addEventListener('keydown', e => {
+  if (e.target.closest?.('select,dialog') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape') back();
+  else if (state.level === 'world' && e.key === 'ArrowLeft') shift(-1);
+  else if (state.level === 'world' && e.key === 'ArrowRight') shift(1);
+  else if (!state.ids.length && e.key.startsWith('Arrow')) {
+    const cells = [...grid.children], at = cells.indexOf(document.activeElement?.closest('.cell'));
+    if (at < 0) return;
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    const to = cells[at + { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key]];
+    if (to) { e.preventDefault(); to.querySelector('.open').focus(); }
+  }
+});
+
+const dialog = $('#prompt');
+$('#brief').onclick = async () => {
+  dialog.showModal();
+  const pre = dialog.querySelector('pre');
+  if (pre.textContent) return;
+  try { const r = await fetch('prompt.txt'); if (!r.ok) throw 0; pre.textContent = await r.text(); }
+  catch { pre.textContent = 'The prompt could not be loaded. It is stored in prompt.txt.'; }
+};
+$('#close').onclick = () => dialog.close();
+dialog.onclick = e => { if (e.target === dialog) dialog.close(); };

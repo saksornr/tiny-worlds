@@ -1,0 +1,20 @@
+{
+  "name": "nanbeige-miniature-chinese-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "南北阁 (Nanbeige) — The Miniature Chinese World, a procedural interactive 3D diorama in Three.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.184.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}

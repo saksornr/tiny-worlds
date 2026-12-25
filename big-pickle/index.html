@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>南北阁 · The Miniature Chinese World</title>
+    <meta name="description" content="An interactive miniature 3D Chinese garden world built with code." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <div class="overlay">
+        <header class="brand">
+          <p class="brand-mark">南北阁</p>
+          <h1 class="brand-title">The Miniature Chinese World</h1>
+          <p class="brand-sub">A tiny living garden diorama &middot; crafted in code</p>
+        </header>
+
+        <div class="hint" id="hint">
+          <span class="hint-icon">✦</span>
+          <span>Drag to explore &middot; Scroll to zoom &middot; Right-drag to pan</span>
+        </div>
+
+        <div class="controls">
+          <button class="chip" id="btn-time" aria-pressed="false" title="Toggle day / golden hour / night">
+            <span class="chip-dot" id="time-dot"></span>
+            <span id="time-label">Golden Hour</span>
+          </button>
+          <button class="chip" id="btn-tour" aria-pressed="false" title="Toggle cinematic camera tour">
+            <span class="chip-icon">⟡</span>
+            <span id="tour-label">Cinematic Tour</span>
+          </button>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item"><span class="legend-swatch" style="--sw:#e8b7a8"></span>Pavilions</div>
+          <div class="legend-item"><span class="legend-swatch" style="--sw:#8fc7c9"></span>Koi Ponds</div>
+          <div class="legend-item"><span class="legend-swatch" style="--sw:#f2c879"></span>Lanterns</div>
+          <div class="legend-item"><span class="legend-swatch" style="--sw:#9bc48a"></span>Gardens</div>
+        </div>
+
+        <footer class="credit">
+          <span>Made by <strong>南北阁</strong> (Nanbeige) &middot; a hand-built miniature world</span>
+        </footer>
+      </div>
+
+      <div class="vignette"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

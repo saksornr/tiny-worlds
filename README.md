@@ -1,0 +1,70 @@
+---
+title: Nanbeige4.3 3B Creativity Test
+emoji: 🏮
+colorFrom: red
+colorTo: green
+sdk: static
+app_file: index.html
+license: mit
+models:
+  - Nanbeige/Nanbeige4.3-3B
+short_description: One prompt, many AI-built miniature Chinese worlds
+---
+
+# The Miniature Chinese World
+
+Every model gets the same [prompt](prompt.txt). The homepage zooms through the results in steps:
+
+1. **All models** shows a logo and name for each, on one screen.
+2. **Previews** shows six at a time (2 rows, 3 columns) and scrolls to the rest. Rest the pointer on one to run it in place.
+3. **Full** opens one world. The arrow keys move between models and Escape steps back.
+4. **Side by side** runs any two worlds together. The address can be shared, for example `#opus5-6+sonnet5-6`.
+
+## Add a model
+
+Put the build in its own folder here, then run
+
+```sh
+cd tools && npm install && npx playwright-core install chromium && cd ..   # first time only
+node tools/add-model.mjs my-model --name "My Model 1.0" --logo claude --via "Claude Code" --effort xhigh --minutes 30
+```
+
+This compiles the build if it needs it (into `worlds/`), takes its picture and adds it to `models.json`. The model's own folder is not changed. Run it again to update an entry.
+
+- `--logo` is the name of an SVG in `gallery/logos/`. Without one, the first letter is used.
+- `--wait 40` gives slow opening animations time to finish before the picture.
+- `--still` asks for reduced motion, which makes some worlds skip their intro.
+- `--click "#start"` presses a start button before the picture.
+- `--static` publishes the folder's `index.html` as it is, without compiling.
+- `--poster-only` retakes the picture.
+- `--unfinished --note "Why"` lists a model that produced no working world.
+
+Order, names and notes can be edited by hand in `models.json`.
+
+## How the entries were made
+
+| Entry | How it was made |
+| --- | --- |
+| Nanbeige4.3-3B | Claude Code 2.1.337 used a local llama.cpp b13132 endpoint on one NVIDIA H100 80 GB HBM3. Inference used the publisher’s BF16 GGUF conversion, the model’s tool-calling chat template, and a 65,536-token context for the initial build. The repair run used a 131,072-token context and non-thinking mode. |
+| GPT-6.2 Astra | A Codex session using `gpt-6.2-astra` delegated the garden implementation to one subagent using the same model. |
+| Opus 5.6 (`opus5-6/`) | Opus 5.6 with xhigh effort (~58 minutes). Saved in `opus5-6/`. |
+| Sonnet 5.6 (`sonnet5-6/`) | Sonnet 5.6 with xhigh effort (~34 minutes). Saved in `sonnet5-6/`. |
+| Astra 6.3 (`astra6-3/`) | Astra 6.3 with xhigh effort (~24 minutes). Saved in `astra6-3/`. |
+
+The other entries, with their provider and approximate run time, are in `models.json`. Those delegated runs happened in parallel, so their times are only a rough guide. Published copies in `worlds/` had file paths adjusted so they run from any address; no scene code was changed. Flint is published uncompiled because bundling breaks it. Nemotron 3.5 Super VL (`pathMat is not defined`) and Nemotron 3.5 Lightning (a syntax error) still crash in their own scene code after their file paths are corrected, so they are listed without a world.
+
+## The first two entries
+
+The first creative prompt was identical for Nanbeige4.3-3B and GPT-6.2 Astra. After the initial Nanbeige session reached its context limit, Claude Code continued from its generated files with parser and browser diagnostics. The multi-file run still failed to render after those passes. The playable Nanbeige preview uses its authored scene and animation code with integration fixes applied in Codex. These cover invalid JavaScript and geometry buffers, object and shader interfaces, animation wiring, water visibility, camera framing, and responsive controls. Separate single-file export attempts did not supply the displayed scene. The Astra entry was authored and tested through Codex. [Download the original Nanbeige project](runs/nanbeige-original.zip) or [inspect the runtime patch](runs/runtime-fixes.patch). The first comparison page (kept in `gallery/previous/`) and local Three.js packaging were assembled in Codex. The original prompt file’s SHA-256 digest is `8b660e1fe6c389411a72d73358744f956b673743a940999687fc0aeb2e94d0f0`.
+
+The H100 was used during generation. All worlds render on the visitor’s device. [Nanbeige model](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) · [BF16 conversion at the revision used](https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/tree/fe50591c889c2beeb957f0bc39a9bec23783846f)
+
+## Run locally
+
+Download the Space repository, open a terminal in its root directory and run
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the gallery](http://127.0.0.1:8000/) in a browser with WebGL enabled.

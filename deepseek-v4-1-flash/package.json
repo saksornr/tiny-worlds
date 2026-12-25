@@ -1,0 +1,24 @@
+{
+  "name": "nanbeige-miniature-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "南北阁 · The Miniature Chinese World — an interactive procedural 3D diorama",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test:smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/ma-shan-zheng": "^5.3.2",
+    "@fontsource/outfit": "^5.3.1",
+    "@fontsource/zcool-xiaowei": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

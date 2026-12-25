@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c11" />
+  <meta name="description" content="南北阁 · 一匣山河 — 一座完全由代码生成的微缩中国山水园林，可旋转、可云游、可喂鱼。" />
+  <title>南北阁 · 一匣山河 | The Miniature Chinese World</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="微缩中国山水园林三维场景"></canvas>
+    <div class="screen-tint" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">
+          <span>南</span><span>北</span><span>阁</span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-kicker">The Miniature Chinese World</div>
+          <h1>南北阁<span class="dot">·</span><span class="title-cn">一匣山河</span></h1>
+          <p class="brand-sub">方寸之间，自有山水人间</p>
+        </div>
+      </div>
+
+      <nav class="actions" aria-label="场景操作">
+        <button id="tourBtn" class="action-btn" type="button" aria-pressed="false" title="自动云游全园">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 15.5c2.2-3.8 5.1-5.6 8.5-5.6 3.1 0 5.6 1.5 8.5 5.6"/><path d="M5.5 18.5c1.8-1.6 3.9-2.4 6.5-2.4s4.7.8 6.5 2.4"/><path d="M12 9.5V4.2m0 0-3 2.2m3-2.2 3 2.2"/></svg>
+          <span class="btn-label">云游</span>
+          <span class="btn-en">Tour</span>
+        </button>
+        <button id="soundBtn" class="action-btn" type="button" aria-pressed="false" title="开启山水声景">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.2 9.1a4 4 0 0 1 0 5.8"/><path class="wave" d="M17.9 6.6a7.8 7.8 0 0 1 0 10.8"/></svg>
+          <span class="btn-label">声景</span>
+          <span class="btn-en">Sound</span>
+        </button>
+        <button id="homeBtn" class="action-btn" type="button" title="镜头归位">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.3 10v8.6h11.4V10"/><path d="M10 18.6v-4.8h4v4.8"/></svg>
+          <span class="btn-label">归位</span>
+          <span class="btn-en">Reset</span>
+        </button>
+      </nav>
+    </header>
+
+    <aside class="guide" id="guide" aria-label="游园指南">
+      <div class="guide-head">
+        <div>
+          <div class="guide-kicker">游园指南</div>
+          <div class="guide-en">A Stroll Through the Casket</div>
+        </div>
+        <span class="guide-mark" aria-hidden="true">游</span>
+      </div>
+      <ol id="placeList" class="place-list"></ol>
+      <p class="guide-tip"><span class="tip-dot"></span>点击地名，镜头便引你前去。点一点池水，可撒饵喂鱼。</p>
+    </aside>
+
+    <div id="hotspots" class="hotspots" aria-label="景点标记"></div>
+
+    <footer class="dock-wrap">
+      <div class="time-dock" role="group" aria-label="时辰与光影">
+        <div class="dock-now">
+          <span class="dock-eyebrow">时辰</span>
+          <span id="timeName" class="dock-name">暮金</span>
+          <span id="timeEn" class="dock-en">Golden Hour</span>
+        </div>
+        <div class="time-divider" aria-hidden="true"></div>
+        <div class="time-track" id="timeTrack">
+          <span class="track-rail" aria-hidden="true"></span>
+          <span class="track-marker" id="timeMarker" aria-hidden="true"></span>
+          <button class="time-btn" type="button" data-time="dawn"><span class="t-dot"></span><span class="t-zh">朝霞</span><span class="t-en">Dawn</span></button>
+          <button class="time-btn" type="button" data-time="day"><span class="t-dot"></span><span class="t-zh">晴昼</span><span class="t-en">Day</span></button>
+          <button class="time-btn is-active" type="button" data-time="dusk"><span class="t-dot"></span><span class="t-zh">暮金</span><span class="t-en">Dusk</span></button>
+          <button class="time-btn" type="button" data-time="night"><span class="t-dot"></span><span class="t-zh">月夜</span><span class="t-en">Night</span></button>
+        </div>
+        <div class="time-divider" aria-hidden="true"></div>
+        <button id="cycleBtn" class="cycle-btn" type="button" aria-pressed="false" title="让时辰自行流转">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M19.8 4.5v3.8h-3.8"/></svg>
+          <span>自动流转</span>
+        </button>
+      </div>
+      <div class="hint-row">
+        <span id="timeHint" class="time-hint">落日熔金，万家灯火次第亮起</span>
+        <span class="hint-sep" aria-hidden="true">◆</span>
+        <span class="hint-keys"><kbd>拖拽</kbd>旋转<span class="midot">·</span><kbd>滚轮</kbd>缩放<span class="midot">·</span><kbd>右键</kbd>平移<span class="midot">·</span><kbd>点击水面</kbd>喂鱼</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="loader" class="loader" role="status" aria-live="polite">
+      <div class="loader-inner">
+        <div class="loader-seal" aria-hidden="true">南北阁</div>
+        <div class="loader-title">一匣山河</div>
+        <div class="loader-en">The Miniature Chinese World</div>
+        <div class="loader-line"><span></span></div>
+        <div class="loader-note" id="loaderNote">正在铺陈山水，点染灯火…</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Show a helpful message if the module bundle fails to execute
+    window.__bootAt = Date.now();
+    window.addEventListener('error', function (e) {
+      var note = document.getElementById('loaderNote');
+      if (note && !window.__sceneReady) {
+        note.textContent = '加载遇到问题：' + ((e && e.message) || '未知错误');
+        note.style.color = '#f0a58f';
+      }
+    });
+    setTimeout(function () {
+      var note = document.getElementById('loaderNote');
+      if (note && !window.__sceneReady && Date.now() - window.__bootAt > 25000) {
+        note.textContent = '场景仍在生成中，请稍候或刷新页面…';
+      }
+    }, 25000);
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

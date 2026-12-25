@@ -1,0 +1,20 @@
+{
+  "name": "nanbeige-miniature-chinese-world",
+  "version": "1.0.0",
+  "description": "南北阁 · The Miniature Chinese World — Interactive 3D Procedural Diorama",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

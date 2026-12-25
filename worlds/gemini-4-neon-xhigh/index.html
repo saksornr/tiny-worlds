@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>南北阁 · The Miniature Chinese World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-LDf5Fil6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ByDMSbje.css">
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <!-- Subtle top-left title cartouche -->
+    <header class="title-card" id="title-card">
+      <div class="seal-stamp" aria-hidden="true">南北<br />阁印</div>
+      <div class="title-text">
+        <div class="title-cn">南北阁 <span class="title-dot">·</span> 微缩中华</div>
+        <div class="title-en">THE MINIATURE CHINESE WORLD</div>
+      </div>
+    </header>
+
+    <!-- Top-right quick utility bar -->
+    <div class="top-actions" id="top-actions">
+      <button class="icon-pill" id="btn-sound" title="Toggle Pentatonic Ambience">
+        <span class="pill-glyph">♫</span>
+        <span class="pill-label">Sound: Off</span>
+      </button>
+      <button class="icon-pill" id="btn-orbit" title="Toggle Gentle Auto-Orbit">
+        <span class="pill-glyph">◎</span>
+        <span class="pill-label">Auto-Tour</span>
+      </button>
+      <button class="icon-pill" id="btn-hud" title="Toggle UI Visibility (H)">
+        <span class="pill-glyph">❖</span>
+        <span class="pill-label">Hide UI</span>
+      </button>
+    </div>
+
+    <!-- Floating showcase restore button when UI is hidden -->
+    <button class="restore-hud-btn hidden" id="btn-restore-hud" title="Show Controls (H)">
+      南北阁 · Show Controls
+    </button>
+
+    <!-- Landmark poetic tooltip -->
+    <aside class="landmark-toast hidden" id="landmark-toast" role="status" aria-live="polite">
+      <div class="landmark-header">
+        <span class="landmark-cn" id="landmark-cn">凌云北阁</span>
+        <span class="landmark-en" id="landmark-en">North Pavilion</span>
+        <button class="landmark-close" id="landmark-close" aria-label="Close">×</button>
+      </div>
+      <p class="landmark-poem" id="landmark-poem"></p>
+      <p class="landmark-desc" id="landmark-desc"></p>
+    </aside>
+
+    <!-- Bottom control dock -->
+    <nav class="control-dock" id="control-dock" aria-label="Diorama Controls">
+      <!-- Row 1: Lighting Mood & Time Slider -->
+      <div class="dock-section">
+        <div class="section-label">时辰 · Mood</div>
+        <div class="pill-group" id="mood-buttons">
+          <button class="dock-btn" data-mood="dawn" data-time="6.3">晨雾 Dawn</button>
+          <button class="dock-btn" data-mood="noon" data-time="12.5">清昼 Noon</button>
+          <button class="dock-btn active" data-mood="golden" data-time="17.2">暮金 Golden</button>
+          <button class="dock-btn" data-mood="night" data-time="22.2">灯夜 Night</button>
+        </div>
+        <div class="time-slider-wrap">
+          <input
+            type="range"
+            id="time-slider"
+            min="0"
+            max="24"
+            step="0.05"
+            value="17.2"
+            aria-label="Time of Day"
+          />
+          <span class="time-readout" id="time-readout">17:12</span>
+        </div>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <!-- Row 2: Scenic Camera Views -->
+      <div class="dock-section">
+        <div class="section-label">景致 · Views</div>
+        <div class="pill-group" id="view-buttons">
+          <button class="dock-btn active" data-view="overview">全景 Overview</button>
+          <button class="dock-btn" data-view="north">北阁 North</button>
+          <button class="dock-btn" data-view="south">南阁 South</button>
+          <button class="dock-btn" data-view="bridge">拱桥 Bridge</button>
+          <button class="dock-btn" data-view="courtyard">竹院 Zen</button>
+          <button class="dock-btn" data-view="boat">泛舟 Boat</button>
+        </div>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <!-- Row 3: Weather & Interactive Surprises -->
+      <div class="dock-section">
+        <div class="section-label">雅趣 · World</div>
+        <div class="pill-group">
+          <button class="dock-btn active" data-weather="petals">落花 Petals</button>
+          <button class="dock-btn" data-weather="clear">清风 Clear</button>
+          <button class="dock-btn" data-weather="rain">烟雨 Rain</button>
+        </div>
+        <div class="pill-group action-group">
+          <button class="dock-btn accent-btn" id="btn-sky-lantern" title="Release a glowing Kongming sky lantern">
+            ✦ 放天灯 Sky Lantern
+          </button>
+          <button class="dock-btn accent-btn" id="btn-water-lantern" title="Float a glowing lotus lantern on the canal">
+            ✿ 放河灯 Lotus Lantern
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Subtle interaction hint -->
+    <div class="hint-bar" id="hint-bar">
+      Drag to orbit · Scroll to zoom · Right-drag to pan · Click water to summon koi · Click pavilions &amp; bridges to inspect
+    </div>
+
+    <!-- Loading curtain -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-inner">
+        <div class="loading-seal">南北阁</div>
+        <div class="loading-sub">Crafting The Miniature Chinese World…</div>
+      </div>
+    </div>
+
+  </body>
+</html>

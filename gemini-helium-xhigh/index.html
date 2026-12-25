@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>南北阁 · The Miniature Chinese World</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-mood="golden">
+    <div id="canvas-root" aria-label="Interactive 3D Miniature Chinese World"></div>
+
+    <!-- Subtle top-left museum plaque -->
+    <header class="title-plaque" id="title-plaque">
+      <div class="title-row">
+        <span class="seal-stamp" aria-hidden="true">南<br />北</span>
+        <div class="title-text">
+          <h1>南北阁</h1>
+          <p class="subtitle">The Miniature Chinese World · Nanbeige</p>
+        </div>
+      </div>
+      <p class="mood-caption" id="mood-caption">Golden Hour · 暮金 — Amber light across glazed eaves</p>
+    </header>
+
+    <!-- Minimal top-right utility controls -->
+    <div class="top-actions" id="top-actions">
+      <button type="button" class="icon-btn" id="btn-lantern" title="Release a wishing sky lantern (放灯)">
+        <span class="lantern-dot" aria-hidden="true"></span>
+        <span>放灯 Lantern</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-orbit" title="Toggle gentle auto-orbit" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8" stroke-dasharray="4 3" />
+          <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" />
+        </svg>
+        <span>Orbit</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-sound" title="Toggle procedural ambient audio" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path class="sound-waves" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
+          <path class="sound-mute" d="M22 9l-6 6M16 9l6 6" />
+        </svg>
+        <span>Sound</span>
+      </button>
+      <button type="button" class="icon-btn compact" id="btn-hide-ui" title="Hide interface (H)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Restore UI button when hidden -->
+    <button type="button" class="restore-ui-btn" id="btn-show-ui" hidden title="Show interface (H)">
+      <span>南北阁</span>
+      <span class="restore-sub">Show UI</span>
+    </button>
+
+    <!-- Bottom floating museum navigation pill -->
+    <nav class="hud-bar" id="hud-bar" aria-label="Scene Controls">
+      <div class="hud-group" role="group" aria-label="Lighting Mood">
+        <button type="button" class="pill mood-btn" data-mood="morning" title="Morning Mist">晨雾 <span class="pill-sub">Mist</span></button>
+        <button type="button" class="pill mood-btn" data-mood="day" title="Crisp Daylight">晴昼 <span class="pill-sub">Day</span></button>
+        <button type="button" class="pill mood-btn active" data-mood="golden" title="Golden Hour">暮金 <span class="pill-sub">Gold</span></button>
+        <button type="button" class="pill mood-btn" data-mood="night" title="Lantern Night">灯夜 <span class="pill-sub">Night</span></button>
+      </div>
+
+      <span class="hud-divider" aria-hidden="true"></span>
+
+      <div class="hud-group" role="group" aria-label="Camera Viewpoints">
+        <button type="button" class="pill cam-btn active" data-cam="overview">Overview</button>
+        <button type="button" class="pill cam-btn" data-cam="north">北阁 North</button>
+        <button type="button" class="pill cam-btn" data-cam="south">南阁 South</button>
+        <button type="button" class="pill cam-btn" data-cam="bridge">Moon Bridge</button>
+        <button type="button" class="pill cam-btn" data-cam="garden">Garden</button>
+        <button type="button" class="pill cam-btn" data-cam="scroll">Scroll</button>
+      </div>
+    </nav>
+
+    <div class="hint-line" id="hint-line">
+      Drag to orbit · Scroll to zoom · Right-drag to pan · Click water to attract koi · Click pavilions for lanterns
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Subtle loading veil -->
+    <div class="loading-veil" id="loading-veil">
+      <div class="loading-card">
+        <div class="loading-seal">南<br />北</div>
+        <div class="loading-title">南北阁</div>
+        <div class="loading-sub">Crafting miniature pavilions, koi ponds &amp; moving boats…</div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

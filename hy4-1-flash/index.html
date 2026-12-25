@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>南北阁 · The Miniature Chinese World</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <div id="loading" class="loading">
+      <canvas class="loading-seal" id="loading-seal" width="112" height="112"></canvas>
+      <div class="loading-title">南北阁</div>
+      <div class="loading-sub">Carving a tiny world…</div>
+      <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+    </div>
+
+    <header class="hud hud-title" id="hud-title">
+      <div class="brand-row">
+        <canvas id="seal" width="112" height="112" class="seal"></canvas>
+        <div>
+          <div class="eyebrow"><span class="cjk">南北阁 · </span>NÁNBĚIGÉ PRESENTS</div>
+          <h1>The Miniature Chinese World</h1>
+          <div class="subtitle">A living tabletop garden of pavilions, koi &amp; quiet magic</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="caption" class="caption"></div>
+    <div id="tooltip" class="tooltip"></div>
+
+    <nav class="hud hud-views" id="hud-views" aria-label="Camera views">
+      <span class="nav-label">VIEWS</span>
+      <button data-view="overview" class="chip active">Overview</button>
+      <button data-view="pavilion" class="chip">Main Hall</button>
+      <button data-view="pond" class="chip">Lotus Pond</button>
+      <button data-view="bridge" class="chip">Stone Bridge</button>
+      <button data-view="bamboo" class="chip">Bamboo Court</button>
+    </nav>
+
+    <div class="hud hud-moods" id="hud-moods" aria-label="Time of day">
+      <span class="nav-label">HOUR</span>
+      <button data-mood="dawn" class="chip">Dawn</button>
+      <button data-mood="day" class="chip">Day</button>
+      <button data-mood="golden" class="chip active">Golden</button>
+      <button data-mood="night" class="chip">Night</button>
+    </div>
+
+    <div class="hud hud-actions" id="hud-actions">
+      <button id="btn-lanterns" class="action-btn" title="Release sky lanterns">
+        <span class="glyph">✦</span> Sky Lanterns
+      </button>
+      <button id="btn-sound" class="action-btn" title="Toggle ambient sound">
+        <span class="glyph" id="sound-glyph">♪</span> <span id="sound-label">Sound Off</span>
+      </button>
+      <button id="btn-pause" class="action-btn" title="Pause animation">
+        <span class="glyph" id="pause-glyph">❚❚</span> <span id="pause-label">Pause</span>
+      </button>
+    </div>
+
+    <footer class="hud hud-help" id="hud-help">
+      <span><b>Drag</b> orbit</span><i>·</i>
+      <span><b>Scroll</b> zoom</span><i>·</i>
+      <span><b>Right-drag</b> pan</span><i>·</i>
+      <span><b>Click</b> a landmark</span>
+    </footer>
+
+    <div class="vignette"></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

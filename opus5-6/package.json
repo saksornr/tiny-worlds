@@ -1,0 +1,13 @@
+{
+  "name": "miniature-chinese-world",
+  "version": "1.0.0",
+  "description": "An interactive 3D penjing world of two pavilions, built entirely from code.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "vendor": "node tools/vendor.js",
+    "build": "node tools/build.js"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
