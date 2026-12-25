@@ -138,7 +138,8 @@ pre{margin:0;padding:4px 28px 28px;overflow:auto;font:inherit;line-height:1.5;wh
 
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.25,1.12,.35,1)}
 ::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:cover;overflow:clip}
-::view-transition-group(wall){z-index:-1}
+/* No z-index for the wall group: the page's own snapshot is opaque and would hide it during a zoom. */
+::view-transition-old(lead),::view-transition-new(lead),::view-transition-old(zoom),::view-transition-new(zoom),::view-transition-old(brief),::view-transition-new(brief){overflow:visible}
 ::view-transition-group(lead),::view-transition-group(zoom),::view-transition-group(brief),::view-transition-group(pick){z-index:10}
 
 @media(max-width:1080px){#zoom span{display:none}}
