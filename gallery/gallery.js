@@ -5,7 +5,12 @@ const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const grid = $('#grid'), stage = $('#stage'), crumb = $('#crumb');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-let paperTimer, timer, awake, zooming = false, started = false;
+// Cards crop a 16:10 picture, so a tall card needs one wider than itself: 1.6 × the row height in style.css.
+const posterSizes = '(max-width: 760px) max(100vw - 20px, 80svh - 65px, 400px), max((100vw - 56px) / 3, 80svh - 76px, 400px)';
+const posterBase = m => m.poster.replace(/\.[^.]+$/, '');
+const prefetched = new Set();
+let paperTimer, preloadTimer, timer, readyTimer, readyRaf, readyWin, awake, awakeCell, wakeToken = 0, hoverTarget = null, observer;
+let zooming = false, started = false;
 let models = [], byId = {}, open = [], last, picked, state = { level: 'index', ids: [] };
 
 const plate = m => el('span', { className: 'plate' }, mark(m));
@@ -35,30 +40,133 @@ try {
 function build() {
   for (const m of models) {
     const view = el('div', { className: 'view' });
-    if (m.poster) view.append(el('img', { className: 'shot', src: m.poster, alt: '', decoding: 'async' }));
     if (!m.src) view.append(el('p', { className: 'none', textContent: m.note ?? 'No finished world' }));
     const label = el('div', { className: 'label' }, plate(m),
       el('span', {}, el('strong', { textContent: m.name }), el('small', { textContent: m.src ? facts(m) : 'No world' })));
     const button = el('button', { className: 'open', type: 'button', ariaLabel: m.src ? m.name : `${m.name}, no finished world` });
     const cell = el('li', { className: m.src ? 'cell' : 'cell off' }, view, label, button);
     cell.dataset.id = m.id;
+    if (m.blur) cell.style.setProperty('--blur', `url("${m.blur}")`);
     button.onclick = () => {
-      if (state.level === 'index') { last = m.id; return visit('previews'); }
+      if (state.level === 'index') { last = m.id; preloadWallWindow(m.id); return visit('previews'); }
       if (!m.src) return;
       if (picked && picked !== m.id) return visit(`${picked}+${m.id}`);
       visit(m.id);
+    };
+    button.onfocus = () => {
+      if (state.level === 'wall' && m.src) prefetchWorld(m);
     };
     if (m.src) {
       const add = el('button', { className: 'add', type: 'button', textContent: 'Compare', ariaLabel: `Compare ${m.name}`, ariaPressed: 'false' });
       add.onclick = () => picked && picked !== m.id ? visit(`${picked}+${m.id}`) : pick(picked === m.id ? null : m.id);
       cell.append(add);
-      cell.onpointerenter = e => { if (e.pointerType === 'mouse') { wake(cell, m); if (state.level === 'index') paper(m, 180); } };
-      cell.onpointerleave = () => sleep();
+      cell.onpointerenter = e => {
+        if (e.pointerType !== 'mouse') return;
+        if (state.level === 'index') {
+          paper(m, 180);
+          clearTimeout(preloadTimer);
+          preloadTimer = setTimeout(() => { if (state.level === 'index') preloadWallWindow(m.id); }, 180);
+        } else if (state.level === 'wall') {
+          hoverTarget = { cell, m };
+          prefetchWorld(m);
+          wake(cell, m);
+        }
+      };
+      cell.onpointerleave = () => {
+        if (hoverTarget?.cell === cell) hoverTarget = null;
+        clearTimeout(preloadTimer);
+        sleep();
+      };
+      cell.onpointerdown = () => {
+        if (state.level === 'index') preloadWallWindow(m.id);
+        else if (state.level === 'wall') prefetchWorld(m);
+      };
     }
     grid.append(cell);
   }
+  const previewsBtn = $('#zoom [data-zoom="wall"]');
+  if (previewsBtn) {
+    const warm = () => { if (state.level === 'index') preloadWallWindow(last); };
+    previewsBtn.addEventListener('pointerenter', warm);
+    previewsBtn.addEventListener('pointerdown', warm);
+    previewsBtn.addEventListener('focus', warm);
+  }
   fit();
   addEventListener('resize', fit);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sleep(); });
+}
+
+function posterPicture(m, { eager = false, small = false, className = 'shot' } = {}) {
+  const base = posterBase(m);
+  const srcset = ext => small
+    ? `${base}-480.${ext}`
+    : `${base}-480.${ext} 480w, ${base}-960.${ext} 960w, ${base}-1280.${ext} 1280w`;
+  const img = el('img', {
+    className,
+    src: small ? `${base}-480.webp` : `${base}-960.webp`,
+    srcset: srcset('webp'),
+    alt: '',
+    decoding: 'async',
+    loading: eager ? 'eager' : 'lazy',
+  });
+  if (!small) img.sizes = posterSizes;
+  if (eager) img.fetchPriority = 'high';
+  return el('picture', {},
+    el('source', { type: 'image/avif', srcset: srcset('avif'), ...(small ? {} : { sizes: posterSizes }) }),
+    el('source', { type: 'image/webp', srcset: srcset('webp'), ...(small ? {} : { sizes: posterSizes }) }),
+    img,
+  );
+}
+
+function mountCardPoster(cell, m, eager = false) {
+  if (!m?.poster || cell.dataset.poster) return;
+  cell.dataset.poster = '1';
+  const pic = posterPicture(m, { eager });
+  const img = pic.querySelector('img');
+  const done = () => img.classList.add('loaded');
+  if (img.complete && img.naturalWidth) done();
+  else {
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', () => { delete cell.dataset.poster; pic.remove(); }, { once: true });
+  }
+  cell.querySelector('.view').prepend(pic);
+}
+
+// Preload the visible 2×3 window of posters around focusId when the user signals intent.
+function preloadWallWindow(focusId) {
+  if (!models.length || navigator.connection?.saveData) return;
+  const at = Math.max(0, models.findIndex(m => m.id === focusId));
+  const start = Math.max(0, Math.min(models.length - 6, Math.floor(at / 3) * 3));
+  for (let i = start; i < Math.min(models.length, start + 6); i++) {
+    const m = models[i], cell = grid.children[i];
+    if (cell && m?.poster) mountCardPoster(cell, m, true);
+  }
+}
+
+function hydrateWall(focusId) {
+  preloadWallWindow(focusId);
+  if (!('IntersectionObserver' in window)) {
+    for (let i = 0; i < models.length; i++) mountCardPoster(grid.children[i], models[i], false);
+    return;
+  }
+  observer ??= new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const cell = e.target;
+      observer.unobserve(cell);
+      mountCardPoster(cell, byId[cell.dataset.id], false);
+    }
+  }, { rootMargin: '400px 0px' });
+  for (let i = 0; i < models.length; i++) {
+    const cell = grid.children[i];
+    if (!cell.dataset.poster && models[i]?.poster) observer.observe(cell);
+  }
+}
+
+function prefetchWorld(m) {
+  if (!m?.src || prefetched.has(m.id) || navigator.connection?.saveData || zooming) return;
+  prefetched.add(m.id);
+  document.head.append(el('link', { rel: 'prefetch', as: 'document', href: m.src }));
 }
 
 // Choose the column count that shows every model on one screen with the squarest cells.
@@ -84,11 +192,17 @@ const visit = hash => { location.hash = hash; };
 
 function go(next) {
   sleep();
+  if (next.level !== 'wall') hoverTarget = null;
+  clearTimeout(preloadTimer);
   if (!document.startViewTransition || calm.matches || document.hidden) { state = next; return draw(); }
   tag();
   zooming = true;
   const t = document.startViewTransition(() => { state = next; draw(); tag(); });
-  t.finished.finally(() => { zooming = false; document.querySelectorAll('.cell,.pane').forEach(n => { n.style.viewTransitionName = ''; }); });
+  t.finished.finally(() => {
+    zooming = false;
+    document.querySelectorAll('.cell,.pane').forEach(n => { n.style.viewTransitionName = ''; });
+    if (state.level === 'wall' && hoverTarget) wake(hoverTarget.cell, hoverTarget.m);
+  });
 }
 // The same name on a cell and on the full world is what makes one zoom into the other.
 function tag() {
@@ -110,6 +224,7 @@ function draw() {
   paper(byId[last]);
   for (const b of $('#zoom').children) b.dataset.zoom === level ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
   if (level === 'wall') {
+    hydrateWall(last);
     const cell = grid.querySelector(`[data-id="${CSS.escape(last)}"]`);
     cell.scrollIntoView({ block: 'start', behavior: 'instant' });
     if (started) cell.querySelector('.open').focus({ preventScroll: true });
@@ -132,7 +247,7 @@ function heading() {
   }
   return out;
 }
-// Wallpaper: the nearest world's picture, faded in once it has loaded.
+// Wallpaper: the nearest world's tiny thumbnail, faded in once it has loaded.
 function paper(m, wait = 0) {
   clearTimeout(paperTimer);
   if (!m?.poster) m = open[0];
@@ -141,7 +256,7 @@ function paper(m, wait = 0) {
     const wall = $('#wall');
     if (wall.dataset.paper === m.id) return;
     wall.dataset.paper = m.id;
-    const img = el('img', { src: m.poster, alt: '' });
+    const img = el('img', { src: `${posterBase(m)}-wall.webp`, alt: '' });
     try { await img.decode(); } catch { return; }
     if (wall.dataset.paper !== m.id) return;
     const before = [...wall.children];
@@ -204,8 +319,9 @@ const shift = d => visit(open[(open.findIndex(m => m.id === state.ids[0]) + d + 
 
 function pane(m, i) {
   const box = el('div', {});
-  if (m.poster) box.append(el('img', { className: 'shot', src: m.poster, alt: '' }));
-  const f = frame(m);
+  if (m.blur) box.style.setProperty('--blur', `url("${m.blur}")`);
+  if (m.poster) box.append(posterPicture(m, { eager: true, small: true }));
+  const f = frame(m, false);
   f.allow = 'fullscreen; autoplay';
   box.append(f);
   const p = el('section', { className: 'pane', ariaLabel: m.name }, box);
@@ -218,29 +334,91 @@ function pane(m, i) {
   return p;
 }
 
-function frame(m) {
+function frame(m, isPreview = true, token = 0, onReady) {
   const f = el('iframe', { src: m.src, title: `${m.name}’s miniature world` });
-  f.addEventListener('load', () => {
+  const reveal = () => {
+    if ((isPreview && token !== wakeToken) || !f.isConnected || f.classList.contains('ready')) return;
     f.classList.add('ready');
+    onReady?.();
+  };
+  f.addEventListener('load', () => {
     // Escape still steps back out after someone has clicked inside a world.
     try { f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) back(); }); } catch {}
+    if (!isPreview) return waitForPaint(f, 0, false, 2, 0, reveal);
+    if (token !== wakeToken || !f.isConnected) return;
+    waitForPaint(f, token, true, 3, 200, reveal);
   });
   return f;
+}
+
+// Wait until a same-origin world has created its canvas and painted a few frames, without editing it.
+function waitForPaint(f, token, isPreview, frames, settleMs, done) {
+  const active = () => (!isPreview || token === wakeToken) && f.isConnected;
+  let win, doc;
+  try { win = f.contentWindow; doc = f.contentDocument; } catch { return done(); }
+  if (!win || !doc) return done();
+
+  const startTicks = () => {
+    if (!active()) return;
+    let left = frames;
+    const tick = () => {
+      if (!active()) return;
+      if (--left > 0) {
+        const id = win.requestAnimationFrame(tick);
+        if (isPreview) { readyWin = win; readyRaf = id; }
+      } else if (settleMs) {
+        const tid = setTimeout(() => { if (active()) done(); }, settleMs);
+        if (isPreview) readyTimer = tid;
+      } else done();
+    };
+    const id = win.requestAnimationFrame(tick);
+    if (isPreview) { readyWin = win; readyRaf = id; }
+  };
+
+  let polls = 0;
+  const check = () => {
+    if (!active()) return;
+    const c = doc.querySelector('canvas');
+    if (c && c.width > 100 && c.height > 100) return startTicks();
+    if (++polls < 25) {
+      const tid = setTimeout(check, 80);
+      if (isPreview) readyTimer = tid;
+    } else startTicks();
+  };
+  check();
 }
 
 // Resting the pointer on a preview runs that world in place, one at a time.
 function wake(cell, m) {
   sleep();
-  if (state.level !== 'wall' || calm.matches || navigator.connection?.saveData) return;
+  if (state.level !== 'wall' || calm.matches || navigator.connection?.saveData || document.hidden || zooming) return;
+  const token = wakeToken;
   timer = setTimeout(() => {
-    if (zooming) return wake(cell, m);
+    if (token !== wakeToken || zooming || state.level !== 'wall' || document.hidden) return;
     const view = cell.querySelector('.view');
-    awake = frame(m); awake.tabIndex = -1; awake.inert = true;
+    awakeCell = cell;
+    awake = frame(m, true, token, () => {
+      if (token === wakeToken && awakeCell === cell) cell.classList.add('live');
+    });
+    awake.tabIndex = -1; awake.inert = true;
     awake.style.setProperty('--s', Math.max(view.clientWidth / 1280, view.clientHeight / 800));
     view.append(awake);
   }, 600);
 }
-function sleep() { clearTimeout(timer); awake?.remove(); awake = null; }
+function sleep() {
+  wakeToken++;
+  clearTimeout(timer);
+  clearTimeout(readyTimer);
+  try { if (readyRaf != null) readyWin?.cancelAnimationFrame(readyRaf); } catch {}
+  readyRaf = null; readyWin = null;
+  awakeCell?.classList.remove('live');
+  awakeCell = null;
+  if (awake) {
+    awake.src = 'about:blank';
+    awake.remove();
+    awake = null;
+  }
+}
 
 function pick(id) {
   picked = id;

@@ -7,7 +7,8 @@
       "effort": "xhigh",
       "minutes": 58,
       "src": "opus5-6/index.html",
-      "poster": "gallery/posters/opus5-6.jpg"
+      "poster": "gallery/posters/opus5-6.jpg",
+      "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCdMoABMhVFyCKOagAA+EGPTmGitGE85oeGzQ465FOo8Nxl7UVmbSxLRhk2Y+no+n+1VU8y8OPA371eAd4GwtNsxG2kLrr1pzQV393wwkUgjLOHuAUzyoYZwLeLTGNt825lXwl/lG9ftikkQZ/Zjga8B55aDYszFoU8BQZf6rZwM9bgAA=="
     },
     {
       "id": "sonnet5-6",
@@ -16,7 +17,8 @@
       "effort": "xhigh",
       "minutes": 34,
       "src": "sonnet5-6/dist/index.html",
-      "poster": "gallery/posters/sonnet5-6.jpg"
+      "poster": "gallery/posters/sonnet5-6.jpg",
+      "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoYAA8APu1iqk2ppaQiMAgBMB2JYwC/OCHN0yhIRJzFXyVY+AD+tMcG12/D5MlTsHryzuXOGOYAcSfWgrhn5eTbl9TWPVlExxgVkxsAZt8gTvQkAAGEQBPagAA="
     },
     {
       "id": "astra6-3",
@@ -25,7 +27,8 @@
       "effort": "xhigh",
       "minutes": 24,
       "src": "astra6-3/index.html",
-      "poster": "gallery/posters/astra6-3.jpg"
+      "poster": "gallery/posters/astra6-3.jpg",
+      "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdMoADQ6uZhf8Uhdjv9PdHAAD+556XlTmh8L0+sOs+9EaErFZ/AAPFlPIgPVu2cSqhYk0jWnVEy9cwD0Ei21Yq3zy+kgUJOOfeY7WhaGo0IgHzTHJR1s9DuQEsIC0YI0OLkfuFtX/N3VjoTJzYa8vHj675n3jkaAAA"
     },
     {
       "id": "astra",
@@ -33,7 +36,8 @@
       "logo": "openai",
       "via": "Codex",
       "src": "astra/index.html",
-      "poster": "gallery/posters/astra.jpg"
+      "poster": "gallery/posters/astra.jpg",
+      "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JQBdmUABoL67kU36Lu8Va63AAAP7q5Wb/xSLVZTcyjE7DLARjh09P+OcIl6Ao+WQBUE1BdUWiGU0+u5RQ3DkubDuqWeX1Fm7kkwpYj6FTQ3RtNiYC6EXGocnVpQnNI3wXWlc3YKhm8QoO4jf0Htd3zS4AAA=="
     },
     {
       "id": "gemini-4-neon-xhigh",
@@ -43,7 +47,8 @@
       "effort": "xhigh",
       "minutes": 26,
       "src": "worlds/gemini-4-neon-xhigh/index.html",
-      "poster": "gallery/posters/gemini-4-neon-xhigh.jpg"
+      "poster": "gallery/posters/gemini-4-neon-xhigh.jpg",
+      "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdMoKP+ArvFuILZEl85FaGDTSoAOAdOBk6KbOfWSCJlgX7vy/BXtYOn1AVoqp+GAzzatMgwPNi8dvCK1K0xS1U9li8R2SnRSpXUfCwyWqwJgm6rFGPQ2e47Hg1aq6HxiHZI8PlLch9UL282ecr5VECEjeiSS3s9GIoCCsCAAAA"
     },
     {
       "id": "gemini-helium-xhigh",
@@ -53,7 +58,8 @@
       "effort": "xhigh",
       "minutes": 12,
       "src": "worlds/gemini-helium-xhigh/index.html",
-      "poster": "gallery/posters/gemini-helium-xhigh.jpg"
+      "poster": "gallery/posters/gemini-helium-xhigh.jpg",
+      "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoYAA8APu1iqU2ppaQiMAgBMB2JZACdMoBOO57rApcoG4v01kLGgAD+Hh7mNmSSvuaAMI89Scoxv/tpHdYxFVIQyhyJ8cUaBzDybQVyhPB+XeV+al3xalZzuRKM7jNHWY8MFynbwFTLVmVwyQrFa3dZd9AAAA=="
     },
     {
       "id": "deepseek-v4-1-flash",
@@ -63,7 +69,8 @@
       "note": "Hit the free usage limit after the build was written",
       "minutes": 85,
       "src": "worlds/deepseek-v4-1-flash/index.html",
-      "poster": "gallery/posters/deepseek-v4-1-flash.jpg"
+      "poster": "gallery/posters/deepseek-v4-1-flash.jpg",
+      "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCdACF4/6qpplLCbs4sEADeM46Vf2hjsJIevaBvslxdh6Uzo+zUrT9Q1aSRXwm1IQGJpL9kPnmSyIh4g8P9eGpdQfDZcQOgEVxsVCgVFLVXbkjLgOq3+fIkbvUUqzh39WEvHVRIFZMAAAA="
     },
     {
       "id": "muse-ember-1-1",
@@ -72,14 +79,16 @@
       "via": "OpenCode",
       "minutes": 17,
       "src": "worlds/muse-ember-1-1/index.html",
-      "poster": "gallery/posters/muse-ember-1-1.jpg"
+      "poster": "gallery/posters/muse-ember-1-1.jpg",
+      "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdMoR3A8ABzyBG+7TIfoBYg2zgAAD9/G9vDo9iJnjj0zWFG/7LoWkYFiJ58++0h3Cx0dK90ctVm+mP7vLkOLHdwOGeXxjy2rK71vunWSlrJkTTsRRPoVFa1PxPDg4GAfOa1a+we7P0h7rOE+Kwfb4MwBfU8ROsjUbCgAA="
     },
     {
       "id": "hy4-1-flash",
       "name": "Hy4.1 Flash",
       "logo": "hunyuan",
       "src": "worlds/hy4-1-flash/index.html",
-      "poster": "gallery/posters/hy4-1-flash.jpg"
+      "poster": "gallery/posters/hy4-1-flash.jpg",
+      "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdACHofZXhgAew1zkvVAAAyjwM3ul7NOWrt2mc7qJPZ2UQsO+KW87pX+rAo5pL/vyXDo5OXksY8cUFbo73gs3HLI/2YqAu5n3InSwm2QtXIgN4x5aIZWYpZAyMBDzIh4e+HoUvxCGmye/wAA=="
     },
     {
       "id": "flint-v1-1",
@@ -88,7 +97,8 @@
       "via": "OpenCode",
       "minutes": 45,
       "src": "worlds/flint-v1-1/index.html",
-      "poster": "gallery/posters/flint-v1-1.jpg"
+      "poster": "gallery/posters/flint-v1-1.jpg",
+      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoYAA8APu1oqk6ppiQiMAgBMB2JZACdIKnDAd/gvm20PLHyKOKaAP7C9SCnVIintwAppEKTCu5fEiyVhRVw5tZMv/CALffWtbJ8JfkrIXMKX/ryoLSo2BKhTqZr+fVCBFIwPreLmRGvhqBseIIzA/6//L/d9v1+p9PUAAAA"
     },
     {
       "id": "big-pickle",
@@ -97,7 +107,8 @@
       "via": "OpenCode",
       "minutes": 12,
       "src": "worlds/big-pickle/index.html",
-      "poster": "gallery/posters/big-pickle.jpg"
+      "poster": "gallery/posters/big-pickle.jpg",
+      "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JaAAAUwJAnjpKqUnKgMwA/tRdE7RJYoGrwukKbJMt37GK2Zww0JnaQTAcsH9yf1ORlVV37CRp73C5cYToSx7Numt700WlT6NB5Mg/FkZQ836TbRBx4YkjRgAAAA=="
     },
     {
       "id": "iceman",
@@ -106,7 +117,8 @@
       "via": "OpenCode",
       "minutes": 12,
       "src": "worlds/iceman/index.html",
-      "poster": "gallery/posters/iceman.jpg"
+      "poster": "gallery/posters/iceman.jpg",
+      "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdMoADUiTyHKL9w5LOYwWiAAD+34M2RKI5Vlyt7OTvmXg9nChpG+okt85pKWIiWiNJJ+pC2sZaeqfTz9G5kAEfxeHm74N5LsDi3DAkBwQ2BUhU2toQwkwAAA=="
     },
     {
       "id": "openrouter-nemotron-3-5-super-vl",
@@ -134,7 +146,8 @@
           "label": "Original run",
           "src": "runs/original/index.html"
         }
-      ]
+      ],
+      "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoYAA8APu1iqk4ppaQiMAgBMB2JQBOkEnhgaqLq49UUUf7gMAD+0KwMCnGj2of5xCCm9CAxAojcUx2VZsiGr+BqanIuY7/wmhx2OB+fN4sgAA=="
     },
     {
       "id": "mimo-v2-6-flash",

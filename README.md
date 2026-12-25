@@ -29,14 +29,15 @@ cd tools && npm install && npx playwright-core install chromium && cd ..   # fir
 node tools/add-model.mjs my-model --name "My Model 1.0" --logo claude --via "Claude Code" --effort xhigh --minutes 30
 ```
 
-This compiles the build if it needs it (into `worlds/`), takes its picture and adds it to `models.json`. The model's own folder is not changed. Run it again to update an entry.
+This compiles the build if it needs it (into `worlds/`), takes its picture (plus responsive AVIF/WebP variants, a tiny wallpaper thumbnail, and an inline blur placeholder), and adds it to `models.json`. The model's own folder is not changed. Run it again to update an entry.
 
 - `--logo` is the name of an SVG in `gallery/logos/`. Without one, the first letter is used.
 - `--wait 40` gives slow opening animations time to finish before the picture.
 - `--still` asks for reduced motion, which makes some worlds skip their intro.
 - `--click "#start"` presses a start button before the picture.
 - `--static` publishes the folder's `index.html` as it is, without compiling.
-- `--poster-only` retakes the picture.
+- `--poster-only` retakes the picture and regenerates its variants.
+- `--regen-posters` regenerates all variants and blur placeholders from the existing `gallery/posters/*.jpg` files.
 - `--unfinished --note "Why"` lists a model that produced no working world.
 
 Order, names and notes can be edited by hand in `models.json`.

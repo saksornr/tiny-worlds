@@ -18,15 +18,29 @@ const { values: o, positionals } = parseArgs({ allowPositionals: true, options: 
   name: { type: 'string' }, logo: { type: 'string' }, via: { type: 'string' }, effort: { type: 'string' },
   minutes: { type: 'string' }, note: { type: 'string' }, id: { type: 'string' }, click: { type: 'string' },
   wait: { type: 'string', default: '9' }, static: { type: 'boolean' }, still: { type: 'boolean' }, unfinished: { type: 'boolean' },
-  'poster-only': { type: 'boolean' } } });
+  'poster-only': { type: 'boolean' }, 'regen-posters': { type: 'boolean' } } });
 const fail = m => { console.error('✗ ' + m); process.exit(1); };
+const manifestPath = join(root, 'models.json');
+const load = () => existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : { models: [] };
+
+if (o['regen-posters']) {
+  const manifest = load();
+  for (const m of manifest.models) {
+    if (!m.poster) continue;
+    const src = join(root, m.poster);
+    if (!existsSync(src)) fail(`Missing poster: ${m.poster}`);
+    m.blur = await makeVariants(src, m.id);
+    console.log(`✓ generated poster variants for ${m.id}`);
+  }
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+  process.exit(0);
+}
+
 if (!positionals[0]) fail('Give the folder that holds the build, e.g. node tools/add-model.mjs my-model --name "My Model"');
 const dir = resolve(root, positionals[0]);
 if (!existsSync(dir)) fail(`No such folder: ${dir}`);
 if (dir !== root && !dir.startsWith(root + sep)) fail('The build has to live inside this project folder.');
 
-const manifestPath = join(root, 'models.json');
-const load = () => existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : { models: [] };
 const id = o.id ?? basename(dir).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const old = load().models.find(m => m.id === id) ?? {};
 const name = o.name ?? old.name ?? fail('--name is required for a new model.');
@@ -36,7 +50,7 @@ const entry = { ...old, id, name };
 for (const k of ['logo', 'via', 'effort', 'note']) if (o[k] !== undefined) entry[k] = o[k];
 if (o.minutes !== undefined) entry.minutes = Number(o.minutes);
 
-if (o.unfinished) { delete entry.src; delete entry.poster; entry.unfinished = true; }
+if (o.unfinished) { delete entry.src; delete entry.poster; delete entry.blur; entry.unfinished = true; }
 else {
   delete entry.unfinished;
   if (!o['poster-only']) entry.src = publish();
@@ -98,6 +112,25 @@ async function poster() {
     mkdirSync(join(root, 'gallery/posters'), { recursive: true });
     entry.poster = `gallery/posters/${id}.jpg`;
     await page.screenshot({ path: join(root, entry.poster), type: 'jpeg', quality: 84, timeout: 120000 });
+    entry.blur = await makeVariants(join(root, entry.poster), id);
     if (errors.length) console.warn(`! ${name} logged browser errors:\n  ` + [...new Set(errors)].slice(0, 5).join('\n  '));
   } finally { await browser.close(); server.close(); }
+}
+
+// Generate responsive AVIF/WebP posters, a tiny wallpaper image, and an inline blur placeholder.
+async function makeVariants(src, id) {
+  const { default: sharp } = await import('sharp');
+  const out = join(root, 'gallery/posters');
+  mkdirSync(out, { recursive: true });
+  const base = join(out, id);
+  await sharp(src).resize(120, 75, { fit: 'cover' }).webp({ quality: 55, effort: 4 }).toFile(`${base}-wall.webp`);
+  for (const w of [480, 960, 1280]) {
+    const h = Math.round(w * 800 / 1280);
+    await Promise.all([
+      sharp(src).resize(w, h, { fit: 'cover', withoutEnlargement: true }).webp({ quality: 78, effort: 5 }).toFile(`${base}-${w}.webp`),
+      sharp(src).resize(w, h, { fit: 'cover', withoutEnlargement: true }).avif({ quality: 52, effort: 2 }).toFile(`${base}-${w}.avif`),
+    ]);
+  }
+  const blur = await sharp(src).resize(24, 15, { fit: 'cover' }).webp({ quality: 40, effort: 4 }).toBuffer();
+  return `data:image/webp;base64,${blur.toString('base64')}`;
 }
