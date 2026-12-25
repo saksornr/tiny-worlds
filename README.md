@@ -68,3 +68,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open [the gallery](http://127.0.0.1:8000/) in a browser with WebGL enabled.
+
+## License
+
+The gallery is [MIT licensed](LICENSE). Bundled fonts (SIL Open Font License), Three.js (MIT) and the logo files keep their own licenses, and the logos are trademarks of their owners.
