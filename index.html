@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Miniature Chinese World</title>
-<meta name="description" content="Many AI models got the same prompt. Explore the miniature Chinese worlds they built, and compare them.">
+<meta name="description" content="Many AI models got the same prompts. Explore the miniature gardens and cities they built, and compare them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tiny.saksorn.com/">
 <meta property="og:title" content="The Miniature Chinese World">
@@ -31,7 +31,14 @@
     <button type="button" data-zoom="world"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3h16v12H1z"/></svg><span>World</span></button>
     <button type="button" data-zoom="pair"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3h7.4v12H1zM9.6 3H17v12H9.6z"/></svg><span>Compare</span></button>
   </nav>
+  <div class="tools">
+  <nav id="sets" class="glass" aria-label="Prompt set">
+    <button type="button" data-set="garden">Garden</button>
+    <button type="button" data-set="china">China</button>
+    <button type="button" data-set="usa">USA</button>
+  </nav>
   <button type="button" id="brief" class="glass" aria-haspopup="dialog">Prompt</button>
+  </div>
 </header>
 <main>
   <ul id="grid" aria-label="Models"></ul>

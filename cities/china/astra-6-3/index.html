@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <meta name="theme-color" content="#e3eee5" />
+    <title>Chongqing · The Miniature Chinese City</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect rx='9' width='40' height='40' fill='%23c4472e'/%3E%3Ctext x='20' y='30' font-size='29' font-weight='700' text-anchor='middle' fill='%23fff9e8'%3E重%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="sky" id="sky"></div>
+    <main id="view" tabindex="0" aria-label="Interactive 3D miniature of Chongqing"></main>
+    <header>
+      <div class="overline">The Miniature Chinese City</div>
+      <h1>Chongqing<span lang="zh-CN" class="seal">重庆</span></h1>
+      <div class="coords">29°33′ N <i></i> 106°33′ E</div>
+    </header>
+    <nav class="light-controls" aria-label="Scene settings">
+      <div class="pill" id="light" role="group" aria-label="Lighting">
+        <button data-icon="sun" aria-label="Daylight" aria-pressed="true" title="Daylight"></button>
+        <button data-icon="sunset" aria-label="Golden hour" aria-pressed="false" title="Golden hour"></button>
+        <button data-icon="moon" aria-label="Night" aria-pressed="false" title="Night"></button>
+      </div>
+      <button
+        class="pill single"
+        data-icon="pause"
+        id="play"
+        aria-label="Pause motion"
+        title="Pause motion (Space)"
+      ></button>
+    </nav>
+    <div class="dock">
+      <div class="pill selector">
+        <button data-icon="left" id="prev" aria-label="Previous view" title="Previous view"></button>
+        <button id="place" aria-expanded="false" aria-controls="stops">
+          <span data-icon="cube"></span><span id="label">City overview</span><span data-icon="up"></span>
+        </button>
+        <button data-icon="right" id="next" aria-label="Next view" title="Next view"></button>
+      </div>
+      <div class="pill" id="stops" hidden></div>
+    </div>
+    <aside class="guide">
+      <button aria-label="Reset view" title="Reset view (R)" id="compass">
+        <svg viewBox="0 0 68 68" width="68" height="68" aria-hidden="true">
+          <circle
+            cx="34"
+            cy="34"
+            r="25.5"
+            stroke-width="1.6"
+            stroke="currentColor"
+            stroke-dasharray="1.23 5.446"
+            fill="none"
+          />
+          <circle cx="34" cy="34" r="29" stroke-width=".8" stroke="currentColor" opacity=".45" fill="none" />
+          <g id="needle">
+            <path d="M34 15 40 35 34 32 28 35Z" fill="#ce4226" />
+            <path d="M34 53 40 33 34 36 28 33Z" fill="currentColor" />
+            <text
+              text-anchor="middle"
+              x="34"
+              y="12"
+              stroke="none"
+              font-weight="800"
+              font-size="10"
+              fill="currentColor"
+            >
+              N
+            </text>
+          </g>
+        </svg>
+      </button>
+      <div class="instructions">
+        <div><span data-icon="orbit"></span>Drag to orbit</div>
+        <div><span data-icon="scroll"></span>Scroll to zoom</div>
+        <div><span data-icon="pan"></span>Right-drag to pan</div>
+      </div>
+    </aside>
+    <nav class="zoom pill" aria-label="Camera">
+      <button data-icon="plus" aria-label="Zoom in" id="in" title="Zoom in"></button>
+      <button data-icon="minus" aria-label="Zoom out" id="out" title="Zoom out"></button>
+      <button data-icon="home" aria-label="Fit city" id="home" title="Reset view (R)"></button>
+    </nav>
+    <div id="loading" role="status"><span></span>Assembling Chongqing…</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

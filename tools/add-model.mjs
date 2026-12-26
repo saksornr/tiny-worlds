@@ -2,7 +2,7 @@
 // Publish one model's build to the gallery.
 //   node tools/add-model.mjs <folder> --name "Model 1.0" [--logo claude] [--via "Claude Code"]
 //        [--effort xhigh] [--minutes 58] [--note "..."] [--id slug] [--click "css selector"]
-//        [--wait 9] [--still] [--static] [--unfinished] [--poster-only]
+//        [--set usa|china --city "San Francisco"] [--wait 9] [--still] [--static] [--unfinished] [--poster-only]
 // The model's own folder is never modified. Running it again for the same id updates the entry.
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -17,6 +17,7 @@ const root = resolve(tools, '..');
 const { values: o, positionals } = parseArgs({ allowPositionals: true, options: {
   name: { type: 'string' }, logo: { type: 'string' }, via: { type: 'string' }, effort: { type: 'string' },
   minutes: { type: 'string' }, note: { type: 'string' }, id: { type: 'string' }, click: { type: 'string' },
+  set: { type: 'string' }, city: { type: 'string' },
   wait: { type: 'string', default: '9' }, static: { type: 'boolean' }, still: { type: 'boolean' }, unfinished: { type: 'boolean' },
   'poster-only': { type: 'boolean' }, 'regen-posters': { type: 'boolean' } } });
 const fail = m => { console.error('✗ ' + m); process.exit(1); };
@@ -29,7 +30,7 @@ if (o['regen-posters']) {
     if (!m.poster) continue;
     const src = join(root, m.poster);
     if (!existsSync(src)) fail(`Missing poster: ${m.poster}`);
-    m.blur = await makeVariants(src, m.id);
+    m.blur = await makeVariants(src, m.id, m.set);
     console.log(`✓ generated poster variants for ${m.id}`);
   }
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
@@ -43,11 +44,12 @@ if (dir !== root && !dir.startsWith(root + sep)) fail('The build has to live ins
 
 const id = o.id ?? basename(dir).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const old = load().models.find(m => m.id === id) ?? {};
+if (o.set && !['usa', 'china'].includes(o.set)) fail('--set is usa or china. Leave it out for the garden prompt.');
 const name = o.name ?? old.name ?? fail('--name is required for a new model.');
 if (o.logo && !existsSync(join(root, 'gallery/logos', o.logo + '.svg'))) fail(`gallery/logos/${o.logo}.svg does not exist. Add the SVG first.`);
 
 const entry = { ...old, id, name };
-for (const k of ['logo', 'via', 'effort', 'note']) if (o[k] !== undefined) entry[k] = o[k];
+for (const k of ['set', 'city', 'logo', 'via', 'effort', 'note']) if (o[k] !== undefined) entry[k] = o[k];
 if (o.minutes !== undefined) entry.minutes = Number(o.minutes);
 
 if (o.unfinished) { delete entry.src; delete entry.poster; delete entry.blur; entry.unfinished = true; }
@@ -112,22 +114,24 @@ async function poster() {
     mkdirSync(join(root, 'gallery/posters'), { recursive: true });
     entry.poster = `gallery/posters/${id}.jpg`;
     await page.screenshot({ path: join(root, entry.poster), type: 'jpeg', quality: 84, timeout: 120000 });
-    entry.blur = await makeVariants(join(root, entry.poster), id);
+    entry.blur = await makeVariants(join(root, entry.poster), id, entry.set);
     if (errors.length) console.warn(`! ${name} logged browser errors:\n  ` + [...new Set(errors)].slice(0, 5).join('\n  '));
   } finally { await browser.close(); server.close(); }
 }
 
 // Generate responsive AVIF/WebP posters, a tiny wallpaper image, and an inline blur placeholder.
-async function makeVariants(src, id) {
+async function makeVariants(src, id, set) {
   const { default: sharp } = await import('sharp');
   const out = join(root, 'gallery/posters');
   mkdirSync(out, { recursive: true });
   const base = join(out, id);
   await sharp(src).resize(120, 75, { fit: 'cover' }).webp({ quality: 55, effort: 4 }).toFile(`${base}-wall.webp`);
   // Home icon: a square from the middle of the picture, where the world is.
+  // The city sets hold fewer models, so their icons are shown larger.
+  const icon = set ? 360 : 192;
   const { width, height } = await sharp(src).metadata(), side = Math.round(height * .7);
   await sharp(src).extract({ left: Math.round((width - side) * .55), top: Math.round((height - side) * .48), width: side, height: side })
-    .resize(192, 192).webp({ quality: 58, effort: 6 }).toFile(`${base}-icon.webp`);
+    .resize(icon, icon).webp({ quality: 58, effort: 6 }).toFile(`${base}-icon.webp`);
   for (const w of [480, 960, 1280]) {
     const h = Math.round(w * 800 / 1280);
     await Promise.all([

@@ -1,0 +1,19 @@
+{
+  "name": "miniature-new-orleans",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The Miniature American City — a living, handcrafted 3D diorama of New Orleans",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "playwright-core": "^1.55.0"
+  }
+}

@@ -13,12 +13,19 @@ short_description: One prompt, many AI-built miniature Chinese worlds
 
 # The Miniature Chinese World
 
-Every model gets the same [prompt](prompt.txt). The homepage zooms through the results in steps:
+Every model gets the same prompt. There are three, and the switch at the top right moves between them:
+
+- **Garden**: one [miniature Chinese world](prompt.txt).
+- **China** and **USA**: a miniature city in [China](prompt-china.txt) or the [USA](prompt-usa.txt). The prompt names no city, so the model picks one.
+
+The homepage zooms through the results in steps:
 
 1. **Models** shows a small picture, logo and name for each, on one screen.
 2. **Previews** shows six at a time (2 rows, 3 columns) and scrolls to the rest. Rest the pointer on one to run it in place. Models that didn’t finish are listed at the end.
 3. **World** opens one world. Its name is a menu of every model. The arrow keys move between models and Escape steps back.
-4. **Compare** asks for two worlds and runs them side by side. Phones show one at a time, with a switch. The address can be shared, for example `#opus5-6+sonnet5-6`.
+4. **Compare** asks for two worlds and runs them side by side. Phones show one at a time, with a switch. The address can be shared, for example `#opus5-6+sonnet5-6`. Only worlds from the same prompt can be compared.
+
+Inside a world, the switch opens the same model's world for the other prompt.
 
 ## Add a model
 
@@ -31,6 +38,7 @@ node tools/add-model.mjs my-model --name "My Model 1.0" --logo claude --via "Cla
 
 This compiles the build if it needs it (into `worlds/`), takes its picture (plus responsive AVIF/WebP variants, a home icon, a tiny wallpaper thumbnail, and an inline blur placeholder), and adds it to `models.json`. The model's own folder is not changed. Run it again to update an entry.
 
+- `--set usa --city "Savannah"` (or `--set china`) adds a city world. Give it an id of its own, such as `--id usa-my-model`.
 - `--logo` is the name of an SVG in `gallery/logos/`. Without one, the first letter is used.
 - `--wait 40` gives slow opening animations time to finish before the picture.
 - `--still` asks for reduced motion, which makes some worlds skip their intro.
@@ -53,6 +61,8 @@ Order, names and notes can be edited by hand in `models.json`.
 | Astra 6.3 (`astra6-3/`) | Astra 6.3 with xhigh effort (~24 minutes). Saved in `astra6-3/`. |
 
 The other entries, with their provider and approximate run time, are in `models.json`. Those delegated runs happened in parallel, so their times are only a rough guide. Published copies in `worlds/` had file paths adjusted so they run from any address; no scene code was changed. Flint is published uncompiled because bundling breaks it. Nemotron 3.5 Super VL (`pathMat is not defined`) and Nemotron 3.5 Lightning (a syntax error) still crash in their own scene code after their file paths are corrected, so they are listed without a world.
+
+The city builds are in `cities/<country>/<model>/`, each with the exact prompt it was given. Every model got that prompt once. DeepSeek hit OpenCode's free usage limit during both city runs: its US city is shown as it stood then, and its Chinese city did not start. Gemini 4 Neon's US run ended before a last round of fixes it had planned. Its time leaves out 30 minutes of waiting on its own screenshots.
 
 ## The first two entries
 

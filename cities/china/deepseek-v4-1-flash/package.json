@@ -1,0 +1,21 @@
+{
+  "name": "chongqing-miniature-mountain-city",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "山城 · 重庆 — The Miniature Chinese City: an interactive procedural 3D diorama of Chongqing",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "@fontsource/ma-shan-zheng": "^5.3.2",
+    "@fontsource/noto-serif-sc": "^5.3.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

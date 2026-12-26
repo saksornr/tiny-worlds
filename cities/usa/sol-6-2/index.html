@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ec" />
+    <meta name="description" content="Explore a living, handcrafted 3D miniature of San Francisco and its bay." />
+    <title>San Francisco · The Miniature American City</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 21h24M10 24V9m12 15V9M7 13h6m6 0h6M4 17c4-.5 5-2 6-6 2 7 10 7 12 0 1 4 2 5.5 6 6M13 17v4m6-4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>The Miniature<br />American City</span>
+      </div>
+      <span class="edition">A living diorama of the Bay</span>
+      <button class="help" id="help-open" type="button"><span aria-hidden="true">?</span> <span>How to explore</span></button>
+    </header>
+
+    <main class="exhibit" id="exhibit">
+      <div class="viewport" id="viewport" aria-label="Interactive three-dimensional miniature of San Francisco">
+        <canvas id="city" tabindex="0" aria-label="San Francisco in 3D. Use arrow keys to orbit and plus or minus to zoom."></canvas>
+        <div class="pins" id="pins"></div>
+      </div>
+      <aside class="intro" aria-labelledby="city-title">
+        <div class="location"><span></span> CALIFORNIA, USA</div>
+        <h1 id="city-title">San<br /> Francisco<span>.</span></h1>
+        <p class="tagline">The City by the Bay</p>
+        <p class="description">Follow the cable cars over the hills, out past the painted houses and down to the water.</p>
+        <div class="places">
+          <h2>Go to a landmark</h2>
+          <div id="landmark-list"></div>
+        </div>
+      </aside>
+
+      <section class="landmark-panel" id="landmark-panel" aria-label="Landmark details" hidden>
+        <button class="close" id="landmark-close" type="button" aria-label="Close landmark details">×</button>
+        <p class="landmark-district" id="landmark-district"></p>
+        <h2 id="landmark-title"></h2>
+        <p id="landmark-description"></p>
+      </section>
+
+      <div class="map-tools" aria-label="View controls">
+        <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="reset" class="reset" type="button" aria-label="Reset view" title="Reset view">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4m-7-4 3-7 3 7-3-1-3 1Z" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <footer class="exhibit-footer">
+        <div class="coordinates" aria-label="San Francisco coordinates">37°46′ N <span></span> 122°25′ W</div>
+        <div class="time-dock">
+          <div class="time-options" role="group" aria-label="Time of day">
+            <button type="button" aria-pressed="false" data-mood="day">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Daylight</span>
+            </button>
+            <button type="button" aria-pressed="true" data-mood="gold">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17h18M6 21h12M7 15a5 5 0 0 1 10 0M12 3v4M3 8l3 3m15-3-3 3"/></svg><span>Golden Hour</span>
+            </button>
+            <button type="button" aria-pressed="false" data-mood="night">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3Z"/></svg><span>Night</span>
+            </button>
+          </div>
+          <button type="button" class="pause" id="pause" aria-pressed="false" aria-label="Pause movement" title="Pause movement">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path id="pause-symbol" d="M9 6v12m6-12v12"/></svg>
+          </button>
+        </div>
+        <div class="usage"><span>Drag to orbit</span><i></i><span>Scroll to zoom</span></div>
+      </footer>
+      <p id="webgl-error" class="webgl-error" role="alert" hidden>This diorama needs WebGL 2. Enable hardware acceleration or open it in a browser with WebGL 2 support.</p>
+    </main>
+
+    <dialog id="help-dialog">
+      <form method="dialog"><button class="close" aria-label="Close help">×</button></form>
+      <h2>How to explore</h2>
+      <dl>
+        <div><dt>Orbit</dt><dd>Drag, swipe, or use the arrow keys with the scene focused.</dd></div>
+        <div><dt>Pan</dt><dd>Right-drag or move two fingers together.</dd></div>
+        <div><dt>Zoom</dt><dd>Scroll, pinch, or use the plus and minus controls.</dd></div>
+        <div><dt>Landmarks</dt><dd>Select a landmark from the guide or tap a pin on the map.</dd></div>
+        <div><dt>Time of day</dt><dd>Change the light or pause movement with the bottom controls.</dd></div>
+      </dl>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

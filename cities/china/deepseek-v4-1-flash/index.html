@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0b0f1d" />
+    <meta name="description" content="山城 · 重庆 — an interactive procedural 3D miniature of Chongqing: Hongya Cave, Liziba monorail, the Yangtze cableway, nine-grid hotpot and more." />
+    <title>山城 · 重庆 — The Miniature Chinese City</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div class="atmosphere" aria-hidden="true"></div>
+
+      <header class="brand">
+        <div class="seal" aria-hidden="true"><span>山</span><span>城</span></div>
+        <div class="brand-text">
+          <p class="eyebrow"><span>CHONGQING</span><i></i><span>山城 · 8D 魔幻之都</span></p>
+          <h1>
+            <span class="brand-zh">重庆</span>
+            <span class="brand-en">The Miniature<br />Mountain City</span>
+          </h1>
+          <p class="tagline">两江交汇 <b>·</b> 雾都烟火 <b>·</b> 一桌山城</p>
+        </div>
+      </header>
+
+      <div class="controls-top">
+        <div class="mood-switch" id="mood-group" role="group" aria-label="Lighting mood">
+          <button class="mood-btn" data-mood="dawn" title="晨雾 · Morning Mist">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 20h12M8 7.5a4 4 0 0 1 8 0M12 3v1.5M5.2 5.2l1 1M18.8 5.2l-1 1M3 13h18" /></svg>
+            <span>晨雾</span>
+          </button>
+          <button class="mood-btn active" data-mood="dusk" title="黄昏 · Golden Dusk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 21h10M7.5 15.5a4.5 4.5 0 0 1 9 0M12 4.5v2M5.4 8l1.4 1.4M18.6 8l-1.4 1.4M2.5 12.5H4M20 12.5h1.5" /></svg>
+            <span>黄昏</span>
+          </button>
+          <button class="mood-btn" data-mood="night" title="夜色 · Neon Night">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8.2 8.2 0 1 0 9.7 9.7Z" /><path d="M17 4.5v2M16 5.5h2" /></svg>
+            <span>夜色</span>
+          </button>
+        </div>
+        <div class="tool-row">
+          <button id="btn-fireworks" class="tool-btn accent" title="放烟花 · Fireworks">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" /><circle cx="12" cy="12" r="2.2" /></svg>
+            <span>放烟花</span>
+          </button>
+          <button id="btn-orbit" class="tool-btn icon-only" title="自动环绕 · Auto-orbit" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20 4v4h-4" /></svg>
+          </button>
+          <button id="btn-sound" class="tool-btn icon-only" title="声音 · Ambient sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13L7 14.5H4Z" /><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <aside id="info-card" class="info-card" aria-live="polite" aria-hidden="true">
+        <button id="info-close" class="info-close" aria-label="关闭 Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <p class="info-kicker" id="info-kicker">山城地标 · LANDMARK</p>
+        <div class="info-head">
+          <h2 id="info-zh">洪崖洞</h2>
+          <span id="info-en">Hongya Cave</span>
+        </div>
+        <p class="info-tagline" id="info-tagline">依山就势 · 吊脚楼灯火</p>
+        <p class="info-desc" id="info-desc"></p>
+        <div class="info-fact">
+          <span class="fact-label">小知识 · DID YOU KNOW</span>
+          <p id="info-fact"></p>
+        </div>
+        <div class="info-foot">
+          <span class="info-hint" id="info-extra">点击场景中的地标，继续探索山城</span>
+        </div>
+      </aside>
+
+      <div id="tooltip" class="tooltip" role="status">
+        <span class="tip-zh" id="tip-zh"></span>
+        <span class="tip-en" id="tip-en"></span>
+      </div>
+
+      <div id="toast" class="toast" role="status"></div>
+
+      <nav class="tour" aria-label="Landmarks">
+        <div class="tour-scroll" id="chips"></div>
+      </nav>
+
+      <div class="hint">
+        <span class="hint-dot"></span>
+        <span>拖拽环绕 · 滚轮缩放 · 右键平移</span>
+        <i></i>
+        <span class="gold">双击夜空放烟花 · 点击地标探索</span>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="loading-inner">
+          <div class="loading-seal">山城</div>
+          <div class="loading-title">重庆</div>
+          <div class="loading-sub">THE MINIATURE MOUNTAIN CITY</div>
+          <div class="loading-bar"><i id="loading-bar-fill"></i></div>
+          <div class="loading-status" id="loading-status">正在搭建山城…</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

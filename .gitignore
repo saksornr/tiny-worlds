@@ -3,3 +3,9 @@ node_modules/
 .browser-libs/
 tools/browser-libs/
 tools/browser-fonts/
+
+# City runs: the published build is in worlds/
+cities/**/dist/
+cities/**/.tmp/
+cities/**/.local/
+cities/**/.cache/

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Miniature American City — Savannah, Georgia</title>
+    <script type="module" crossorigin src="./assets/index-BhInGixw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-IV-Ogu1q.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <div id="loader">
+        <div class="loader-mark">✦</div>
+        <p class="loader-kicker">The Miniature American City</p>
+        <h1>Savannah, Georgia</h1>
+        <p class="loader-sub">Raising the oaks, hanging the moss, lighting the squares…</p>
+        <div class="loader-bar"><span id="loader-fill"></span></div>
+      </div>
+
+      <header id="hud" class="hidden">
+        <div class="brand">
+          <p class="kicker">The Miniature American City</p>
+          <h1>Savannah, Georgia</h1>
+          <p class="tagline">Hostess City of the South · a living tabletop diorama</p>
+        </div>
+        <div class="hud-right">
+          <div class="clock" id="clock-label">Golden hour</div>
+          <button id="btn-help" type="button" aria-label="How to explore">?</button>
+        </div>
+      </header>
+
+      <aside id="panel" class="hidden">
+        <section>
+          <h2>Light of the Lowcountry</h2>
+          <label class="slider-row">
+            <span>Dawn</span>
+            <input id="time-slider" type="range" min="0" max="1" step="0.001" value="0.72" />
+            <span>Night</span>
+          </label>
+          <div class="preset-row">
+            <button data-time="0.12" type="button">Morning</button>
+            <button data-time="0.42" type="button">Noon</button>
+            <button data-time="0.72" type="button">Golden</button>
+            <button data-time="0.92" type="button">Night</button>
+          </div>
+        </section>
+        <section>
+          <h2>Wander the squares</h2>
+          <div class="landmark-grid" id="landmark-grid"></div>
+        </section>
+        <section class="legend">
+          <p>Drag to orbit · right-drag to pan · scroll to zoom</p>
+          <p>Watch the river, the moss, the carriages, and the squares.</p>
+        </section>
+      </aside>
+
+      <div id="toast" class="hidden"></div>
+
+      <div id="help-modal" class="hidden">
+        <div class="help-card">
+          <h2>Explore the miniature</h2>
+          <ul>
+            <li><strong>Orbit</strong> — drag with the left mouse button</li>
+            <li><strong>Pan</strong> — drag with the right mouse button</li>
+            <li><strong>Zoom</strong> — scroll or pinch</li>
+            <li><strong>Time of day</strong> — use the slider to move from humid morning to lantern-lit night</li>
+            <li><strong>Landmarks</strong> — jump the camera to River Street, the Cathedral, Forsyth Park, and more</li>
+          </ul>
+          <button id="btn-close-help" type="button">Begin wandering</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

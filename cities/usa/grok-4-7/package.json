@@ -1,0 +1,24 @@
+{
+  "name": "miniature-american-city-savannah",
+  "version": "1.0.0",
+  "description": "The Miniature American City — an interactive 3D diorama of Savannah, Georgia",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "keywords": [
+    "three.js",
+    "savannah",
+    "miniature",
+    "diorama"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

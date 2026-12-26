@@ -1,0 +1,23 @@
+{
+  "name": "chaozhou-on-a-tea-tray",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chaozhou, Guangdong as a living miniature on a gongfu tea tray. Procedural three.js diorama.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite --open"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^6.0.0",
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/lxgw-wenkai-tc": "^6.0.0",
+    "@fontsource/yuji-boku": "^6.0.0",
+    "vite": "^8.4.6"
+  }
+}

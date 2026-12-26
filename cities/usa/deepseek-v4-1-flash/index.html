@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0c0a1a" />
+    <title>New Orleans — The Miniature American City</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23150f2e'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f0c070'%3E%E2%9A%9C%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <!-- Loading veil -->
+      <div id="loader" aria-hidden="true">
+        <div class="loader-inner">
+          <div class="loader-fleur">⚜</div>
+          <div class="loader-kicker">The Miniature American City</div>
+          <h1 class="loader-title">New Orleans</h1>
+          <div class="loader-sub">The Crescent City, on a table</div>
+          <div class="loader-bar"><i id="loader-fill"></i></div>
+          <div class="loader-phase" id="loader-phase">Unrolling the river…</div>
+        </div>
+      </div>
+
+      <!-- Title block -->
+      <header id="title-block" class="ui-layer">
+        <div class="title-kicker"><span class="fleuron">⚜</span> The Miniature American City <span class="fleuron">⚜</span></div>
+        <h1 class="title-main">New Orleans</h1>
+        <div class="title-rule"><i></i><b>LOUISIANA</b><i></i></div>
+        <p class="title-sub">The Crescent City · A living keepsake of the French Quarter, her river, and her people</p>
+      </header>
+
+      <!-- Right side controls -->
+      <aside id="side-ui" class="ui-layer">
+        <div class="compass" title="Mississippi River lies to the south-east">
+          <svg viewBox="0 0 64 64" width="62" height="62" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="rgba(240,204,140,.55)" stroke-width="1"/>
+            <circle cx="32" cy="32" r="23" fill="none" stroke="rgba(240,204,140,.22)" stroke-width="1" stroke-dasharray="1.5 3.5"/>
+            <g id="compass-needle">
+              <path d="M32 9 L36.2 32 L32 29 L27.8 32 Z" fill="#f0cc8c"/>
+              <path d="M32 55 L36.2 32 L32 35 L27.8 32 Z" fill="rgba(240,204,140,.35)"/>
+            </g>
+            <text x="32" y="7.5" text-anchor="middle" font-size="6.5" fill="#f0cc8c" font-family="Georgia, serif">N</text>
+          </svg>
+        </div>
+        <div class="view-chips" role="group" aria-label="Camera views">
+          <button class="chip" data-view="overview" title="Look at the whole diorama">Overview</button>
+          <button class="chip" data-view="square" title="Jackson Square &amp; the cathedral">Jackson Square</button>
+          <button class="chip" data-view="bourbon" title="Bourbon Street neon">Bourbon St</button>
+          <button class="chip" data-view="river" title="Steamboats on the Mississippi">Riverfront</button>
+        </div>
+      </aside>
+
+      <!-- Bottom dock -->
+      <nav id="dock" class="ui-layer" aria-label="Diorama controls">
+        <div class="dock-group moods" role="group" aria-label="Time of day">
+          <button class="mood" data-mood="golden"><i class="swatch sw-golden"></i>Golden Hour</button>
+          <button class="mood" data-mood="blue"><i class="swatch sw-blue"></i>Blue Hour</button>
+          <button class="mood" data-mood="night"><i class="swatch sw-night"></i>Night</button>
+        </div>
+        <span class="dock-sep"></span>
+        <div class="dock-group toggles">
+          <button class="pill" id="btn-fireworks" title="Light up the river with fireworks">✦ Fireworks</button>
+          <button class="pill" id="btn-audio" title="Toggle procedurally synthesised city ambience">♪ Sound <span class="off">off</span></button>
+          <button class="pill" id="btn-orbit" title="Toggle slow auto-orbit"><span class="on">◉</span> Auto-orbit</button>
+        </div>
+      </nav>
+
+      <!-- Hint line -->
+      <div id="hint" class="ui-layer">
+        <span><b>Drag</b> orbit</span><span><b>Scroll</b> zoom</span><span><b>Right-drag</b> pan</span>
+        <span class="hint-gold">✦ Click the landmarks: bells, whistles, jazz, gators &amp; the streetcar</span>
+      </div>
+
+      <!-- Hover tooltip -->
+      <div id="tooltip"><span id="tooltip-text"></span></div>
+
+      <!-- Toast -->
+      <div id="toast"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

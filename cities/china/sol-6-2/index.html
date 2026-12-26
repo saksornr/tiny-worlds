@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f3ea">
+    <meta name="description" content="Explore Chongqing's rivers, bridges, and hillside neighborhoods in an animated 3D miniature.">
+    <title>Chongqing · The Miniature Chinese City</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="seal" lang="zh-Hans" aria-hidden="true">渝</span>
+        <span>The Miniature<br>Chinese City</span>
+      </div>
+      <button type="button" class="about-button" id="about-open">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v1"/></svg>
+        About the diorama
+      </button>
+    </header>
+
+    <main class="page">
+      <header class="intro">
+        <div>
+          <p class="eyebrow"><span></span> THE MOUNTAIN CITY</p>
+          <h1>Chongqing <span lang="zh-Hans">重庆</span></h1>
+        </div>
+        <p class="lede">At the meeting of two rivers, trains run through buildings and lantern-lit lanes climb the hillside. Explore Chongqing in miniature.</p>
+      </header>
+
+      <section class="stage" id="stage" tabindex="0" aria-label="Interactive 3D diorama of Chongqing" aria-describedby="navigation-help">
+        <div class="canvas-layer" id="canvas-layer"></div>
+        <div class="compass" aria-hidden="true">
+          <span>N</span>
+          <svg id="compass-needle" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-opacity=".25"/><path d="m16 5 4.2 14.8L16 17l-4.2 2.8Z" fill="#a44731"/><path d="m16 27 4.2-7.2L16 17l-4.2 2.8Z" fill="currentColor" fill-opacity=".35"/></svg>
+        </div>
+        <div class="light-controls" role="group" aria-label="Lighting">
+          <button data-light="day" aria-pressed="true" type="button" title="Daylight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Day
+          </button>
+          <button data-light="dusk" aria-pressed="false" type="button" title="Golden hour">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 18h20M5 21h14M7 15a5 5 0 0 1 10 0M12 3v4M4 8l2 2m14-2-2 2"/></svg>Dusk
+          </button>
+          <button data-light="night" aria-pressed="false" type="button" title="Night">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9 9 0 1 0 11.7 11.7Z"/></svg>Night
+          </button>
+        </div>
+        <div class="markers" id="markers"></div>
+        <p class="loading" id="loading" role="status">Setting out the miniature…</p>
+
+        <aside class="landmark-detail" id="landmark-detail" aria-live="polite" hidden>
+          <button id="close-detail" type="button" class="icon-button close" aria-label="Close landmark details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          <p class="eyebrow" id="detail-chinese" lang="zh-Hans"></p>
+          <h2 id="detail-title"></h2>
+          <p id="detail-description"></p>
+        </aside>
+
+        <div class="stage-controls" role="group" aria-label="Camera and motion">
+          <div class="control-cluster">
+            <button type="button" class="icon-button" data-action="zoom-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></button>
+            <button type="button" class="icon-button" data-action="zoom-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="icon-button" data-action="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></button>
+          </div>
+          <button type="button" class="icon-button pause-button" data-action="motion" aria-label="Pause animation" aria-pressed="false" title="Pause animation">
+            <svg class="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
+            <svg class="play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="landmarks" aria-labelledby="landmarks-heading">
+        <div class="landmarks-header">
+          <h2 id="landmarks-heading" class="eyebrow">Explore the landmarks</h2>
+          <p id="navigation-help"><span class="desktop-help">Drag to orbit <i></i> Right-drag to pan <i></i> Scroll to zoom</span><span class="touch-help">Drag to orbit <i></i> Pinch to zoom</span></p>
+        </div>
+        <div class="landmark-list" id="landmark-list"></div>
+      </section>
+    </main>
+
+    <dialog id="about-dialog">
+      <button type="button" class="icon-button close" id="about-close" aria-label="Close about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="seal" lang="zh-Hans" aria-hidden="true">渝</div>
+      <h2>The Miniature<br>Chinese City</h2>
+      <p>The model brings together scenes from Chongqing’s Yuzhong Peninsula and the banks of the Jialing and Yangtze. Streets and distances are compressed, so you can follow a train, ferry, or taxi across the city in one glance.</p>
+      <p>Choose a landmark to fly closer, or change the light to watch the riverfront after dark.</p>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

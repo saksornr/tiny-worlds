@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chongqing — The Miniature Chinese City</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <header class="placard" id="placard">
+        <div class="placard-seal" aria-hidden="true">
+          <!-- Inline SVG vector glyphs for 山城 (zero external font needed, never tofu) -->
+          <svg viewBox="0 0 28 48" width="22" height="36" fill="none" stroke="#fff3df" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 山 -->
+            <path d="M14 4 V19 M6 9 V19 H22 M22 8 V20" />
+            <!-- 城 -->
+            <path d="M4 33 H10 M7 27 V40 M4 41 L11 38" />
+            <path d="M11 30 H24 M11 30 V39 L8 44 M11 35 H17 L16 42 L13 41 M18 26 L20 40 L24 44 L25 40 M22 33 L16 42 M21 26 L24 28" />
+          </svg>
+        </div>
+        <div class="placard-copy">
+          <h1>
+            <!-- Inline SVG vector glyphs for 重庆 (crisp on every OS) -->
+            <svg class="title-zh" viewBox="0 0 56 26" width="44" height="20" fill="none" stroke="#f7f1e6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-label="Chongqing">
+              <!-- 重 -->
+              <path d="M20 3 L6 5 M3 8 H23 M6 11 H20 V17 H6 Z M6 14 H20 M13 4 V23 M6 20 H20 M3 23 H23" />
+              <!-- 庆 -->
+              <path d="M41 2.5 L42 5 M33 6 H50 M34 6 L33 15 L30 23 M36 13 H50 M42.5 8 L41.5 15 L35 23 M42 15 L50.5 23" />
+            </svg>
+            <span class="latin">Chongqing</span>
+          </h1>
+          <p class="subtitle">The 8D Mountain City &middot; Yuzhong &amp; Jialing River</p>
+        </div>
+      </header>
+
+      <div class="landmark-badge" id="landmark-badge" aria-live="polite">
+        <span class="badge-dot"></span>
+        <span id="landmark-badge-text">Golden Haze &middot; Overview</span>
+      </div>
+
+      <div class="hud-bar" id="hud-bar">
+        <aside class="hud-dock" id="hud-dock" aria-label="Diorama Controls">
+          <div class="hud-group" role="group" aria-label="Atmosphere">
+            <span class="hud-label">Mood</span>
+            <div class="pill-row" id="mood-buttons">
+              <button type="button" class="pill active" data-mood="golden">Golden Haze</button>
+              <button type="button" class="pill" data-mood="night">Neon Night</button>
+              <button type="button" class="pill" data-mood="mist">Misty Rain</button>
+              <button type="button" class="pill" data-mood="noon">Crisp Noon</button>
+            </div>
+          </div>
+
+          <div class="hud-divider"></div>
+
+          <div class="hud-group" role="group" aria-label="Viewpoints">
+            <span class="hud-label">View</span>
+            <div class="pill-row" id="view-buttons">
+              <button type="button" class="pill active" data-view="hero">Hero</button>
+              <button type="button" class="pill" data-view="hongyadong">Hongyadong</button>
+              <button type="button" class="pill" data-view="liziba">Liziba Train</button>
+              <button type="button" class="pill" data-view="bridge">Bridge</button>
+              <button type="button" class="pill" data-view="hotpot">Hotpot Lane</button>
+              <button type="button" class="pill" data-view="ropeway">Ride Ropeway</button>
+            </div>
+          </div>
+
+          <div class="hud-divider"></div>
+
+          <div class="hud-group hud-actions">
+            <button type="button" class="icon-btn" id="btn-play" title="Pause or resume animation">
+              <span id="btn-play-label">Pause</span>
+            </button>
+            <button type="button" class="icon-btn" id="btn-audio" title="Toggle ambient soundscape">
+              <span id="btn-audio-label">Sound Off</span>
+            </button>
+            <button type="button" class="icon-btn" id="btn-reset" title="Reset camera">
+              Reset
+            </button>
+          </div>
+        </aside>
+
+        <button
+          type="button"
+          class="hud-toggle"
+          id="hud-toggle"
+          aria-expanded="true"
+          aria-controls="hud-dock"
+          title="Toggle controls"
+        >
+          <span id="hud-toggle-label">Hide</span>
+        </button>
+      </div>
+
+      <div class="hint-line">Drag to orbit &middot; Right-drag to pan &middot; Scroll to zoom &middot; Keys 1-4 mood, R reset</div>
+
+      <div id="webgl-fallback" class="fallback hidden">
+        <h2>WebGL Required</h2>
+        <p>Please enable WebGL or use a modern browser to explore the miniature Chongqing diorama.</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

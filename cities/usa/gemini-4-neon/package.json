@@ -1,0 +1,20 @@
+{
+  "name": "miniature-american-city-new-orleans",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Miniature American City — An interactive 3D handcrafted diorama of New Orleans, Louisiana (The French Quarter & Mississippi Riverfront).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

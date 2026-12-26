@@ -1,0 +1,20 @@
+{
+  "name": "miniature-chongqing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The Miniature Chinese City — an interactive 3D diorama of Chongqing",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "^6.0.0",
+    "@fontsource/noto-serif-sc": "^6.0.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

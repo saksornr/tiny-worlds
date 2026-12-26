@@ -1,6 +1,7 @@
 // Everything on the page comes from models.json. The address holds the state:
 //   #            every model        #previews      2 × 3 previews
 //   #opus5-6     one world          #opus5-6+iceman  two worlds side by side
+//   #usa, #china                    the city prompts     #usa/previews  their previews
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const grid = $('#grid'), stage = $('#stage'), crumb = $('#crumb');
@@ -8,15 +9,21 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const phone = matchMedia('(max-width: 760px)');
 const posterSizes = '(max-width: 760px) calc(100vw - 20px), calc((100vw - 56px) / 3)';
 const posterBase = m => m.poster.replace(/\.[^.]+$/, '');
+const SETS = {
+  garden: { title: 'The Miniature Chinese World', prompt: 'prompt.txt', about: () => `${models.length} AI models got the same prompt. ${open.length} built a world you can explore.` },
+  china: { title: 'The Miniature Chinese City', prompt: 'prompt-china.txt', about: () => `${models.length} AI models each chose a city in China and built it.` },
+  usa: { title: 'The Miniature American City', prompt: 'prompt-usa.txt', about: () => `${models.length} AI models each chose a city in the USA and built it.` },
+};
+const setOf = m => m.set ?? 'garden';
 const prefetched = new Set();
 let paperTimer, preloadTimer, timer, readyTimer, readyRaf, readyWin, awake, awakeCell, wakeToken = 0, hoverTarget = null, observer;
 let zooming = false, started = false;
-let models = [], byId = {}, open = [], last, picked, choosing = false, side = 0, state = { level: 'index', ids: [] };
+let all = [], models = [], byId = {}, open = [], set, last, picked, choosing = false, side = 0, state = { level: 'index', ids: [], set: 'garden' };
 
 const plate = m => el('span', { className: 'plate' }, mark(m));
 const fmtTokens = n => n >= 1e6 ? `${+(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M tok` : n >= 1e3 ? `${Math.round(n / 1e3)}K tok` : `${n} tok`;
 const facts = m => [m.minutes ? `${m.minutes} min` : 'Time not recorded', m.via && `with ${m.via}`].filter(Boolean).join(m.minutes ? ' ' : ', ');
-const allFacts = m => [facts(m), m.effort && `${m.effort} effort`, m.tokens && fmtTokens(m.tokens)].filter(Boolean).join(', ');
+const allFacts = m => [m.city, facts(m), m.effort && `${m.effort} effort`, m.tokens && fmtTokens(m.tokens)].filter(Boolean).join(', ');
 const mark = m => m.logo
   ? el('span', { className: 'mark' }, el('img', { src: `gallery/logos/${m.logo}.svg`, alt: '' }))
   : el('span', { className: 'mark seal', ariaHidden: 'true', textContent: m.seal ?? m.name[0] });
@@ -24,12 +31,9 @@ const mark = m => m.logo
 try {
   const r = await fetch('models.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error(r.status);
-  models = (await r.json()).models.sort((a, b) => !a.src - !b.src);
-  byId = Object.fromEntries(models.map(m => [m.id, m]));
-  open = models.filter(m => m.src);
-  last = open[0]?.id;
-  build();
-  $('#about').textContent = `${models.length} AI models got the same prompt. ${open.length} built a world you can explore.`;
+  all = (await r.json()).models.sort((a, b) => !a.src - !b.src);
+  byId = Object.fromEntries(all.map(m => [m.id, m]));
+  listen();
   state = read(); draw();
   addEventListener('hashchange', () => go(read()));
 } catch (e) {
@@ -39,6 +43,31 @@ try {
     ? 'This page has to be served over HTTP. Run “python3 -m http.server 8000” in this folder, then open http://127.0.0.1:8000.'
     : 'The model list (models.json) could not be loaded. Check that it exists and is valid JSON, then reload.';
 }
+
+// Each prompt has its own set of models, and the page shows one set at a time.
+function use(next) {
+  if (next === set) return;
+  set = next;
+  models = all.filter(m => setOf(m) === set);
+  open = models.filter(m => m.src);
+  last = open[0]?.id;
+  document.body.dataset.set = set;
+  observer?.disconnect();
+  grid.replaceChildren();
+  build();
+  $('h1 a').textContent = SETS[set].title; $('h1 a').href = '#' + home();
+  $('#about').textContent = SETS[set].about();
+  for (const b of $('#sets').children) b.dataset.set === set ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+}
+function home(s = set) { return s === 'garden' ? '' : s; }
+function wall(s = set) { return s === 'garden' ? 'previews' : `${s}/previews`; }
+// Inside a world, the switch opens the same model's world for the other prompt when there is one.
+$('#sets').onclick = e => {
+  const to = e.target.closest('button')?.dataset.set;
+  if (!to || to === set || !all.length) return;
+  const twins = state.ids.map(id => all.find(m => m.src && setOf(m) === to && m.name === byId[id].name)?.id);
+  visit(twins.length && twins.every(Boolean) ? twins.join('+') : state.level === 'index' ? home(to) : wall(to));
+};
 
 function build() {
   for (const m of models) {
@@ -50,13 +79,13 @@ function build() {
       icon.prepend(tiny);
     }
     const label = el('div', { className: 'label' }, icon,
-      el('span', {}, el('strong', { textContent: m.name }), el('small', { textContent: m.src ? facts(m) : 'No world' })));
-    const button = el('button', { className: 'open', type: 'button', ariaLabel: m.src ? m.name : `${m.name}, no finished world` });
+      el('span', {}, el('strong', { textContent: m.name }), ...(m.city ? [el('span', { className: 'city', textContent: m.city })] : []), el('small', { textContent: m.src ? [m.city, facts(m)].filter(Boolean).join(', ') : 'No world' })));
+    const button = el('button', { className: 'open', type: 'button', ariaLabel: m.src ? [m.name, m.city].filter(Boolean).join(', ') : `${m.name}, no finished world` });
     const cell = el('li', { className: m.src ? 'cell' : 'cell off' }, view, label, button);
     cell.dataset.id = m.id;
     if (m.blur) cell.style.setProperty('--blur', `url("${m.blur}")`);
     button.onclick = () => {
-      if (state.level === 'index') { last = m.id; choosing = false; preloadWallWindow(m.id); return visit('previews'); }
+      if (state.level === 'index') { last = m.id; choosing = false; preloadWallWindow(m.id); return visit(wall()); }
       if (!m.src) return;
       if (choosing) return choose(m.id);
       visit(m.id);
@@ -96,6 +125,9 @@ function build() {
   if (lost.length) grid.append(el('li', { className: 'lost' },
     el('h2', { textContent: `${lost.length} didn’t finish` }),
     el('ul', {}, ...lost.map(m => el('li', {}, plate(m), el('span', {}, el('strong', { textContent: m.name }), el('small', { textContent: m.note ?? 'No finished world' })))))));
+}
+
+function listen() {
   const previewsBtn = $('#zoom [data-zoom="wall"]');
   if (previewsBtn) {
     const warm = () => { if (state.level === 'index') preloadWallWindow(last); };
@@ -103,7 +135,6 @@ function build() {
     previewsBtn.addEventListener('pointerdown', warm);
     previewsBtn.addEventListener('focus', warm);
   }
-  fit();
   addEventListener('resize', fit);
   document.addEventListener('visibilitychange', () => { if (document.hidden) sleep(); });
 }
@@ -196,16 +227,18 @@ function fit() {
 
 function read() {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h === 'previews') return { level: 'wall', ids: [] };
-  const ids = h.split('+').filter(id => byId[id]?.src).slice(0, 2);
-  return ids.length ? { level: ids.length > 1 ? 'pair' : 'world', ids } : { level: 'index', ids: [] };
+  const [, city, previews] = h.match(/^(?:(usa|china)(?:\/|$))?(previews)?$/) ?? [];
+  if (previews) return { level: 'wall', ids: [], set: city ?? 'garden' };
+  // Only worlds built from the same prompt are compared.
+  const ids = h.split('+').filter((id, i, a) => byId[id]?.src && setOf(byId[id]) === setOf(byId[a[0]] ?? byId[id])).slice(0, 2);
+  return ids.length ? { level: ids.length > 1 ? 'pair' : 'world', ids, set: setOf(byId[ids[0]]) } : { level: 'index', ids: [], set: city ?? 'garden' };
 }
 const visit = hash => { location.hash = hash; };
 
 function go(next) {
   sleep();
   // Swapping one side of a comparison must not restart the other, so nothing zooms.
-  if (next.level === 'pair' && state.level === 'pair') { state = next; return draw(); }
+  if (next.level === 'pair' && state.level === 'pair' && next.set === set) { state = next; return draw(); }
   if (next.level !== 'wall') hoverTarget = null;
   clearTimeout(preloadTimer);
   if (!document.startViewTransition || calm.matches || document.hidden) { state = next; return draw(); }
@@ -227,6 +260,7 @@ function tag() {
 
 function draw() {
   const { level, ids } = state, full = ids.length > 0;
+  use(state.set);
   document.body.dataset.level = level;
   if (ids[0]) last = ids[0];
   if (level !== 'wall') { choosing = false; pick(null); } else pick(picked);
@@ -242,7 +276,7 @@ function draw() {
   $('#say').textContent = started ? { index: 'All models', wall: 'Previews', world: full && byId[ids[0]].name, pair: full && ids.map(id => byId[id]?.name).join(' and ') }[level] : ''; crumb.hidden = !full;
   crumb.replaceChildren(...(full ? heading() : []));
   if (level === 'pair') show(side);
-  document.title = (full ? ids.map(id => byId[id].name).join(' and ') + ' · ' : '') + 'The Miniature Chinese World';
+  document.title = (full ? ids.map(id => byId[id].name).join(' and ') + ' · ' : '') + SETS[set].title;
   paper(byId[last]);
   current();
   fit();
@@ -270,7 +304,7 @@ function heading() {
   };
   const name = el('select', { ariaLabel: 'Model' });
   for (const o of open) {
-    name.append(el('option', { value: o.id, textContent: o.name, selected: o === m }));
+    name.append(el('option', { value: o.id, textContent: [o.name, o.city].filter(Boolean).join(', '), selected: o === m }));
     // Other versions of the open model sit right under it.
     if (o === m) for (const v of m.versions ?? []) if (v.src !== m.src) name.append(el('option', { value: v.src, textContent: `${m.name}, ${v.label.toLowerCase()}` }));
   }
@@ -347,7 +381,7 @@ function blurred(img, w = 120, h = 75) {
 // SVG filter; other browsers keep the plain frosted glass from the stylesheet.
 if (navigator.userAgentData?.brands.some(b => b.brand === 'Chromium') && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
   const watch = new ResizeObserver(list => list.forEach(e => bend(e.target)));
-  for (const n of document.querySelectorAll('.lead,#zoom,#brief,#pick')) watch.observe(n);
+  for (const n of document.querySelectorAll('.lead,#zoom,#sets,#brief,#pick')) watch.observe(n);
 }
 function bend(node) {
   const w = node.offsetWidth, h = node.offsetHeight;
@@ -497,7 +531,7 @@ $('#pick button').onclick = () => stop();
 
 function back() {
   if (choosing) return stop();
-  if (state.ids.length) visit('previews'); else if (state.level === 'wall') visit('');
+  if (state.ids.length) visit(wall()); else if (state.level === 'wall') visit(home());
 }
 $('#zoom').onclick = e => {
   const z = e.target.closest('button')?.dataset.zoom;
@@ -505,10 +539,10 @@ $('#zoom').onclick = e => {
   if (z === 'pair') {
     if (choosing) return;
     choosing = true; picked = state.level === 'world' ? last : null;
-    return state.level === 'wall' ? pick(picked) : visit('previews');
+    return state.level === 'wall' ? pick(picked) : visit(wall());
   }
-  if (z === 'index') return visit('');
-  if (z === 'wall') return state.level === 'wall' ? stop() : visit('previews');
+  if (z === 'index') return visit(home());
+  if (z === 'wall') return state.level === 'wall' ? stop() : visit(wall());
   const a = byId[last]?.src ? last : open[0].id;
   visit(a);
 };
@@ -529,10 +563,11 @@ addEventListener('keydown', e => {
 const dialog = $('#prompt');
 $('#brief').onclick = async () => {
   dialog.showModal();
-  const pre = dialog.querySelector('pre');
-  if (pre.textContent) return;
-  try { const r = await fetch('prompt.txt'); if (!r.ok) throw 0; pre.textContent = await r.text(); }
-  catch { pre.textContent = 'The prompt could not be loaded. It is stored in prompt.txt.'; }
+  const pre = dialog.querySelector('pre'), file = SETS[set ?? 'garden'].prompt;
+  if (pre.dataset.file === file) return;
+  pre.textContent = '';
+  try { const r = await fetch(file); if (!r.ok) throw 0; pre.textContent = await r.text(); pre.dataset.file = file; }
+  catch { pre.textContent = `The prompt could not be loaded. It is stored in ${file}.`; }
 };
 $('#close').onclick = () => dialog.close();
 dialog.onclick = e => { if (e.target === dialog) dialog.close(); };

@@ -1,0 +1,21 @@
+{
+  "name": "miniature-duluth",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Miniature American City: Duluth, Minnesota as a living tabletop diorama",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite --open"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.0",
+    "@fontsource/big-shoulders-display": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

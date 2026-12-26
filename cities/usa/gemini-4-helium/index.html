@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Orleans — The Miniature American City</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-root"></div>
+
+    <!-- Subtle loading veil while procedural textures & geometry assemble -->
+    <div id="loader">
+      <div class="loader-card">
+        <div class="fleur-mark" aria-hidden="true">⚜</div>
+        <div class="loader-title">NEW ORLEANS</div>
+        <div class="loader-sub">Assembling the French Quarter diorama…</div>
+      </div>
+    </div>
+
+    <!-- Top-left Museum Title Plaque -->
+    <header id="title-plaque" class="hud-element">
+      <div class="plaque-accent">
+        <span class="fleur-inline" aria-hidden="true">⚜</span>
+        <span class="eyebrow">The Miniature American City</span>
+      </div>
+      <h1>New Orleans</h1>
+      <p class="subtitle">French Quarter &amp; Mississippi Riverfront · Louisiana</p>
+      <div class="coords">29.9574° N, 90.0629° W</div>
+    </header>
+
+    <!-- Compact top-right utility strip -->
+    <div id="top-actions" class="hud-element">
+      <button id="btn-hud" class="icon-pill" title="Hide UI (H)" aria-label="Hide interface">
+        <span>Hide UI</span>
+      </button>
+    </div>
+
+    <!-- Subtle reveal button when UI is hidden -->
+    <button id="btn-show-hud" class="icon-pill hidden" title="Show UI (H)" aria-label="Show interface">
+      ⚜ Controls
+    </button>
+
+    <!-- Subtle toast feedback for surprises -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Bottom floating control dock -->
+    <nav id="control-dock" class="hud-element" aria-label="Diorama controls">
+      <div class="dock-group" role="group" aria-label="Lighting mood">
+        <span class="dock-label">Light</span>
+        <button class="chip" data-mood="morning" title="Bayou Morning (1)">Morning</button>
+        <button class="chip active" data-mood="golden" title="Golden Hour (2)">Golden Hour</button>
+        <button class="chip" data-mood="twilight" title="Blue Hour Twilight (3)">Twilight</button>
+        <button class="chip" data-mood="night" title="Lantern Jazz Night (4)">Jazz Night</button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div class="dock-group" role="group" aria-label="Camera views">
+        <span class="dock-label">View</span>
+        <button class="chip active" data-cam="overview">Overview</button>
+        <button class="chip" data-cam="cathedral">Cathedral</button>
+        <button class="chip" data-cam="steamboat">Steamboat</button>
+        <button class="chip" data-cam="cafe">Café du Monde</button>
+        <button class="chip" data-cam="royal">Royal St</button>
+        <button class="chip" data-cam="streetcar">Streetcar</button>
+      </div>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <div class="dock-group" role="group" aria-label="Interactions">
+        <button class="action-chip" id="btn-whistle" title="Blow steamboat whistle (Space)">Whistle</button>
+        <button class="action-chip accent-gold" id="btn-mardi" title="Trigger Mardi Gras confetti (M)">Mardi Gras</button>
+        <button class="toggle-chip active" id="btn-mist" title="Toggle drifting bayou mist">Mist</button>
+        <button class="toggle-chip" id="btn-orbit" title="Toggle slow turntable orbit">Orbit</button>
+        <button class="toggle-chip" id="btn-sound" title="Toggle ambient audio (off by default)">Sound</button>
+      </div>
+    </nav>
+
+    <div id="hint-bar" class="hud-element">
+      Drag to orbit · Scroll to zoom · Right-drag to pan · Space for whistle · 1–4 for light · H to hide
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

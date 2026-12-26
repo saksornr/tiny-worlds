@@ -1,0 +1,18 @@
+{
+  "name": "miniature-chongqing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The Miniature Chinese City — Chongqing (8D Mountain City) interactive 3D diorama",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

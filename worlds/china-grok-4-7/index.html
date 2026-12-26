@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>重庆 · The Miniature Chinese City</title>
+    <script type="module" crossorigin src="./assets/index-DDUJqxbW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CVyxY38W.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <div id="vignette"></div>
+      <div id="grain"></div>
+
+      <header id="masthead">
+        <p class="eyebrow">The Miniature Chinese City</p>
+        <h1>重庆 <span>Chongqing</span></h1>
+        <p class="subtitle">山城 · 雾都 · 两江交汇 — a living tabletop of the mountain city</p>
+      </header>
+
+      <aside id="landmarks">
+        <h2>Landmarks</h2>
+        <button data-landmark="overview" class="active">全景 Overview</button>
+        <button data-landmark="chaotianmen">朝天门 Chaotianmen</button>
+        <button data-landmark="raffles">来福士 Raffles City</button>
+        <button data-landmark="hongyadong">洪崖洞 Hongyadong</button>
+        <button data-landmark="jiefangbei">解放碑 Jiefangbei</button>
+        <button data-landmark="hall">人民大礼堂 Great Hall</button>
+        <button data-landmark="liziba">李子坝 Liziba</button>
+        <button data-landmark="cableway">长江索道 Cableway</button>
+        <button data-landmark="stairs">十八梯 Eighteen Stairs</button>
+        <button data-landmark="hotpot">江边火锅 Riverside Hotpot</button>
+      </aside>
+
+      <div id="moods">
+        <button data-mood="golden" class="active">Golden Hour</button>
+        <button data-mood="day">Day</button>
+        <button data-mood="night">Night</button>
+        <button data-mood="fog">Fog City</button>
+      </div>
+
+      <footer id="hints">
+        <span>Drag to orbit</span>
+        <span>Scroll to zoom</span>
+        <span>Right-drag to pan</span>
+        <span id="clock">山城时间</span>
+      </footer>
+
+      <div id="toast" hidden></div>
+      <div id="loader">
+        <div class="loader-card">
+          <p class="loader-kicker">正在搭建山城</p>
+          <h2>Chongqing</h2>
+          <p>Raising cliffs, lanterns, and the two rivers…</p>
+          <div class="bar"><i id="loader-bar"></i></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
