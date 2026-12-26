@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#162320">
+  <meta name="description" content="Explore a living, handcrafted 3D garden by South & North Pavilion.">
+  <link rel="icon" href="data:,">
+  <title>The Miniature Chinese World · 南北阁</title>
+</head>
+<body>
+  <div class="app" data-mood="day">
+    <header class="masthead">
+      <div class="identity">
+        <span class="seal" lang="zh-Hans">南北阁</span>
+        <div class="identity-name"><strong>South &amp; North Pavilion</strong><span>Nanbeige</span></div>
+      </div>
+      <div class="header-actions">
+        <div class="lighting" role="group" aria-label="Lighting">
+          <button type="button" data-light="day" aria-pressed="true" title="Daylight"><span class="mode-icon sun" aria-hidden="true">☼</span><span>Daylight</span></button>
+          <button type="button" data-light="gold" aria-pressed="false" title="Golden hour"><span class="mode-icon dusk" aria-hidden="true"></span><span>Golden hour</span></button>
+          <button type="button" data-light="moon" aria-pressed="false" title="Moonlight"><span class="mode-icon moon" aria-hidden="true"></span><span>Moonlight</span></button>
+        </div>
+        <button class="guide icon-button" type="button" id="open-guide" aria-label="Open controls guide" title="Controls guide">?</button>
+      </div>
+    </header>
+
+    <main class="stage" aria-label="Interactive garden">
+      <div class="scene" id="scene">
+        <div class="reticle" aria-hidden="true"></div>
+        <div class="markers" id="markers" aria-label="Landmarks"></div>
+        <p class="loading" id="loading" role="status">Opening the garden…</p>
+      </div>
+
+      <aside class="intro">
+        <div class="eyebrow"><span lang="zh-Hans">山水小景</span><span class="eyebrow-rule"></span><span>A LIVING DIORAMA</span></div>
+        <h1>The Miniature<br><em>Chinese World</em></h1>
+        <p class="intro-copy">Watch the koi rise, cross the red bridge, and follow the tea boat through a garden small enough to hold in your hands.</p>
+        <div class="intro-actions">
+          <button type="button" class="feed" id="feed"><span class="feed-symbol" aria-hidden="true"></span><span>Feed the koi</span></button>
+          <span id="feed-status" class="visually-hidden" role="status"></span>
+        </div>
+        <section class="place-card" id="place-card" aria-labelledby="place-title" hidden>
+          <div class="place-top"><span>In the garden</span><button type="button" class="place-close" id="close-place" aria-label="Return to garden overview" title="Garden overview">×</button></div>
+          <h2 id="place-title"></h2>
+          <p id="place-description"></p>
+        </section>
+      </aside>
+
+      <div class="view-tools" role="group" aria-label="Camera">
+        <button type="button" class="icon-button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" class="icon-button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" class="icon-button reset" id="reset-view" aria-label="Reset camera" title="Reset camera"><span aria-hidden="true"></span></button>
+      </div>
+
+      <div class="interaction-hint"><span class="orbit-symbol" aria-hidden="true"></span><span class="desktop-hint">Drag to orbit <b>·</b> Scroll to zoom <b>·</b> Right-drag to pan</span><span class="touch-hint">Drag to orbit <b>·</b> Pinch to zoom</span></div>
+    </main>
+
+    <footer class="garden-nav">
+      <span class="nav-title">Explore the garden</span>
+      <nav class="places" id="places" aria-label="Explore the garden"></nav>
+      <button type="button" class="labels-toggle" id="labels-toggle" aria-pressed="true" title="Show or hide landmark labels"><span class="label-eye" aria-hidden="true"></span><span>Labels</span></button>
+    </footer>
+  </div>
+
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="guide-head"><h2 id="guide-title">Explore the garden</h2><form method="dialog"><button class="icon-button" aria-label="Close controls guide" title="Close">×</button></form></div>
+    <dl>
+      <div><dt>Orbit</dt><dd>Drag with a mouse or one finger. On the keyboard, use the arrow keys.</dd></div>
+      <div><dt>Pan</dt><dd>Right-drag, Shift-drag, or drag with two fingers. On the keyboard, use Shift and the arrow keys.</dd></div>
+      <div><dt>Zoom</dt><dd>Scroll, pinch, or use the + and − buttons and keys.</dd></div>
+      <div><dt>Visit a landmark</dt><dd>Select its label or its name along the bottom. Press Escape to return to the overview.</dd></div>
+    </dl>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

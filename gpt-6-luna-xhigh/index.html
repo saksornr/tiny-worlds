@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9e3d4" />
+    <meta name="description" content="A tiny, living Chinese garden to wander through." />
+    <title>The Miniature Chinese World</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene" aria-label="Interactive miniature Chinese garden"></div>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="The Miniature Chinese World home">
+          <span class="brand-mark">南</span>
+          <span class="brand-name">A LITTLE WORLD<br /><b>BY NANBEIGE</b></span>
+        </a>
+        <div class="top-center"><span class="live-dot"></span><span>AN INTERACTIVE GARDEN</span><i></i><span id="weather-label">GOLDEN HOUR</span></div>
+        <button class="sound-button muted" id="sound-button" aria-label="Turn ambient sound on" title="Toggle garden ambience">♪ <span>AMBIENCE</span><b class="sound-bars"><i></i><i></i><i></i><i></i></b></button>
+      </header>
+      <main class="hero-copy">
+        <p class="eyebrow"><span>01</span> &nbsp; A WORLD BETWEEN BREATHS</p>
+        <h1>The Miniature<br /><em>Chinese World</em><span class="title-period">.</span></h1>
+        <p class="intro">A garden made for getting lost.<br />Take a slower look around.</p>
+        <button class="explore-button" id="explore-button"><span>EXPLORE THE GARDEN</span><b>↗</b></button>
+        <div class="location-card" id="location-card">
+          <span class="location-icon">⌖</span>
+          <div><span class="location-kicker">YOU ARE VIEWING</span><strong id="location-name">Moon Gate Pavilion</strong><small id="location-note">A quiet place above the water</small></div>
+        </div>
+      </main>
+      <aside class="right-rail">
+        <span class="rail-caption">DRAG TO WANDER</span>
+        <div class="rail-line"></div>
+        <button id="reset-view" class="rail-button" aria-label="Reset view" title="Reset view">⌖</button>
+        <button id="zoom-in" class="rail-button" aria-label="Zoom in" title="Zoom in">＋</button>
+        <button id="zoom-out" class="rail-button" aria-label="Zoom out" title="Zoom out">−</button>
+      </aside>
+      <footer class="bottom-bar">
+        <div class="coordinates"><span class="tiny-sun">☼</span><span id="clock-label">17:42</span><i></i><span>SUZHOU, CHINA</span></div>
+        <div class="scene-controls"><span class="controls-label">THE LIGHT</span><button class="mood-option active" data-mood="golden">GOLDEN</button><button class="mood-option" data-mood="moon">MOONLIT</button></div>
+        <div class="gesture-hint"><span class="mouse-icon"></span><span>DRAG TO ORBIT<br />SCROLL TO ZOOM</span></div>
+      </footer>
+      <div class="toast" id="toast"></div>
+      <div class="loading" id="loading"><span class="loading-seal">南</span><span>SETTING THE SCENE</span><i></i></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
