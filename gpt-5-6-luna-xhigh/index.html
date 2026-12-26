@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#dbc99f" />
+    <title>The Miniature Chinese World</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene" aria-label="Interactive 3D miniature Chinese world"></div>
+
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="seal" aria-hidden="true">南</div>
+          <div>
+            <p class="eyebrow">南北阁 · NANBEIGE</p>
+            <h1>The Miniature Chinese World</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="live-dot"><i></i> WORLD IS ALIVE</span>
+          <button id="moodToggle" class="round-button" type="button" aria-label="Toggle day and night mood">☼</button>
+        </div>
+      </header>
+
+      <section class="intro-card panel">
+        <div class="intro-kicker"><span class="red-line"></span> A TINY UNIVERSE, BY HAND</div>
+        <p>Orbit above a quiet garden where pavilions glow, boats drift, and every path has a story.</p>
+        <div class="controls-hint"><span class="mouse-icon">↗</span> Drag to orbit <span>·</span> Scroll to wander closer</div>
+      </section>
+
+      <section class="world-card panel" aria-label="World details">
+        <div class="card-heading"><span>WORLD NOTES</span><span class="mini-seal">景</span></div>
+        <div class="detail-row"><span class="detail-icon jade">◌</span><div><strong>Jadewater Basin</strong><small>Koi &amp; reflected lanterns</small></div></div>
+        <div class="detail-row"><span class="detail-icon vermilion">⌂</span><div><strong>Moon Pavilion</strong><small>Tea at the heart of the world</small></div></div>
+        <div class="detail-row"><span class="detail-icon gold">✦</span><div><strong>Lantern Walk</strong><small>Best seen at dusk</small></div></div>
+      </section>
+
+      <section class="bottom-ui">
+        <div class="legend panel">
+          <span><i class="legend-swatch water"></i> water</span>
+          <span><i class="legend-swatch lantern"></i> lanterns</span>
+          <span><i class="legend-swatch traveler"></i> travelers</span>
+        </div>
+        <div class="bottom-actions">
+          <button id="focusButton" class="primary-button" type="button"><span>⌾</span> Focus the Moon Pavilion</button>
+          <div id="worldClock" class="world-clock">DAWN · 06:42</div>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status">The lanterns are listening.</div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

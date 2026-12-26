@@ -1,0 +1,21 @@
+{
+  "name": "nanbeige-miniature-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/world.test.js",
+    "test:browser": "node tests/interactions.mjs",
+    "test:visual": "node tests/visuals.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.7",
+    "@playwright/test": "^1.56.0"
+  }
+}

@@ -1,0 +1,13 @@
+import { chromium } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+await mkdir('artifacts',{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
+await page.goto('http://localhost:5186/',{waitUntil:'networkidle'});
+await page.waitForFunction(()=>window.__garden?.state.ready,{timeout:60000});await page.waitForFunction(()=>getComputedStyle(document.querySelector('#loading')).visibility==='hidden');
+await page.waitForTimeout(2500);
+await page.screenshot({path:'artifacts/golden-desktop.png'});
+console.log(JSON.stringify({errors,state:await page.evaluate(()=>window.__garden.state)},null,2));
+await writeFile('artifacts/smoke.json',JSON.stringify({errors,state:await page.evaluate(()=>window.__garden.state)},null,2));
+await browser.close();

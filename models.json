@@ -40,6 +40,17 @@
       "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JQBdmUABoL67kU36Lu8Va63AAAP7q5Wb/xSLVZTcyjE7DLARjh09P+OcIl6Ao+WQBUE1BdUWiGU0+u5RQ3DkubDuqWeX1Fm7kkwpYj6FTQ3RtNiYC6EXGocnVpQnNI3wXWlc3YKhm8QoO4jf0Htd3zS4AAA=="
     },
     {
+      "id": "gpt-6-astra-xhigh",
+      "name": "Astra 6",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 21,
+      "src": "worlds/gpt-6-astra-xhigh/index.html",
+      "poster": "gallery/posters/gpt-6-astra-xhigh.jpg",
+      "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQAwCdASoYAA8APu1iqk4ppaQiMAgBMB2JYwAAUl6qtRjfuMoAAP7nk6U0EWgvHMkJ4ZK4W2FzSE1O4AQphXi/CK2yiUHK06S5Tm1miPoFii+yYg1XCo9iVorRmbzQAAA="
+    },
+    {
       "id": "gpt-6-2-sol-xhigh",
       "name": "Sol 6.2",
       "logo": "openai",
@@ -49,6 +60,28 @@
       "src": "worlds/gpt-6-2-sol-xhigh/index.html",
       "poster": "gallery/posters/gpt-6-2-sol-xhigh.jpg",
       "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAgCdASoYAA8AA4BaJQAAYv+3ZqkqMRgTtLPK/AD+8r1orMrS5ajdz0tkp81VIeHEi4WZiGm5nN0Pp0cVpjdMxG2zKzAhufizilru6sPKkEF0KQbzQ41TFsgAAA=="
+    },
+    {
+      "id": "gpt-6-1-sol-xhigh",
+      "name": "Sol 6.1",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "src": "worlds/gpt-6-1-sol-xhigh/index.html",
+      "poster": "gallery/posters/gpt-6-1-sol-xhigh.jpg",
+      "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYAA8APu1oqk6ppiQiMAgBMB2JYwAD49oN+UKe6HL/98GRQAD+6oJhl861RmrYfWJE6vOLfu8VvT4/TD8vBIe4bzvE3hQHxxHcJss/tub9t+MNzy1pOhxnVDHNtb5xwDn6h0qw2/UcDgAA",
+      "minutes": 18
+    },
+    {
+      "id": "gpt-6-sol-xhigh",
+      "name": "Sol 6",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 17,
+      "src": "worlds/gpt-6-sol-xhigh/index.html",
+      "poster": "gallery/posters/gpt-6-sol-xhigh.jpg",
+      "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCdMoADg/u/FC3QcXdxXAAA/ueT5VYPUKi48kz4JKBIpolEfACC7lWL9k7CMkgG+jhJzSMZ4Pp7nqdlmlEQEVhF8+EGdYhN4fOeaM6k8JZJkQAAAA=="
     },
     {
       "id": "gpt-6-1-terra-xhigh",
@@ -71,6 +104,17 @@
       "src": "worlds/gpt-6-luna-xhigh/index.html",
       "poster": "gallery/posters/gpt-6-luna-xhigh.jpg",
       "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASoYAA8APu1iqU2ppaQiMAgBMB2JQBdmUABp2FjZP8VQjMWdpBAAAP7qg+z1zt9VE9TCuDttqokz1Q4GNz4wED1RlmJNTSa7h89fv66dwgNySveGxGsDmDXmw+wp4WwQi88Yq8AA"
+    },
+    {
+      "id": "gpt-5-6-luna-xhigh",
+      "name": "Luna 5.6",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "src": "worlds/gpt-5-6-luna-xhigh/index.html",
+      "poster": "gallery/posters/gpt-5-6-luna-xhigh.jpg",
+      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoYAA8APu1iqU2ppaQiMAgBMB2JYgCdACHw4zsFGzAjt0YMgRAA/sWEq82GB7lqinhSXHh9L/0fWA/vkLXHD1AH1Sr4PSzF+rDCYNog5JBvlwHKi/87yZH6Kuof7l8LdSsZWQUIoOF0oxlrT7XuVs2Ufm0N52Zsr31ROWAA",
+      "minutes": 8
     },
     {
       "id": "gemini-4-neon-xhigh",

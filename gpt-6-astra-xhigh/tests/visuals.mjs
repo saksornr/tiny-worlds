@@ -1,0 +1,9 @@
+import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+await page.goto('http://localhost:5186/',{waitUntil:'networkidle'});await page.waitForFunction(()=>window.__garden?.state.ready,{timeout:60000});await page.waitForFunction(()=>getComputedStyle(document.querySelector('#loading')).visibility==='hidden');await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'artifacts/golden-desktop.png'});console.log('Golden hour captured');
+await page.locator('[data-mood="night"]').click();await page.waitForFunction(()=>window.__garden.state.nightBlend>.995,{timeout:60000});await page.locator('#wish').click();await page.screenshot({path:'artifacts/night-desktop.png'});console.log('Full lantern night captured');
+await page.setViewportSize({width:390,height:844});await page.locator('[data-mood="golden"]').click();await page.waitForFunction(()=>window.__garden.state.nightBlend<.005,{timeout:60000});await page.locator('#reset').click();await page.waitForTimeout(2500);await page.screenshot({path:'artifacts/golden-mobile.png'});console.log('Mobile garden captured');
+await page.locator('#explore').click();await page.waitForFunction(()=>window.__garden.state.camera.zoom>1.54);await page.screenshot({path:'artifacts/pavilion-mobile.png'});console.log('Mobile pavilion captured');
+await page.locator('#feed').click();await page.waitForTimeout(1500);await page.screenshot({path:'artifacts/koi-mobile.png'});console.log('Koi feeding captured');assert.deepEqual(errors,[]);console.log('No page or console errors.');await browser.close();

@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import { buildGarden, seededRandom, LANDMARKS } from '../src/garden.js';
+
+test('seeded landscape randomness is reproducible and bounded',()=>{const a=seededRandom(413),b=seededRandom(413);for(let i=0;i<1000;i++){const value=a();assert.equal(value,b());assert.ok(value>=0&&value<1);}});
+
+test('garden geometry, routes, and landmarks form a complete finite scene',()=>{const scene=new THREE.Scene();const garden=buildGarden(scene);assert.equal(garden.residents.length,22);assert.equal(garden.boats.length,3);assert.equal(garden.fish.length,18);assert.equal(LANDMARKS.length,5);let meshes=0;scene.traverse(o=>{if(!o.isMesh)return;meshes++;const positions=o.geometry.attributes.position;for(let i=0;i<positions.array.length;i++)assert.ok(Number.isFinite(positions.array[i]),`invalid geometry in ${o.name||o.type}`);});assert.ok(meshes>50);assert.ok(meshes<1000,'scene geometry should remain batched');for(let i=0;i<=1000;i++){const p=garden.routeBoat.getPointAt(i/1000);assert.ok(Math.hypot(p.x,p.z)<9.0,'boat route remains inside the basin with hull clearance');assert.ok(p.y>.27,'boats float above the water');}const start=garden.routeBoat.getPointAt(0),end=garden.routeBoat.getPointAt(1);assert.ok(start.distanceTo(end)<1e-6,'boat route loops continuously');for(const r of garden.residents){if(!r.route)continue;assert.ok(r.route.getPointAt(0).distanceTo(r.route.getPointAt(1))<1e-6,'walking routes must loop without teleportation');}for(const l of LANDMARKS){assert.ok(l.point.every(Number.isFinite));assert.ok(l.zoom>=1&&l.zoom<=3.8);} });

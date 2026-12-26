@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eee5d1" />
+    <meta name="description" content="A living miniature Chinese garden to explore." />
+    <title>南北阁 — The Miniature Chinese World</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="world" aria-label="Interactive 3D miniature Chinese garden"></canvas>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <div class="brand">
+          <span class="seal">南<br>北</span>
+          <span class="brand-copy"><strong>南北阁</strong><small>THE MINIATURE CHINESE WORLD</small></span>
+        </div>
+        <div class="top-actions">
+          <span class="live-indicator"><i></i> A LIVING DIORAMA</span>
+          <button id="mood-toggle" class="icon-button mood-button" type="button" aria-label="Switch to lantern night"><span class="mood-icon">☾</span><span class="mood-label">Lantern night</span></button>
+        </div>
+      </header>
+      <aside class="intro-card">
+        <div class="eyebrow"><span class="line"></span> A LITTLE WORLD TO WANDER</div>
+        <h1>Where little<br><em>moments</em> live.</h1>
+        <p>Follow the winding water, cross the moon bridge, and discover the quiet life tucked between the pavilions.</p>
+        <button id="explore-button" class="explore-button" type="button">Begin exploring <span>↗</span></button>
+      </aside>
+      <nav class="place-nav" aria-label="Explore landmarks">
+        <span class="nav-caption">PLACES TO DISCOVER</span>
+        <button class="place active" type="button" data-place="overview"><span class="place-no">01</span><span>Entire garden</span><span class="place-arrow">↗</span></button>
+        <button class="place" type="button" data-place="pavilion"><span class="place-no">02</span><span>South pavilion</span><span class="place-arrow">↗</span></button>
+        <button class="place" type="button" data-place="bridge"><span class="place-no">03</span><span>Moon bridge</span><span class="place-arrow">↗</span></button>
+        <button class="place" type="button" data-place="pond"><span class="place-no">04</span><span>Koi garden</span><span class="place-arrow">↗</span></button>
+      </nav>
+      <div class="bottom-left"><span class="compass">✥</span><span><strong>DRAG TO WANDER</strong><small>SCROLL TO LOOK CLOSER</small></span></div>
+      <div class="bottom-right"><span class="vertical-rule"></span><span>HANDCRAFTED IN CODE<br>WITH A LITTLE WONDER</span><span class="edition">№ 001</span></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="loading" class="loading"><div class="loading-seal">南北阁</div><span>Preparing a little world...</span></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
