@@ -14,7 +14,8 @@ let zooming = false, started = false;
 let models = [], byId = {}, open = [], last, picked, state = { level: 'index', ids: [] };
 
 const plate = m => el('span', { className: 'plate' }, mark(m));
-const facts = m => [m.via, m.effort, m.minutes && `${m.minutes} min`].filter(Boolean).join(', ');
+const fmtTokens = n => n >= 1e6 ? `${+(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M tok` : n >= 1e3 ? `${Math.round(n / 1e3)}K tok` : `${n} tok`;
+const facts = m => [m.via, m.effort, m.minutes && `${m.minutes} min`, m.tokens && fmtTokens(m.tokens)].filter(Boolean).join(', ');
 const mark = m => m.logo
   ? el('span', { className: 'mark' }, el('img', { src: `gallery/logos/${m.logo}.svg`, alt: '' }))
   : el('span', { className: 'mark seal', ariaHidden: 'true', textContent: m.seal ?? m.name[0] });

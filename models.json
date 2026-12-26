@@ -67,7 +67,7 @@
       "logo": "grok",
       "via": "Grok Build",
       "effort": "xhigh",
-      "minutes": 21,
+      "minutes": 20,
       "src": "worlds/grok-4-7-xhigh/index.html",
       "poster": "gallery/posters/grok-4-7-xhigh.jpg",
       "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYAA8APu1iqk2ppaQiMAgBMB2JYgCdMoADY/KxvTIn+m6SwAD+kbIEg7xHQLeoHiY1oPcPRlghUmSeWQpszkTqm2Lb1IcTB242LfHCIgy8KULE1+SKfO4djqB1VnvjTO/4S6vhkHrkQzTjwAA="
@@ -88,7 +88,7 @@
       "logo": "deepseek",
       "via": "OpenCode",
       "note": "Hit the free usage limit after the build was written",
-      "minutes": 85,
+      "minutes": 84,
       "src": "worlds/deepseek-v4-1-flash/index.html",
       "poster": "gallery/posters/deepseek-v4-1-flash.jpg",
       "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCdACF4/6qpplLCbs4sEADeM46Vf2hjsJIevaBvslxdh6Uzo+zUrT9Q1aSRXwm1IQGJpL9kPnmSyIh4g8P9eGpdQfDZcQOgEVxsVCgVFLVXbkjLgOq3+fIkbvUUqzh39WEvHVRIFZMAAAA="
@@ -98,7 +98,7 @@
       "name": "Muse Ember 1.1",
       "logo": "muse",
       "via": "OpenCode",
-      "minutes": 17,
+      "minutes": 16,
       "src": "worlds/muse-ember-1-1/index.html",
       "poster": "gallery/posters/muse-ember-1-1.jpg",
       "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdMoR3A8ABzyBG+7TIfoBYg2zgAAD9/G9vDo9iJnjj0zWFG/7LoWkYFiJ58++0h3Cx0dK90ctVm+mP7vLkOLHdwOGeXxjy2rK71vunWSlrJkTTsRRPoVFa1PxPDg4GAfOa1a+we7P0h7rOE+Kwfb4MwBfU8ROsjUbCgAA="
@@ -116,7 +116,7 @@
       "name": "Flint 1.1",
       "logo": "opencode",
       "via": "OpenCode",
-      "minutes": 45,
+      "minutes": 44,
       "src": "worlds/flint-v1-1/index.html",
       "poster": "gallery/posters/flint-v1-1.jpg",
       "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoYAA8APu1oqk6ppiQiMAgBMB2JZACdIKnDAd/gvm20PLHyKOKaAP7C9SCnVIintwAppEKTCu5fEiyVhRVw5tZMv/CALffWtbJ8JfkrIXMKX/ryoLSo2BKhTqZr+fVCBFIwPreLmRGvhqBseIIzA/6//L/d9v1+p9PUAAAA"
@@ -126,7 +126,7 @@
       "name": "Big Pickle",
       "logo": "opencode",
       "via": "OpenCode",
-      "minutes": 12,
+      "minutes": 11,
       "src": "worlds/big-pickle/index.html",
       "poster": "gallery/posters/big-pickle.jpg",
       "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JaAAAUwJAnjpKqUnKgMwA/tRdE7RJYoGrwukKbJMt37GK2Zww0JnaQTAcsH9yf1ORlVV37CRp73C5cYToSx7Numt700WlT6NB5Mg/FkZQ836TbRBx4YkjRgAAAA=="
@@ -136,7 +136,7 @@
       "name": "Iceman",
       "logo": "opencode",
       "via": "OpenCode",
-      "minutes": 12,
+      "minutes": 11,
       "src": "worlds/iceman/index.html",
       "poster": "gallery/posters/iceman.jpg",
       "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdMoADUiTyHKL9w5LOYwWiAAD+34M2RKI5Vlyt7OTvmXg9nChpG+okt85pKWIiWiNJJ+pC2sZaeqfTz9G5kAEfxeHm74N5LsDi3DAkBwQ2BUhU2toQwkwAAA=="
@@ -146,7 +146,7 @@
       "name": "Nemotron 3.5 Super VL",
       "logo": "nvidia",
       "via": "OpenRouter",
-      "minutes": 34,
+      "minutes": 33,
       "note": "Crashes on start: pathMat is not defined",
       "unfinished": true
     },
