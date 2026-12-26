@@ -5,17 +5,18 @@ const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const grid = $('#grid'), stage = $('#stage'), crumb = $('#crumb');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-// Cards crop a 16:10 picture, so a tall card needs one wider than itself: 1.6 × the row height in style.css.
-const posterSizes = '(max-width: 760px) max(100vw - 20px, 80svh - 65px, 400px), max((100vw - 56px) / 3, 80svh - 76px, 400px)';
+const phone = matchMedia('(max-width: 760px)');
+const posterSizes = '(max-width: 760px) calc(100vw - 20px), calc((100vw - 56px) / 3)';
 const posterBase = m => m.poster.replace(/\.[^.]+$/, '');
 const prefetched = new Set();
 let paperTimer, preloadTimer, timer, readyTimer, readyRaf, readyWin, awake, awakeCell, wakeToken = 0, hoverTarget = null, observer;
 let zooming = false, started = false;
-let models = [], byId = {}, open = [], last, picked, state = { level: 'index', ids: [] };
+let models = [], byId = {}, open = [], last, picked, choosing = false, side = 0, state = { level: 'index', ids: [] };
 
 const plate = m => el('span', { className: 'plate' }, mark(m));
 const fmtTokens = n => n >= 1e6 ? `${+(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M tok` : n >= 1e3 ? `${Math.round(n / 1e3)}K tok` : `${n} tok`;
-const facts = m => [m.via, m.effort, m.minutes && `${m.minutes} min`, m.tokens && fmtTokens(m.tokens)].filter(Boolean).join(', ');
+const facts = m => [m.minutes ? `${m.minutes} min` : 'Time not recorded', m.via && `with ${m.via}`].filter(Boolean).join(m.minutes ? ' ' : ', ');
+const allFacts = m => [facts(m), m.effort && `${m.effort} effort`, m.tokens && fmtTokens(m.tokens)].filter(Boolean).join(', ');
 const mark = m => m.logo
   ? el('span', { className: 'mark' }, el('img', { src: `gallery/logos/${m.logo}.svg`, alt: '' }))
   : el('span', { className: 'mark seal', ariaHidden: 'true', textContent: m.seal ?? m.name[0] });
@@ -28,6 +29,7 @@ try {
   open = models.filter(m => m.src);
   last = open[0]?.id;
   build();
+  $('#about').textContent = `${models.length} AI models got the same prompt. ${open.length} built a world you can explore.`;
   state = read(); draw();
   addEventListener('hashchange', () => go(read()));
 } catch (e) {
@@ -41,17 +43,22 @@ try {
 function build() {
   for (const m of models) {
     const view = el('div', { className: 'view' });
-    if (!m.src) view.append(el('p', { className: 'none', textContent: m.note ?? 'No finished world' }));
-    const label = el('div', { className: 'label' }, plate(m),
+    const icon = el('span', { className: 'icon' }, plate(m));
+    if (m.poster) {
+      const tiny = el('img', { className: 'tiny', src: `${posterBase(m)}-icon.webp`, alt: '', width: 192, height: 192, decoding: 'async' });
+      tiny.onerror = () => tiny.remove();
+      icon.prepend(tiny);
+    }
+    const label = el('div', { className: 'label' }, icon,
       el('span', {}, el('strong', { textContent: m.name }), el('small', { textContent: m.src ? facts(m) : 'No world' })));
     const button = el('button', { className: 'open', type: 'button', ariaLabel: m.src ? m.name : `${m.name}, no finished world` });
     const cell = el('li', { className: m.src ? 'cell' : 'cell off' }, view, label, button);
     cell.dataset.id = m.id;
     if (m.blur) cell.style.setProperty('--blur', `url("${m.blur}")`);
     button.onclick = () => {
-      if (state.level === 'index') { last = m.id; preloadWallWindow(m.id); return visit('previews'); }
+      if (state.level === 'index') { last = m.id; choosing = false; preloadWallWindow(m.id); return visit('previews'); }
       if (!m.src) return;
-      if (picked && picked !== m.id) return visit(`${picked}+${m.id}`);
+      if (choosing) return choose(m.id);
       visit(m.id);
     };
     button.onfocus = () => {
@@ -59,7 +66,7 @@ function build() {
     };
     if (m.src) {
       const add = el('button', { className: 'add', type: 'button', textContent: 'Compare', ariaLabel: `Compare ${m.name}`, ariaPressed: 'false' });
-      add.onclick = () => picked && picked !== m.id ? visit(`${picked}+${m.id}`) : pick(picked === m.id ? null : m.id);
+      add.onclick = () => choose(m.id);
       cell.append(add);
       cell.onpointerenter = e => {
         if (e.pointerType !== 'mouse') return;
@@ -85,6 +92,10 @@ function build() {
     }
     grid.append(cell);
   }
+  const lost = models.filter(m => !m.src);
+  if (lost.length) grid.append(el('li', { className: 'lost' },
+    el('h2', { textContent: `${lost.length} didn’t finish` }),
+    el('ul', {}, ...lost.map(m => el('li', {}, plate(m), el('span', {}, el('strong', { textContent: m.name }), el('small', { textContent: m.note ?? 'No finished world' })))))));
   const previewsBtn = $('#zoom [data-zoom="wall"]');
   if (previewsBtn) {
     const warm = () => { if (state.level === 'index') preloadWallWindow(last); };
@@ -137,7 +148,7 @@ function mountCardPoster(cell, m, eager = false) {
 function preloadWallWindow(focusId) {
   if (!models.length || navigator.connection?.saveData) return;
   const at = Math.max(0, models.findIndex(m => m.id === focusId));
-  const start = Math.max(0, Math.min(models.length - 6, Math.floor(at / 3) * 3));
+  const start = Math.max(0, Math.min(open.length - 6, Math.floor(at / 3) * 3));
   for (let i = start; i < Math.min(models.length, start + 6); i++) {
     const m = models[i], cell = grid.children[i];
     if (cell && m?.poster) mountCardPoster(cell, m, true);
@@ -172,7 +183,7 @@ function prefetchWorld(m) {
 
 // Choose the column count that shows every model on one screen with the squarest cells.
 function fit() {
-  const w = innerWidth, h = innerHeight - $('#bar').offsetHeight - 14, n = models.length;
+  const w = innerWidth, h = innerHeight - $('#bar').offsetHeight - (phone.matches ? 86 : 14), n = models.length;
   let best;
   for (let c = 2; c <= Math.max(2, Math.floor(w / (w < 600 ? 92 : 118))); c++) {
     const r = Math.ceil(n / c), ratio = (w / c) / Math.max(116, h / r);
@@ -193,6 +204,8 @@ const visit = hash => { location.hash = hash; };
 
 function go(next) {
   sleep();
+  // Swapping one side of a comparison must not restart the other, so nothing zooms.
+  if (next.level === 'pair' && state.level === 'pair') { state = next; return draw(); }
   if (next.level !== 'wall') hoverTarget = null;
   clearTimeout(preloadTimer);
   if (!document.startViewTransition || calm.matches || document.hidden) { state = next; return draw(); }
@@ -209,45 +222,83 @@ function go(next) {
 function tag() {
   const shown = new Set();
   stage.querySelectorAll('.pane').forEach(p => { p.style.viewTransitionName = shown.has(p.dataset.id) ? '' : `m-${p.dataset.id}`; shown.add(p.dataset.id); });
-  grid.querySelectorAll('.cell').forEach(c => { c.style.viewTransitionName = stage.hidden ? `m-${c.dataset.id}` : ''; });
+  grid.querySelectorAll('.cell').forEach(c => { c.style.viewTransitionName = stage.hidden && c.offsetParent ? `m-${c.dataset.id}` : ''; });
 }
 
 function draw() {
   const { level, ids } = state, full = ids.length > 0;
   document.body.dataset.level = level;
   if (ids[0]) last = ids[0];
-  if (level !== 'wall') pick(null);
+  if (level !== 'wall') { choosing = false; pick(null); } else pick(picked);
   grid.hidden = full; stage.hidden = !full;
-  stage.replaceChildren(...ids.map((id, i) => pane(byId[id], i)));
-  $('h1').hidden = full; crumb.hidden = !full;
+  const now = [...stage.children];
+  if (level === 'pair' && now.length === 2 && ids.some((id, i) => now[i].dataset.id === id)) {
+    now.forEach((p, i) => {
+      if (p.dataset.id !== ids[i]) { const fresh = pane(byId[ids[i]], i); p.replaceWith(fresh); fresh.querySelector('select').focus({ preventScroll: true }); }
+      else for (const o of p.querySelector('select').options) o.disabled = o.value === ids[1 - i];
+    });
+  } else { side = 0; stage.replaceChildren(...ids.map((id, i) => pane(byId[id], i))); }
+  $('h1').hidden = full; $('#about').hidden = level !== 'index';
+  $('#say').textContent = started ? { index: 'All models', wall: 'Previews', world: full && byId[ids[0]].name, pair: full && ids.map(id => byId[id]?.name).join(' and ') }[level] : ''; crumb.hidden = !full;
   crumb.replaceChildren(...(full ? heading() : []));
+  if (level === 'pair') show(side);
   document.title = (full ? ids.map(id => byId[id].name).join(' and ') + ' · ' : '') + 'The Miniature Chinese World';
   paper(byId[last]);
-  for (const b of $('#zoom').children) b.dataset.zoom === level ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+  current();
+  fit();
   if (level === 'wall') {
     hydrateWall(last);
-    const cell = grid.querySelector(`[data-id="${CSS.escape(last)}"]`);
+    const cell = byId[last].src ? grid.querySelector(`[data-id="${CSS.escape(last)}"]`) : grid.querySelector('.lost');
     cell.scrollIntoView({ block: 'start', behavior: 'instant' });
-    if (started) cell.querySelector('.open').focus({ preventScroll: true });
-  } else scrollTo({ top: 0, behavior: 'instant' });
+    if (started) cell.querySelector('.open')?.focus({ preventScroll: true });
+  } else {
+    scrollTo({ top: 0, behavior: 'instant' });
+    if (started && level === 'index') grid.querySelector(`[data-id="${CSS.escape(last)}"] .open`).focus({ preventScroll: true });
+  }
   started = true;
 }
 
 function heading() {
-  if (state.level === 'pair') return [el('b', { textContent: 'Side by side' })];
+  if (state.level === 'pair') return state.ids.map((id, i) => {   // phones show one side at a time
+    const b = el('button', { type: 'button', className: 'side', textContent: byId[id].name });
+    b.onclick = () => show(i); return b;
+  });
   const m = byId[state.ids[0]], step = (d, path, label) => {
     const b = el('button', { type: 'button', className: 'step', ariaLabel: label });
     b.innerHTML = `<svg viewBox="0 0 18 18" aria-hidden="true"><path d="${path}"/></svg>`;
     b.onclick = () => shift(d); return b;
   };
-  const out = [step(-1, 'M11 3.5L5.5 9l5.5 5.5', 'Previous model'), step(1, 'M7 3.5L12.5 9 7 14.5', 'Next model'), plate(m), el('b', { textContent: m.name })];
-  if (m.versions) {
-    const s = el('select', { ariaLabel: 'Version' }, ...m.versions.map(v => el('option', { value: v.src, textContent: v.label })));
-    s.onchange = () => { stage.querySelector('iframe').src = s.value; };
-    out.push(el('span', { className: 'menu' }, s));
+  const name = el('select', { ariaLabel: 'Model' });
+  for (const o of open) {
+    name.append(el('option', { value: o.id, textContent: o.name, selected: o === m }));
+    // Other versions of the open model sit right under it.
+    if (o === m) for (const v of m.versions ?? []) if (v.src !== m.src) name.append(el('option', { value: v.src, textContent: `${m.name}, ${v.label.toLowerCase()}` }));
   }
+  name.onchange = () => {
+    if (byId[name.value] && name.value !== m.id) return visit(name.value);
+    stage.querySelector('iframe').src = name.value === m.id ? m.src : name.value;
+  };
+  const out = [step(-1, 'M11 3.5L5.5 9l5.5 5.5', 'Previous model'), plate(m), el('span', { className: 'menu name' }, name)];
+  out.push(step(1, 'M7 3.5L12.5 9 7 14.5', 'Next model'));
   return out;
 }
+function current() {
+  const at = choosing ? 'pair' : state.level;
+  for (const b of $('#zoom').children) b.dataset.zoom === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+}
+// On a phone a comparison shows one world at a time. The second loads when first opened and both then keep running,
+// so switching back never resets a view.
+function show(i) {
+  side = i;
+  [...stage.children].forEach((p, j) => {
+    p.classList.toggle('behind', j !== i);
+    const f = p.querySelector('iframe');
+    if (f.dataset.src && (j === i || !phone.matches)) { f.src = f.dataset.src; delete f.dataset.src; }
+  });
+  crumb.querySelectorAll('.side').forEach((b, j) => { b.ariaPressed = String(j === i); });
+}
+phone.addEventListener('change', () => { if (state.level === 'pair') show(side); });
+
 // Wallpaper: the nearest world's tiny thumbnail, faded in once it has loaded.
 function paper(m, wait = 0) {
   clearTimeout(paperTimer);
@@ -322,27 +373,29 @@ function pane(m, i) {
   const box = el('div', {});
   if (m.blur) box.style.setProperty('--blur', `url("${m.blur}")`);
   if (m.poster) box.append(posterPicture(m, { eager: true, small: true }));
-  const f = frame(m, false);
+  const f = frame(m, false, 0, null, state.level === 'pair' && i === 1 && phone.matches);
   f.allow = 'fullscreen; autoplay';
   box.append(f);
   const p = el('section', { className: 'pane', ariaLabel: m.name }, box);
   p.dataset.id = m.id;
   if (state.level === 'pair') {
-    const s = el('select', { ariaLabel: i ? 'Model on the right' : 'Model on the left' }, ...open.map(o => el('option', { value: o.id, textContent: o.name, selected: o === m, disabled: o.id === state.ids[1 - i] })));
+    const s = el('select', { ariaLabel: i ? 'Second model' : 'First model' }, ...open.map(o => el('option', { value: o.id, textContent: o.name, selected: o === m, disabled: o.id === state.ids[1 - i] })));
     s.onchange = () => visit(state.ids.map((id, j) => j === i ? s.value : id).join('+'));
-    p.prepend(el('header', {}, plate(m), el('span', { className: 'menu' }, s), el('small', { textContent: facts(m) }), el('a', { href: `#${m.id}`, textContent: 'Full' })));
+    p.prepend(el('header', {}, plate(m), el('span', { className: 'menu' }, s), el('small', { textContent: allFacts(m) }), el('a', { href: `#${m.id}`, textContent: 'Open', ariaLabel: `Open ${m.name}` })));
   }
   return p;
 }
 
-function frame(m, isPreview = true, token = 0, onReady) {
-  const f = el('iframe', { src: m.src, title: `${m.name}’s miniature world` });
+function frame(m, isPreview = true, token = 0, onReady, later = false) {
+  const f = el('iframe', { title: `${m.name}’s miniature world` });
+  if (later) f.dataset.src = m.src; else f.src = m.src;
   const reveal = () => {
     if ((isPreview && token !== wakeToken) || !f.isConnected || f.classList.contains('ready')) return;
     f.classList.add('ready');
     onReady?.();
   };
   f.addEventListener('load', () => {
+    if (f.dataset.src) return;
     // Escape still steps back out after someone has clicked inside a world.
     try { f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) back(); }); } catch {}
     if (!isPreview) return waitForPaint(f, 0, false, 2, 0, reveal);
@@ -421,30 +474,43 @@ function sleep() {
   }
 }
 
+// Comparing: pick one world, then another.
+function choose(id) {
+  if (picked && picked !== id) return visit(`${picked}+${id}`);
+  choosing = picked !== id;
+  pick(picked === id ? null : id);
+}
 function pick(id) {
   picked = id;
-  $('#pick').hidden = !id;
-  if (id) $('#pick span').textContent = `${byId[id].name} with… choose a second model`;
+  $('#pick').hidden = !choosing;
+  $('#pick span').textContent = id ? `Compare ${byId[id].name} with…` : 'Choose two worlds';
+  document.body.classList.toggle('choosing', choosing);
   grid.querySelectorAll('.add').forEach(b => {
     const mine = b.parentNode.dataset.id === id;
     b.ariaPressed = String(mine);
     b.textContent = mine ? 'Chosen' : 'Compare';
   });
+  current();
 }
-$('#pick button').onclick = () => pick(null);
+function stop() { choosing = false; pick(null); }
+$('#pick button').onclick = () => stop();
 
 function back() {
-  if (picked) return pick(null);
+  if (choosing) return stop();
   if (state.ids.length) visit('previews'); else if (state.level === 'wall') visit('');
 }
 $('#zoom').onclick = e => {
   const z = e.target.closest('button')?.dataset.zoom;
-  if (!z || !models.length || z === state.level) return;
+  if (!z || !models.length || (z === state.level && !choosing)) return;
+  if (z === 'pair') {
+    if (choosing) return;
+    choosing = true; picked = state.level === 'world' ? last : null;
+    return state.level === 'wall' ? pick(picked) : visit('previews');
+  }
   if (z === 'index') return visit('');
-  if (z === 'wall') return visit('previews');
+  if (z === 'wall') return state.level === 'wall' ? stop() : visit('previews');
   const a = byId[last]?.src ? last : open[0].id;
-  if (z === 'world') return visit(a);
-  visit(`${a}+${open[(open.findIndex(m => m.id === a) + 1) % open.length].id}`);
+  visit(a);
 };
 addEventListener('keydown', e => {
   if (e.target.closest?.('select,dialog') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -452,7 +518,7 @@ addEventListener('keydown', e => {
   else if (state.level === 'world' && e.key === 'ArrowLeft') shift(-1);
   else if (state.level === 'world' && e.key === 'ArrowRight') shift(1);
   else if (!state.ids.length && e.key.startsWith('Arrow')) {
-    const cells = [...grid.children], at = cells.indexOf(document.activeElement?.closest('.cell'));
+    const cells = [...grid.querySelectorAll('.cell')].filter(c => c.offsetParent), at = cells.indexOf(document.activeElement?.closest('.cell'));
     if (at < 0) return;
     const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
     const to = cells[at + { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key]];

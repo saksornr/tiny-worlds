@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Miniature Chinese World</title>
-<meta name="description" content="One prompt, built by many AI models. Browse every miniature world and compare them side by side.">
+<meta name="description" content="Many AI models got the same prompt. Explore the miniature Chinese worlds they built, and compare them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tiny.saksorn.com/">
+<meta property="og:title" content="The Miniature Chinese World">
+<meta property="og:description" content="Many AI models got the same prompt. Explore the worlds they built.">
+<meta property="og:image" content="https://tiny.saksorn.com/gallery/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Twelve of the miniature Chinese worlds, each built by a different AI model">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="gallery/icon.svg" type="image/svg+xml">
 <link rel="preload" href="gallery/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,13 +22,14 @@
 <header id="bar">
   <div class="lead glass">
     <h1><a href="#">The Miniature Chinese World</a></h1>
+    <p id="about"></p>
     <div id="crumb" hidden></div>
   </div>
-  <nav id="zoom" class="glass" aria-label="Zoom level">
-    <button type="button" data-zoom="index"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1h4v4H1zM7 1h4v4H7zM13 1h4v4h-4zM1 7h4v4H1zM7 7h4v4H7zM13 7h4v4h-4zM1 13h4v4H1zM7 13h4v4H7zM13 13h4v4h-4z"/></svg><span>All models</span></button>
+  <nav id="zoom" class="glass" aria-label="View">
+    <button type="button" data-zoom="index"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1h4v4H1zM7 1h4v4H7zM13 1h4v4h-4zM1 7h4v4H1zM7 7h4v4H7zM13 7h4v4h-4zM1 13h4v4H1zM7 13h4v4H7zM13 13h4v4h-4z"/></svg><span>Models</span></button>
     <button type="button" data-zoom="wall"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3h4.6v5.4H1zM6.7 3h4.6v5.4H6.7zM12.4 3H17v5.4h-4.6zM1 9.6h4.6V15H1zM6.7 9.6h4.6V15H6.7zM12.4 9.6H17V15h-4.6z"/></svg><span>Previews</span></button>
-    <button type="button" data-zoom="world"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3h16v12H1z"/></svg><span>Full</span></button>
-    <button type="button" data-zoom="pair"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3h7.4v12H1zM9.6 3H17v12H9.6z"/></svg><span>Side by side</span></button>
+    <button type="button" data-zoom="world"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3h16v12H1z"/></svg><span>World</span></button>
+    <button type="button" data-zoom="pair"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3h7.4v12H1zM9.6 3H17v12H9.6z"/></svg><span>Compare</span></button>
   </nav>
   <button type="button" id="brief" class="glass" aria-haspopup="dialog">Prompt</button>
 </header>
@@ -29,6 +39,7 @@
   <p id="problem" role="alert" hidden></p>
 </main>
 <div id="pick" class="glass" role="status" hidden><span></span><button type="button">Cancel</button></div>
-<dialog id="prompt" class="glass" aria-labelledby="prompt-title"><div><h2 id="prompt-title">The prompt every model was given</h2><button type="button" id="close">Close</button></div><pre></pre></dialog>
+<dialog id="prompt" class="glass" aria-labelledby="prompt-title"><div><h2 id="prompt-title">The shared prompt</h2><button type="button" id="close">Close</button></div><pre></pre></dialog>
+<p id="say" class="sr" aria-live="polite"></p>
 <script type="module" src="gallery/gallery.js"></script>
 </body></html>

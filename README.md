@@ -15,10 +15,10 @@ short_description: One prompt, many AI-built miniature Chinese worlds
 
 Every model gets the same [prompt](prompt.txt). The homepage zooms through the results in steps:
 
-1. **All models** shows a logo and name for each, on one screen.
-2. **Previews** shows six at a time (2 rows, 3 columns) and scrolls to the rest. Rest the pointer on one to run it in place.
-3. **Full** opens one world. The arrow keys move between models and Escape steps back.
-4. **Side by side** runs any two worlds together. The address can be shared, for example `#opus5-6+sonnet5-6`.
+1. **Models** shows a small picture, logo and name for each, on one screen.
+2. **Previews** shows six at a time (2 rows, 3 columns) and scrolls to the rest. Rest the pointer on one to run it in place. Models that didn’t finish are listed at the end.
+3. **World** opens one world. Its name is a menu of every model. The arrow keys move between models and Escape steps back.
+4. **Compare** asks for two worlds and runs them side by side. Phones show one at a time, with a switch. The address can be shared, for example `#opus5-6+sonnet5-6`.
 
 ## Add a model
 
@@ -29,7 +29,7 @@ cd tools && npm install && npx playwright-core install chromium && cd ..   # fir
 node tools/add-model.mjs my-model --name "My Model 1.0" --logo claude --via "Claude Code" --effort xhigh --minutes 30
 ```
 
-This compiles the build if it needs it (into `worlds/`), takes its picture (plus responsive AVIF/WebP variants, a tiny wallpaper thumbnail, and an inline blur placeholder), and adds it to `models.json`. The model's own folder is not changed. Run it again to update an entry.
+This compiles the build if it needs it (into `worlds/`), takes its picture (plus responsive AVIF/WebP variants, a home icon, a tiny wallpaper thumbnail, and an inline blur placeholder), and adds it to `models.json`. The model's own folder is not changed. Run it again to update an entry.
 
 - `--logo` is the name of an SVG in `gallery/logos/`. Without one, the first letter is used.
 - `--wait 40` gives slow opening animations time to finish before the picture.

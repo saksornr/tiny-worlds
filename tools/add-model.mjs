@@ -124,6 +124,10 @@ async function makeVariants(src, id) {
   mkdirSync(out, { recursive: true });
   const base = join(out, id);
   await sharp(src).resize(120, 75, { fit: 'cover' }).webp({ quality: 55, effort: 4 }).toFile(`${base}-wall.webp`);
+  // Home icon: a square from the middle of the picture, where the world is.
+  const { width, height } = await sharp(src).metadata(), side = Math.round(height * .7);
+  await sharp(src).extract({ left: Math.round((width - side) * .55), top: Math.round((height - side) * .48), width: side, height: side })
+    .resize(192, 192).webp({ quality: 58, effort: 6 }).toFile(`${base}-icon.webp`);
   for (const w of [480, 960, 1280]) {
     const h = Math.round(w * 800 / 1280);
     await Promise.all([
