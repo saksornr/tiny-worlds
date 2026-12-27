@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9e7dc" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23526749'/%3E%3Cpath d='M10 17v21h28V17M24 8v30' fill='none' stroke='%23f8f3db' stroke-width='2'/%3E%3C/svg%3E" />
+    <meta name="description" content="A tiny, living Chongqing. Explore a handcrafted 3D mountain city, from Hongya's glowing stilt houses to a monorail in the sky." />
+    <title>Little Chongqing · The Miniature Chinese City</title>
+    <script type="module" crossorigin src="./assets/index-wu3Y5slm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BcoHhOsc.css">
+  </head>
+  <body>
+    <div id="world" aria-label="Interactive 3D miniature of Chongqing"></div>
+    <div id="loading" class="loading"><div class="loading-glyph">山</div><span>Building a little world</span><div class="loading-line"></div></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="masthead">
+      <a href="#" id="brand" aria-label="Return to the whole city"><span class="brand-icon">山</span><span>LITTLE WORLDS<span class="brand-dot">®</span></span></a>
+      <div class="edition">THE MINIATURE CHINESE CITY<span class="edition-line"></span>01 / CHONGQING</div>
+      <button id="about-button" class="round-button" aria-label="About this little world">i</button>
+    </header>
+    <main class="intro">
+      <div class="eyebrow"><span class="live-dot"></span> A LIVING POSTCARD FROM CHINA</div>
+      <div class="title-line"><h1>Chongqing<span class="title-period">.</span></h1><span class="chinese-title" lang="zh">重庆</span></div>
+      <p>A little city. A thousand levels.</p>
+      <div class="coordinates">29°33′ N &nbsp; 106°33′ E <span>·</span> THE MOUNTAIN CITY</div>
+    </main>
+    <div id="markers" aria-label="Explore city landmarks"></div>
+    <aside class="mood-panel" aria-label="Choose the time of day">
+      <span class="panel-label">IN A DIFFERENT LIGHT</span>
+      <div class="mood-options">
+        <button class="mood-button" data-mood="day" aria-label="Daylight" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Daylight</span></button>
+        <button class="mood-button active" data-mood="golden" aria-label="Golden hour" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 17h18M5 21h14M6 13a6 6 0 0 1 12 0M12 2v2M3 5l2 2m14-2-2 2M1 12h2m18 0h2"/></svg><span>Golden hour</span></button>
+        <button class="mood-button" data-mood="night" aria-label="Blue hour" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M19.7 15A8.5 8.5 0 0 1 9 4.3 8.5 8.5 0 1 0 19.7 15Z"/><path d="m18 3 .7 1.8L21 5.5l-2.3.7L18 8l-.7-1.8-2.3-.7 2.3-.7Z"/></svg><span>Blue hour</span></button>
+      </div>
+      <div class="time-display"><span id="clock-time">17:42</span><span id="weather-label">A LITTLE GOLDEN HAZE</span></div>
+    </aside>
+    <aside id="landmark-card" class="landmark-card" hidden>
+      <div class="card-top"><span id="card-number">01 / RIVERSIDE STORIES</span><button id="card-close" aria-label="Close landmark details">×</button></div>
+      <span id="card-chinese" class="card-chinese" lang="zh"></span>
+      <h2 id="card-title"></h2><p id="card-description"></p>
+      <div class="card-bottom"><span id="card-detail"></span><button id="next-landmark">Next stop <span>↗</span></button></div>
+    </aside>
+    <div class="city-caption"><span class="caption-rule"></span><span id="scene-caption">Where the streets climb, and the river slows.</span></div>
+    <footer>
+      <div class="world-status"><span class="live-dot"></span><span>A TINY CITY, WIDE AWAKE</span><span class="status-divider"></span><span id="population-count">72 little lives</span></div>
+      <div class="explore-controls"><button id="tour-button" class="tour-button"><svg id="tour-icon" viewBox="0 0 20 20"><path d="m7 4 9 6-9 6Z"/></svg><span id="tour-label">Take a little tour</span></button><button id="reset-button" class="round-button" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 0 5M4 4v6h6"/></svg></button><button id="pause-button" class="round-button" aria-label="Pause city animation" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div>
+      <div class="gesture-help"><span><svg viewBox="0 0 20 20"><path d="m3 7 3-3 3 3M6 4v8a4 4 0 0 0 4 4h5m-3-3 3 3-3 3"/></svg>Drag to orbit</span><span><svg viewBox="0 0 20 20"><rect x="6" y="2" width="8" height="16" rx="4"/><path d="M10 5v4"/></svg>Scroll to wander closer</span></div>
+    </footer>
+    <div id="toast" role="status" class="toast"></div>
+    <dialog id="about-dialog"><button id="about-close" class="dialog-close" aria-label="Close about">×</button><span class="eyebrow">LITTLE WORLDS / NO. 01</span><h2>A city that climbs<br>into the clouds.</h2><p>Welcome to a tiny, imagined Chongqing. Two rivers meet beneath a skyline of impossible layers, wooden stilt houses glow on the hillside, and a train slips straight through a building.</p><p>This is a playful, geographically compressed portrait of the mountain city. Every rooftop, tree, boat, and little inhabitant is made with code. No photographs. No downloaded models. Just a little world, alive on your screen.</p><div class="about-instructions"><span>ORBIT <b>Drag / one finger</b></span><span>ZOOM <b>Scroll / pinch</b></span><span>PAN <b>Right-drag / two fingers</b></span><span>DISCOVER <b>Select a numbered pin</b></span></div><button id="about-explore" class="tour-button">Let’s wander <span>↗</span></button><p class="about-note">Inspired by Chongqing, China · Made entirely with code</p></dialog>
+  </body>
+</html>

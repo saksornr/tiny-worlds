@@ -518,6 +518,19 @@
       "src": "worlds/usa-astra-6-2/index.html",
       "poster": "gallery/posters/usa-astra-6-2.jpg",
       "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYwC7MoADThw7vMJRf/oc0BPwAP7NUjV47JaE5l//MXg/D1fJPSOt2HYlZ6ZebEaG5m9wd+dmtTjSvdJUmZ/yZ5H8SbT10aeAUL+M1KK4ZW84cFrD85eDvGt8zOoA"
+    },
+    {
+      "id": "china-sol-6-1",
+      "name": "Sol 6.1",
+      "set": "china",
+      "city": "Chongqing",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 23,
+      "src": "worlds/china-sol-6-1/index.html",
+      "poster": "gallery/posters/china-sol-6-1.jpg",
+      "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JQBfnBD32c1/EP4HxaAAA/t+DNBNA1baruyqdV7cS1jB3XMjhbUhiSNF5rY+0D0Oo5bWsQP6AHItrYg2AAA=="
     }
   ]
 }
