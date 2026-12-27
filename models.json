@@ -686,6 +686,19 @@
       "src": "worlds/china-composer-2-5/index.html",
       "poster": "gallery/posters/china-composer-2-5.jpg",
       "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdABefcEm18Z/xHFAAAMyXqoDX53yTP73FjiHQ6mXgDiUo0e1ASi2ibi4Jyfq6zbnnkaEsoWfYtBp3B+5CyLfroJ5lcUsQYeUr5SFq1pXn1Y0HTOpwdIJ4UAYAAAA="
+    },
+    {
+      "id": "usa-sonnet-5-6",
+      "name": "Sonnet 5.6",
+      "set": "usa",
+      "city": "Ketchikan",
+      "logo": "claude",
+      "via": "Claude Code",
+      "effort": "xhigh",
+      "minutes": 45,
+      "src": "worlds/usa-sonnet-5-6/index.html",
+      "poster": "gallery/posters/usa-sonnet-5-6.jpg",
+      "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYAA8APu1kqU2ppaOiMAgBMB2JZgCdH8ACvYdw4kxeNMRYUAD92T1wRFfB48OR9aZKVxGAXmzKcbL3hXlpLkr3OQcvCmZwHZxs4qKaecHDGp++kNyj0lINVx7vB9fwILEqqY8kfAqwmUb5+opUvoAA"
     }
   ]
 }

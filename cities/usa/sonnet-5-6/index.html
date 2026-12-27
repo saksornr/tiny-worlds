@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ketchikan — The Miniature American City</title>
+  <meta name="description" content="A hand-built, procedurally generated 3D diorama of Ketchikan, Alaska." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3a46'/%3E%3Cpath d='M5 16c5-7 14-7 19 0-5 7-14 7-19 0z' fill='%23d96a56'/%3E%3Cpath d='M23 16l6-6v12z' fill='%23d96a56'/%3E%3Ccircle cx='11' cy='14' r='1.6' fill='%23fff'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="scene" aria-label="Interactive 3D miniature of Ketchikan, Alaska"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <div id="ui">
+    <header id="title">
+      <p class="kicker">The Miniature American City</p>
+      <h1>Ketchikan</h1>
+      <p class="sub"><b>Alaska</b> · First City · Salmon Capital of the World</p>
+    </header>
+
+    <nav id="views" class="panel" aria-label="Viewpoints">
+      <h2>Wander to</h2>
+      <div class="list"></div>
+    </nav>
+
+    <section id="dock" class="panel" aria-label="Light and weather">
+      <div class="row">
+        <output id="clock">7:24 PM</output>
+        <input id="time" type="range" min="0" max="24" step="0.05" value="19.4" aria-label="Time of day" />
+      </div>
+      <div class="row chips" id="moods"></div>
+      <div class="row chips" id="weather"></div>
+      <div class="row chips" id="toggles"></div>
+    </section>
+
+    <button id="journal-button" class="panel" aria-expanded="false">
+      <span>Field journal</span><b id="count">0/10</b>
+    </button>
+    <aside id="journal" class="panel" hidden>
+      <h2>Spot it in the miniature</h2>
+      <p>Click each one when you find it.</p>
+      <ul></ul>
+    </aside>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <p id="hint">Drag to orbit · right-drag to pan · scroll to zoom</p>
+    <button id="show-ui" hidden>Show controls</button>
+  </div>
+
+  <div id="loading">
+    <div>
+      <p class="kicker">The Miniature American City</p>
+      <p class="big">Setting out Ketchikan…</p>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
