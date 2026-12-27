@@ -1,0 +1,22 @@
+{
+  "name": "pocket-atlas-new-orleans",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "start": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.2.0",
+    "@fontsource/fraunces": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}
