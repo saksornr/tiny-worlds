@@ -699,6 +699,19 @@
       "src": "worlds/usa-sonnet-5-6/index.html",
       "poster": "gallery/posters/usa-sonnet-5-6.jpg",
       "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYAA8APu1kqU2ppaOiMAgBMB2JZgCdH8ACvYdw4kxeNMRYUAD92T1wRFfB48OR9aZKVxGAXmzKcbL3hXlpLkr3OQcvCmZwHZxs4qKaecHDGp++kNyj0lINVx7vB9fwILEqqY8kfAqwmUb5+opUvoAA"
+    },
+    {
+      "id": "china-sonnet-5-6",
+      "name": "Sonnet 5.6",
+      "set": "china",
+      "city": "Quanzhou",
+      "logo": "claude",
+      "via": "Claude Code",
+      "effort": "xhigh",
+      "minutes": 53,
+      "src": "worlds/china-sonnet-5-6/index.html",
+      "poster": "gallery/posters/china-sonnet-5-6.jpg",
+      "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCdMoMrZDXX3npDpT6PcxEAB4AA/szSRafTnU6vCq8wM+KDXJn3rtOWcwGHgNCGDS0QbT6hcfRJJZjOuwh1hEHo5sAnPCdSLDyB8Ul5iPRnJTjGHnAU93aZ7Q0RAZ02HaQly5sBqmJysrAJfmdOgSfWAAAA"
     }
   ]
 }
