@@ -649,6 +649,19 @@
       "src": "worlds/usa-grok-4-6/index.html",
       "poster": "gallery/posters/usa-grok-4-6.jpg",
       "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCxG1yB3MGKi6vIESiqj1IAAP7Myq+ZoX6k1QvdcpXODn8wTlRL7Ous/LVp86RN7lo07PnXkz9fniKf3AotGtrrGTe9Q2PKrCjL5BiJlq3G48aHf81WYpLANyNZQHn9I+e23/DST3w8O7cv4dPqT9VzTgAA"
+    },
+    {
+      "id": "china-grok-4-6",
+      "name": "Grok 4.6",
+      "set": "china",
+      "city": "Fenghuang",
+      "logo": "grok",
+      "via": "Grok Build",
+      "effort": "xhigh",
+      "minutes": 10,
+      "src": "worlds/china-grok-4-6/index.html",
+      "poster": "gallery/posters/china-grok-4-6.jpg",
+      "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JQBOmUABp9HUd/J9cXMrAAP6CC9zVBc9wTcVye5HQJl2V5Ut8BGf/4+7eEBhDWJF5gVZLwpBYMpGdkuNA5OTuFdfEjGpUfIXmlT1TqmeWS9LM+mAAAA=="
     }
   ]
 }

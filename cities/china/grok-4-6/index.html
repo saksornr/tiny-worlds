@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Miniature Chinese City — Fenghuang</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <svg class="frame-ornament tl" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M8 72 C8 40 12 12 40 8 C28 18 22 32 22 50 L50 50 L50 22 C32 22 18 28 8 40" />
+      </svg>
+      <svg class="frame-ornament tr" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M8 72 C8 40 12 12 40 8 C28 18 22 32 22 50 L50 50 L50 22 C32 22 18 28 8 40" />
+      </svg>
+      <svg class="frame-ornament bl" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M8 72 C8 40 12 12 40 8 C28 18 22 32 22 50 L50 50 L50 22 C32 22 18 28 8 40" />
+      </svg>
+      <svg class="frame-ornament br" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M8 72 C8 40 12 12 40 8 C28 18 22 32 22 50 L50 50 L50 22 C32 22 18 28 8 40" />
+      </svg>
+
+      <div id="overlay">
+        <header class="mast">
+          <div class="seal-wrap">
+            <canvas id="seal" width="160" height="160"></canvas>
+          </div>
+          <div class="mast-text">
+            <canvas id="title-zh" width="140" height="520"></canvas>
+            <div class="en">FENGHUANG</div>
+            <div class="sub">Phoenix Ancient Town</div>
+            <div class="place">Hunan · Tuojiang River</div>
+          </div>
+        </header>
+
+        <div class="mood-dock">
+          <p class="mood-label">Light</p>
+          <button type="button" data-mood="dawn">Dawn mist</button>
+          <button type="button" data-mood="dusk" class="on">Lantern dusk</button>
+          <button type="button" data-mood="night">River night</button>
+          <button type="button" id="mute" class="ghost">Play chimes</button>
+        </div>
+
+        <footer class="hints">
+          <span>Drag to orbit · Scroll to zoom · Right-drag to pan</span>
+          <span class="hint-gold">Click the river to set a lotus lantern afloat</span>
+          <span>Watch the rooftops — a phoenix still hunts this valley</span>
+        </footer>
+      </div>
+
+      <div id="plaque">
+        <canvas id="plaque-canvas" width="640" height="120"></canvas>
+      </div>
+
+      <div id="loader">
+        <div class="loader-inner">
+          <canvas id="loader-seal" width="180" height="180"></canvas>
+          <p>Opening a living penjing</p>
+          <p class="loader-en">Fenghuang · 凤凰古城</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
