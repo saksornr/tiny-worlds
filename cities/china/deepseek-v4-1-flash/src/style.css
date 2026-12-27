@@ -44,6 +44,7 @@ button {
   position: fixed;
   inset: 0;
   overflow: hidden;
+  overflow: clip;
   user-select: none;
 }
 
@@ -411,7 +412,7 @@ button {
   font-size: 14px;
   line-height: 1.85;
   color: rgba(245, 237, 222, 0.88);
-  text-align: justify;
+  text-align: left;
 }
 .info-fact {
   padding: 12px 14px;
@@ -526,11 +527,14 @@ button {
 
 .tour {
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: 26px;
   z-index: 9;
-  transform: translateX(-50%);
-  max-width: calc(100vw - 40px);
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
   animation: rise 1.2s 0.75s both cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .tour-scroll {
@@ -539,7 +543,10 @@ button {
   gap: 4px;
   padding: 5px;
   max-width: 100%;
+  min-width: 0;
+  pointer-events: auto;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   border-radius: 999px;
   background: rgba(9, 13, 27, 0.58);
   border: 1px solid rgba(242, 200, 121, 0.2);
@@ -587,6 +594,9 @@ button {
 .chip.hot {
   color: #ffcf9a;
 }
+.chip.active.hot {
+  color: #2a1508;
+}
 .chip.hot::before {
   content: '✦';
   font-size: 9px;
@@ -602,7 +612,7 @@ button {
 .hint {
   position: absolute;
   left: 32px;
-  bottom: 36px;
+  bottom: 92px;
   z-index: 6;
   display: flex;
   align-items: center;
@@ -832,7 +842,7 @@ button {
   }
   .tour {
     bottom: 14px;
-    max-width: calc(100vw - 20px);
+    padding: 0 10px;
   }
   .chip {
     padding: 7px 11px;

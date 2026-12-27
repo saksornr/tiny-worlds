@@ -54,12 +54,27 @@ export function createUI(handlers = {}) {
     }
   }
 
+  // let a vertical mouse wheel scroll the chip strip horizontally
+  if (chipsEl) {
+    chipsEl.addEventListener('wheel', (ev) => {
+      if (chipsEl.scrollWidth <= chipsEl.clientWidth + 1) return;
+      const d = Math.abs(ev.deltaY) > Math.abs(ev.deltaX) ? ev.deltaY : ev.deltaX;
+      if (!d) return;
+      chipsEl.scrollLeft += d;
+      ev.preventDefault();
+    }, { passive: false });
+  }
+
   function setActiveChip(id) {
     activeId = id;
     for (const [cid, el] of chipMap) el.classList.toggle('active', cid === id);
     if (id && chipMap.has(id)) {
       const el = chipMap.get(id);
-      if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      const scroller = chipsEl;
+      if (scroller && scroller.scrollTo) {
+        const left = el.offsetLeft - (scroller.clientWidth - el.offsetWidth) / 2;
+        scroller.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
     }
   }
 

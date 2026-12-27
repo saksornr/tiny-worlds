@@ -42,8 +42,8 @@ const GradeShader = {
   uniforms: {
     tDiffuse: { value: null },
     uTime: { value: 0 },
-    uVignette: { value: 0.34 },
-    uGrain: { value: 0.055 },
+    uVignette: { value: 0.42 },
+    uGrain: { value: 0.03 },
     uRes: { value: new THREE.Vector2(1, 1) },
   },
   vertexShader: /* glsl */ `
@@ -111,17 +111,32 @@ async function boot() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#0b0f1d');
   scene.fog = new THREE.FogExp2('#e9a07b', 0.0062);
 
   const camera = new THREE.PerspectiveCamera(CAMERA.fov, window.innerWidth / window.innerHeight, CAMERA.near, CAMERA.far);
-  camera.position.set(13.4, 11.4, 19.8);
+
+  // portrait / narrow screens: pull the camera back so the landmark + diorama still fit
+  function framedCamera(camCfg) {
+    const aspect = camera.aspect || 1.6;
+    const gap = Math.max(0, 0.85 - aspect);
+    if (gap === 0) return { pos: camCfg.pos, target: camCfg.target };
+    const t = camCfg.target, p = camCfg.pos;
+    const k = 1 + gap * 0.72;
+    const tx = t[0], ty = t[1] + gap * 1.3, tz = t[2];
+    return {
+      pos: [tx + (p[0] - tx) * k, ty + (p[1] - t[1]) * k, tz + (p[2] - tz) * k],
+      target: [tx, ty, tz],
+    };
+  }
+  const startCam = framedCamera(LANDMARK_BY_ID.overview.camera);
+  camera.position.set(...startCam.pos);
 
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(-0.7, 2.0, 0.0);
+  controls.target.set(...startCam.target);
   controls.enableDamping = true;
   controls.dampingFactor = 0.065;
   controls.rotateSpeed = 0.62;
@@ -145,10 +160,11 @@ async function boot() {
   const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.62, 0.62, 0.78);
   const gradePass = new ShaderPass(GradeShader);
   const outputPass = new OutputPass();
+  // bloom works on linear HDR; tone-map & encode first, then grade in display space
   composer.addPass(renderPass);
   composer.addPass(bloomPass);
-  composer.addPass(gradePass);
   composer.addPass(outputPass);
+  composer.addPass(gradePass);
   gradePass.uniforms.uRes.value.set(window.innerWidth, window.innerHeight);
 
   /* ---------------- environment map (regenerated on mood change) ---------------- */
@@ -290,7 +306,16 @@ async function boot() {
     controls.autoRotate = autoRotateShouldRun();
   }
 
-  function flyTo(pos, target, dur = 1.7, done = null) {
+  function flyTo(pos, target, dur = 1.7, done = null, instant = false) {
+    if (instant) {
+      flight = null;
+      camera.position.set(...pos);
+      controls.target.set(...target);
+      controls.enabled = true;
+      controls.update();
+      syncAutoRotate();
+      return;
+    }
     const d = camera.position.distanceTo(new THREE.Vector3(...pos));
     flight = {
       t: 0,
@@ -320,7 +345,8 @@ async function boot() {
       ctx.hotpot.trigger();
     }
     if (lm.camera) {
-      flyTo(lm.camera.pos, lm.camera.target, id === 'overview' ? 2.0 : 1.75);
+      const fr = framedCamera(lm.camera);
+      flyTo(fr.pos, fr.target, id === 'overview' ? 2.0 : 1.75, null, !!opts.instant);
     }
     syncAutoRotate();
   }
@@ -423,11 +449,11 @@ async function boot() {
     raycaster.setFromCamera(ndc, camera);
     const o = raycaster.ray.origin, dir = raycaster.ray.direction;
     let t = 18;
-    if (dir.y > 0.03) t = clamp((7.4 - o.y) / Math.max(dir.y, 0.08), 8, 46);
+    if (dir.y > 0.03) t = clamp((7.0 - o.y) / Math.max(dir.y, 0.08), 8, 46);
     const p = o.clone().addScaledVector(dir, t);
-    p.x = clamp(p.x, -12, 12);
-    p.z = clamp(p.z, -12, 12);
-    p.y = clamp(p.y, 4.4, 16);
+    p.x = clamp(p.x, -9, 9);
+    p.z = clamp(p.z, -6, 6);
+    p.y = clamp(p.y, 4.6, 8.2);
     ctx.effects.fireworks.burstAt(p.x, p.y, p.z, { type: 'random', scale: 1.05 + Math.random() * 0.2, sound: true });
   });
 
@@ -451,13 +477,15 @@ async function boot() {
   /* ================================================================== */
   /*  Main loop                                                          */
   /* ================================================================== */
-  const clock = new THREE.Clock();
   let t = 0;
-  let slowFrames = 0, perfSamples = 0, perfAccum = 0, dprAdjusted = 0;
+  let prevNow = performance.now();
+  let perfSamples = 0, perfAccum = 0, dprAdjusted = 0;
 
   function frame() {
     requestAnimationFrame(frame);
-    const rawDt = clock.getDelta();
+    const now = performance.now();
+    const rawDt = Math.max(0, (now - prevNow) / 1000);
+    prevNow = now;
     const dt = Math.min(rawDt, 0.05);
     t += dt;
 
@@ -532,6 +560,7 @@ async function boot() {
   window.__CQ = {
     ctx, camera, controls, mood, ui, audio, renderer, composer, bloomPass,
     setMood, selectLandmark, flyTo, toggleOrbit, toggleSound, fireFireworks,
+    set flight(v) { flight = v; },
     get flight() { return flight; },
     get ready() { return ready; },
     get hoverId() { return hoverId; },

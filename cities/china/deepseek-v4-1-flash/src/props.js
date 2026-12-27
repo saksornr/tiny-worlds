@@ -45,7 +45,7 @@ export function createProps(ctx) {
   const lanternRedMat = std('#d23a25', { emissive: '#ff431c', emissiveIntensity: 0.5, roughness: 0.5 });
   ctx.mood.registerEmissive(lanternRedMat, { day: 0.38, night: 2.2, curve: 1.1 });
 
-  const poleGeoms = [], headGeoms = [], woodDarkGeoms = [], woodWarmGeoms = [], goldGeoms = [], lanternGeoms = [], stoneGeoms = [], lampGeoms = [];
+  const poleGeoms = [], headGeoms = [], woodDarkGeoms = [], woodWarmGeoms = [], goldGeoms = [], lanternGeoms = [], stoneGeoms = [], lampGeoms = [], roofGeoms = [];
   const awnMats = new Map();
   const stripeMats = {
     red: makeStripeTexture('#c8392b', '#f3e4c6'),
@@ -221,7 +221,6 @@ export function createProps(ctx) {
   }
 
   /* ---------------- lantern garlands on the north promenade ---------------- */
-  const roofGeoms = [];
   function addGarland(x0, x1, z, y, n = 7, sag = 0.16) {
     for (const px of [x0 - 0.06, x1 + 0.06]) {
       woodDarkGeoms.push(cyl(0.018, 0.024, 0.76, 6, px, y + 0.38, z));

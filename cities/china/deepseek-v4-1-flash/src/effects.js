@@ -36,7 +36,7 @@ void main() {
   }
   vColor = aColor;
   vAlpha = alpha;
-  gl_PointSize = clamp(aSize * uPixelScale / max(-mv.z, 0.6), 1.0, 340.0);
+  gl_PointSize = clamp(aSize * uPixelScale / max(-mv.z, 0.6), 1.0, 120.0);
 }
 `;
 
@@ -48,9 +48,9 @@ void main() {
   float d = length(p);
   if (d > 1.0) discard;
   float core = smoothstep(1.0, 0.0, d);
-  float a = pow(core, 2.6);
-  float hot = pow(core, 7.0) * 0.7;
-  vec3 col = vColor * (a * 1.7 + hot) * vAlpha;
+  float a = pow(core, 3.0);
+  float hot = pow(core, 8.0) * 0.55;
+  vec3 col = vColor * (a * 1.0 + hot) * vAlpha;
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -69,7 +69,7 @@ function makeGlowSystem(ctx) {
     pos[i * 3] = g.x; pos[i * 3 + 1] = g.y; pos[i * 3 + 2] = g.z;
     col[i * 3] = g.color[0]; col[i * 3 + 1] = g.color[1]; col[i * 3 + 2] = g.color[2];
     seed = (seed * 16807) % 2147483647;
-    size[i] = g.size * (0.75 + (seed / 2147483647) * 0.5);
+    size[i] = g.size * (0.62 + (seed / 2147483647) * 0.4);
     phase[i] = g.phase ?? 0;
     mode[i] = g.mode === 'blink' ? 1 : g.mode === 'lotus' ? 2 : 0;
   }
@@ -165,6 +165,34 @@ function makeMist(ctx, rng) {
 /*  C. Steam & splash bursts                                           */
 /* ================================================================== */
 
+const STEAM_VERT = /* glsl */ `
+uniform float uPixelScale;
+attribute float aSize;
+attribute float aOpacity;
+attribute vec3 aTint;
+varying float vAlpha;
+varying vec3 vTint;
+void main() {
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  gl_Position = projectionMatrix * mv;
+  vAlpha = aOpacity;
+  vTint = aTint;
+  gl_PointSize = clamp(aSize * uPixelScale / max(-mv.z, 0.5), 1.0, 420.0);
+}
+`;
+
+const STEAM_FRAG = /* glsl */ `
+uniform sampler2D uMap;
+varying float vAlpha;
+varying vec3 vTint;
+void main() {
+  vec4 t = texture2D(uMap, gl_PointCoord);
+  float a = t.a * vAlpha;
+  if (a < 0.004) discard;
+  gl_FragColor = vec4(vTint, a);
+}
+`;
+
 function makeSteam(ctx, rng) {
   const T = ctx.terrain;
   const group = new THREE.Group();
@@ -175,21 +203,21 @@ function makeSteam(ctx, rng) {
 
   // giant hotpot: rolling steam above the broth
   emitters.push({
-    x: pot.x, z: pot.z, y: pot.y + 0.78 * hs, r: 0.46 * hs, rise: 0.5, spread: 0.035,
-    rate: 97, life: 2.7, size0: 0.32, size1: 1.35, opacity: 0.36, tint: [1.0, 0.9, 0.8],
-    vx: 0.03, vz: -0.02,
+    x: pot.x, z: pot.z, y: pot.y + 0.78 * hs, r: 0.46 * hs, rise: 0.5, spread: 0.03,
+    rate: 24, life: 2.6, size0: 0.32, size1: 1.3, opacity: 0.125, tint: [1.0, 0.87, 0.74],
+    vx: 0.03, vz: -0.02, key: 'hotpot',
   });
   // teahouse kettle chimney
   const th = SITES.teahouse;
   emitters.push({
     x: th.x + 0.22, z: th.z - 0.08, y: th.y + 0.92, r: 0.03, rise: 0.34, spread: 0.012,
-    rate: 26, life: 2.1, size0: 0.1, size1: 0.6, opacity: 0.26, tint: [1.0, 0.95, 0.9], vx: 0.05, vz: 0.02,
+    rate: 7, life: 2.0, size0: 0.1, size1: 0.5, opacity: 0.17, tint: [1.0, 0.95, 0.9], vx: 0.05, vz: 0.02,
   });
   // Hongya Cave kitchen vents
   for (const [x, z, y] of [[1.2, 2.55, 2.55], [1.85, 2.2, 2.95], [1.45, 1.85, 3.3], [0.95, 2.3, 2.2]]) {
     emitters.push({
-      x, z, y, r: 0.05, rise: 0.3, spread: 0.018, rate: 21, life: 2.3,
-      size0: 0.14, size1: 0.8, opacity: 0.2, tint: [1.0, 0.86, 0.72], vx: 0.05, vz: -0.02,
+      x, z, y, r: 0.05, rise: 0.3, spread: 0.018, rate: 5, life: 2.2,
+      size0: 0.12, size1: 0.62, opacity: 0.12, tint: [1.0, 0.84, 0.68], vx: 0.05, vz: -0.02,
     });
   }
   // north-bank market stalls
@@ -200,42 +228,52 @@ function makeSteam(ctx, rng) {
     const zc = e1[1] + 0.1;
     emitters.push({
       x, z: zc + 0.1, y: 0.45 + 0.47, r: 0.12, rise: 0.3, spread: 0.025,
-      rate: 24, life: 1.9, size0: 0.14, size1: 0.72, opacity: 0.24, tint: [1.0, 0.92, 0.8], vx: 0.04, vz: 0.03,
+      rate: 6, life: 1.9, size0: 0.12, size1: 0.56, opacity: 0.14, tint: [1.0, 0.92, 0.8], vx: 0.04, vz: 0.03,
     });
   }
   // a few snacks at the hotpot terrace
   emitters.push({
     x: pot.x - 0.55, z: pot.z + 0.3, y: pot.y + 0.62, r: 0.1, rise: 0.3, spread: 0.02,
-    rate: 16, life: 1.8, size0: 0.12, size1: 0.62, opacity: 0.2, tint: [1.0, 0.86, 0.7], vx: 0.02, vz: -0.02,
+    rate: 5, life: 1.8, size0: 0.1, size1: 0.5, opacity: 0.11, tint: [1.0, 0.86, 0.7], vx: 0.02, vz: -0.02,
   });
 
-  const emWeights = [];
-  let rateSum = 0;
-  for (const e of emitters) { rateSum += e.rate; emWeights.push(rateSum); }
-  const totalRate = rateSum;
-  const total = Math.round(totalRate * 2.35);
-  const tex = makePuffTexture(96, 31);
+  // one point-sprite draw call for every wisp of steam
   const particles = [];
-  for (let i = 0; i < total; i++) {
-    const mat = new THREE.SpriteMaterial({
-      map: tex, transparent: true, depthWrite: false, opacity: 0, color: 0xffffff, rotation: rng() * TAU,
-    });
-    const sp = new THREE.Sprite(mat);
-    sp.renderOrder = 7;
-    group.add(sp);
-    const r = rng() * totalRate;
-    let ei = 0;
-    while (ei < emWeights.length - 1 && emWeights[ei] < r) ei++;
-    const p = {
-      sprite: sp, mat, emitter: emitters[ei], life: 0, maxLife: 1, delay: rng() * 2,
-      x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, rot: 0, rotSpeed: (rng() - 0.5) * 0.9, seed: rng(),
-    };
-    // stagger so steam already exists on the first frame
-    p.maxLife = p.emitter.life * (0.75 + rng() * 0.5);
-    p.life = rng() * p.maxLife;
-    resetSteamParticle(p, true);
-    particles.push(p);
+  for (const e of emitters) {
+    const n = Math.max(3, Math.ceil(e.rate * e.life * 1.2));
+    for (let i = 0; i < n; i++) particles.push({ emitter: e });
   }
+  const total = particles.length;
+  const pos = new Float32Array(total * 3);
+  const aSize = new Float32Array(total);
+  const aOpacity = new Float32Array(total);
+  const aTint = new Float32Array(total * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('aSize', new THREE.BufferAttribute(aSize, 1));
+  geo.setAttribute('aOpacity', new THREE.BufferAttribute(aOpacity, 1));
+  geo.setAttribute('aTint', new THREE.BufferAttribute(aTint, 3));
+  geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 4, 0), 30);
+  const uniforms = { uMap: { value: makePuffTexture(96, 31) }, uPixelScale: { value: 800 } };
+  const mat = new THREE.ShaderMaterial({
+    uniforms, vertexShader: STEAM_VERT, fragmentShader: STEAM_FRAG,
+    transparent: true, depthWrite: false, blending: THREE.NormalBlending,
+  });
+  const points = new THREE.Points(geo, mat);
+  points.frustumCulled = false;
+  points.renderOrder = 7;
+  group.add(points);
+
+  particles.forEach((p, i) => {
+    p.i = i;
+    p.seed = rng();
+    p.x = 0; p.y = -100; p.z = 0; p.vx = 0; p.vy = 0; p.vz = 0;
+    p.life = 0; p.maxLife = 1; p.delay = 0;
+    resetSteamParticle(p, true);
+    p.life = rng() * p.maxLife;
+    advanceSteam(p, p.life, 0); // pre-roll so plumes exist on the first frame
+    writeSteam(p, 0);
+  });
 
   function resetSteamParticle(p, mid = false) {
     const e = p.emitter;
@@ -246,25 +284,42 @@ function makeSteam(ctx, rng) {
     p.vx = e.vx + (rng() - 0.5) * e.spread * 2.4 + Math.cos(a) * 0.035;
     p.vz = e.vz + (rng() - 0.5) * e.spread * 2.4 + Math.sin(a) * 0.035;
     p.vy = e.rise * (0.8 + rng() * 0.45);
+    p.vx += (rng() - 0.5) * 0.03;
+    p.vz += (rng() - 0.5) * 0.03;
     p.maxLife = e.life * (0.72 + rng() * 0.55);
     if (!mid) p.life = p.maxLife;
     p.delay = 0;
-    p.rot = rng() * TAU;
-    const t = e.tint;
-    p.mat.color.setRGB(t[0], t[1], t[2]);
+  }
+  function advanceSteam(p, seconds, boost) {
+    p.x += p.vx * seconds * (1 + boost);
+    p.z += p.vz * seconds * (1 + boost);
+    p.y += p.vy * seconds * (1 + boost * 1.1);
+  }
+  function writeSteam(p, t) {
+    const e = p.emitter;
+    const i = p.i;
+    const u = clamp(1 - p.life / p.maxLife, 0, 1);
+    const fadeIn = Math.min(1, u / 0.18);
+    const fadeOut = 1 - Math.pow(u, 2.2);
+    pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z;
+    aSize[i] = lerp(e.size0, e.size1, Math.pow(u, 0.8)) * (0.82 + 0.36 * p.seed);
+    const edge = 1 - 0.55 * u; // thin out as it rises
+    aOpacity[i] = p.life > 0 ? e.opacity * fadeIn * fadeOut * edge * (0.8 + 0.2 * Math.sin(t * 1.3 + p.seed * 20)) : 0;
+    aTint[i * 3] = e.tint[0]; aTint[i * 3 + 1] = e.tint[1]; aTint[i * 3 + 2] = e.tint[2];
   }
 
-  // --- splash burst pool ---
+  // --- splash burst pool (short-lived sprites when the hotpot is clicked) ---
+  const splashTex = makePuffTexture(96, 57);
   const splashPool = [];
-  for (let i = 0; i < 26; i++) {
-    const mat = new THREE.SpriteMaterial({
-      map: tex, transparent: true, depthWrite: false, opacity: 0, color: '#fff0dc', rotation: rng() * TAU,
+  for (let i = 0; i < 22; i++) {
+    const sm = new THREE.SpriteMaterial({
+      map: splashTex, transparent: true, depthWrite: false, opacity: 0, color: '#ffe9cf', rotation: rng() * TAU,
     });
-    const sp = new THREE.Sprite(mat);
+    const sp = new THREE.Sprite(sm);
     sp.visible = false;
     sp.renderOrder = 9;
     group.add(sp);
-    splashPool.push({ sprite: sp, mat, life: 0, maxLife: 1, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, size0: 0.2, size1: 1.2, rotSpeed: 1 });
+    splashPool.push({ sprite: sp, mat: sm, life: 0, maxLife: 1, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, size0: 0.2, size1: 1.0, rotSpeed: 1 });
   }
   let splashTimer = 0;
   let splashStrength = 0;
@@ -276,15 +331,15 @@ function makeSteam(ctx, rng) {
       if (p.life > 0) continue;
       const a = rng() * TAU, r = rng() * 0.34;
       p.x = x + Math.cos(a) * r * 0.6; p.z = z + Math.sin(a) * r * 0.6; p.y = y - 0.12 + rng() * 0.2;
-      const out = 0.34 + rng() * 0.62;
+      const out = 0.3 + rng() * 0.55;
       p.vx = Math.cos(a) * out + 0.06; p.vz = Math.sin(a) * out;
-      p.vy = (0.72 + rng() * 0.95) * (0.8 + 0.2 * strength);
-      p.maxLife = 0.9 + rng() * 0.9;
+      p.vy = (0.68 + rng() * 0.85) * (0.8 + 0.2 * strength);
+      p.maxLife = 0.9 + rng() * 0.8;
       p.life = p.maxLife;
-      p.size0 = 0.22 + rng() * 0.2; p.size1 = 1.15 + rng() * 0.85;
+      p.size0 = 0.2 + rng() * 0.18; p.size1 = 0.95 + rng() * 0.7;
       p.rotSpeed = (rng() - 0.5) * 1.6;
       p.sprite.visible = true;
-      if (++spawned >= 22) break;
+      if (++spawned >= 20) break;
     }
   }
   if (ctx.hotpot) {
@@ -294,31 +349,27 @@ function makeSteam(ctx, rng) {
   function update(t, dt, mood) {
     const boost = clamp(splashTimer, 0, 1);
     for (const p of particles) {
-      if (p.delay > 0) { p.delay -= dt; p.sprite.visible = false; if (p.delay <= 0) { resetSteamParticle(p); p.sprite.visible = true; } else continue; }
-      p.life -= dt;
-      // the pot puffs harder right after a splash
-      const speedMul = p.emitter.x === pot.x && p.emitter.rate > 60 ? 1 + boost * 1.1 : 1;
-      p.x += p.vx * dt * speedMul;
-      p.z += p.vz * dt * speedMul;
-      p.y += p.vy * dt * speedMul;
-      p.rot += p.rotSpeed * dt;
-      if (p.life <= 0) {
-        p.sprite.visible = false;
-        p.delay = rng() * 0.25;
+      if (p.delay > 0) {
+        p.delay -= dt;
+        aOpacity[p.i] = 0;
+        if (p.delay <= 0) { resetSteamParticle(p); }
         continue;
       }
-      const u = 1 - p.life / p.maxLife; // 0..1
-      const e = p.emitter;
-      const fadeIn = Math.min(1, u / 0.16);
-      const fadeOut = 1 - Math.pow(u, 2.2);
-      const size = lerp(e.size0, e.size1, Math.pow(u, 0.8));
-      p.sprite.position.set(p.x, p.y, p.z);
-      p.sprite.scale.setScalar(size);
-      p.mat.rotation = p.rot;
-      p.mat.opacity = e.opacity * fadeIn * fadeOut * (0.85 + 0.15 * Math.sin(t * 1.3 + p.seed * 20));
-      // steam is warmer/brighter at night from glow
-      p.mat.color.setRGB(e.tint[0] * 1.0, e.tint[1] * 1.0, e.tint[2] * 1.0);
+      p.life -= dt;
+      if (p.life <= 0) {
+        aOpacity[p.i] = 0;
+        p.delay = rng() * 0.22;
+        continue;
+      }
+      const isPot = p.emitter.key === 'hotpot';
+      advanceSteam(p, dt, isPot ? boost : 0);
+      writeSteam(p, t);
     }
+    geo.attributes.position.needsUpdate = true;
+    geo.attributes.aSize.needsUpdate = true;
+    geo.attributes.aOpacity.needsUpdate = true;
+    geo.attributes.aTint.needsUpdate = true;
+
     if (splashTimer > 0) splashTimer -= dt;
     for (const p of splashPool) {
       if (p.life <= 0) continue;
@@ -332,10 +383,10 @@ function makeSteam(ctx, rng) {
       p.sprite.position.set(p.x, p.y, p.z);
       p.sprite.scale.setScalar(lerp(p.size0, p.size1, Math.pow(u, 0.7)));
       p.mat.rotation += p.rotSpeed * dt;
-      p.mat.opacity = 0.42 * Math.min(1, u / 0.1) * Math.pow(1 - u, 1.4);
+      p.mat.opacity = 0.2 * Math.min(1, u / 0.1) * Math.pow(1 - u, 1.4);
     }
   }
-  return { group, update, splash };
+  return { group, update, splash, uniforms, count: total };
 }
 
 /* ================================================================== */
@@ -482,7 +533,7 @@ function makeFireworks(ctx, rng, pixelScaleRef) {
     return tmpCol;
   }
 
-  function spawnRocket(x, z, { delay = 0, palette = null, type = 'peony', speed = 5.6 + rng() * 1.6, driftX = (rng() - 0.5) * 0.8, driftZ = (rng() - 0.5) * 0.6 } = {}) {
+  function spawnRocket(x, z, { delay = 0, palette = null, type = 'peony', speed = 4.2 + rng() * 1.2, driftX = (rng() - 0.5) * 0.9, driftZ = (rng() - 0.5) * 0.6 } = {}) {
     if (rockets.length > 24) return;
     rockets.push({ delay, x, z, vx: driftX, vz: driftZ, speed, palette: palette ?? Math.floor(rng() * PALETTES.length), type });
   }
@@ -492,9 +543,9 @@ function makeFireworks(ctx, rng, pixelScaleRef) {
     const c = colorOf(2, r);
     const tilt = 0.62 + rng() * 0.3; // how straight up
     particles.push({
-      x: r.x, y: 3.0 + rng() * 0.8, z: r.z,
-      vx: r.vx * (1 - tilt), vy: r.speed * tilt + rng() * 0.6, vz: r.vz * (1 - tilt),
-      life: 0.95 + rng() * 0.35, maxLife: 1.1,
+      x: r.x, y: 2.7 + rng() * 0.7, z: r.z,
+      vx: r.vx * (1 - tilt), vy: r.speed * tilt + rng() * 0.45, vz: r.vz * (1 - tilt),
+      life: 0.92 + rng() * 0.3, maxLife: 1.1,
       r: c.r * 1.2, g: c.g * 1.1, b: c.b * 0.9,
       size: 0.24, kind: 1, drag: 0.18, grav: 0.9, twinkle: 0, phase: rng() * TAU, fadeIn: 1, palette: r.palette, type: r.type, trail: 0,
     });
@@ -617,12 +668,12 @@ function makeFireworks(ctx, rng, pixelScaleRef) {
     autoTimer -= dt;
     if (autoTimer <= 0) {
       autoTimer = 3.2 + rng() * 3.4;
+      const roll = rng();
       if (night > 0.9) {
-        const roll = rng();
         if (roll < 0.28) launch(3);
         else spawnRocket(-4.6 + rng() * 9.2, -3.6 + rng() * 7.2, { delay: 0, palette: Math.floor(rng() * PALETTES.length), type: 'random' });
       } else if (skyL > 0.45 && roll < 0.45) {
-        spawnRocket(-3.6 + rng() * 7.2, -3.0 + rng() * 6.0, { delay: 0, palette: 0, type: 'peony', speed: 5.4 });
+        spawnRocket(-3.6 + rng() * 7.2, -3.0 + rng() * 6.0, { delay: 0, palette: 0, type: 'peony', speed: 4.6 });
       }
     }
     if (!booted && night > 0.95) {
@@ -849,6 +900,7 @@ export function createEffects(ctx) {
       glow.uniforms.uLotus.value = clamp(mood.n.lotus, 0, 1.2);
       glow.uniforms.uPixelScale.value = pixelScale.value;
       mist.update(t, mood);
+      steam.uniforms.uPixelScale.value = pixelScale.value;
       steam.update(t, dt, mood);
       skyLanterns.update(t, dt, mood);
       fireworks.update(t, dt);

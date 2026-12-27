@@ -68,27 +68,28 @@ void main() {
   float waveH = (a1 * w1 + a2 * w2 + a3 * w3 + a4 * w4 + a5 * w5);
 
   // fine noise ripples for sparkle
-  vec2 np = p * 2.4 + vec2(t * 0.25, -t * 0.18);
-  float n0 = vnoise(np), nx = vnoise(np + vec2(0.18, 0.0)), nz = vnoise(np + vec2(0.0, 0.18));
-  grad += vec2(nx - n0, nz - n0) * 2.4;
+  vec2 np = p * 1.7 + vec2(t * 0.22, -t * 0.16);
+  float n0 = vnoise(np), nx = vnoise(np + vec2(0.16, 0.0)), nz = vnoise(np + vec2(0.0, 0.16));
+  grad += vec2(nx - n0, nz - n0) * 1.6;
 
   vec3 viewDir = normalize(cameraPosition - vWorldPos);
 
-  // distorted planar reflection
+  // distorted planar reflection — kept gentle so towers read as wavering columns
   vec2 uv = vUv.xy / vUv.w;
-  vec2 dist = grad * 0.0125;
-  dist *= 0.55 + 0.45 * smoothstep(0.0, 0.9, 1.0 - uv.y);
+  vec2 dist = vec2(grad.x * 0.0034, grad.y * 0.005);
+  dist *= 0.6 + 0.4 * smoothstep(0.0, 0.9, uv.y);
   vec2 uvR = uv + dist;
-  vec3 refl = texture2D(tDiffuse, uvR).rgb;
-  // a couple of soft sideways taps to smear highlights
-  vec3 refl2 = texture2D(tDiffuse, uvR + vec2(0.0025, 0.0012)).rgb;
-  vec3 refl3 = texture2D(tDiffuse, uvR - vec2(0.002, 0.0014)).rgb;
-  refl = refl * 0.6 + refl2 * 0.2 + refl3 * 0.2;
+  // soft taps smear bright windows into long shimmering reflections
+  vec3 refl = texture2D(tDiffuse, uvR).rgb * 0.36;
+  refl += texture2D(tDiffuse, uvR + vec2(0.0, 0.007)).rgb * 0.2;
+  refl += texture2D(tDiffuse, uvR - vec2(0.0, 0.007)).rgb * 0.2;
+  refl += texture2D(tDiffuse, uvR + vec2(0.004, 0.002)).rgb * 0.12;
+  refl += texture2D(tDiffuse, uvR - vec2(0.004, 0.002)).rgb * 0.12;
 
-  float fres = pow(1.0 - clamp(viewDir.y, 0.0, 1.0), 2.1);
-  float reflectAmt = clamp(mix(0.30, 0.95, fres) * uReflect, 0.0, 0.98);
+  float fres = pow(1.0 - clamp(viewDir.y, 0.0, 1.0), 2.0);
+  float reflectAmt = clamp(mix(0.24, 0.9, fres) * uReflect, 0.0, 0.95);
 
-  vec3 base = mix(uDeep, uShallow, clamp(0.38 + 0.22 * waveH + 0.22 * fres, 0.0, 1.0));
+  vec3 base = mix(uDeep, uShallow, clamp(0.3 + 0.2 * waveH + 0.3 * fres, 0.0, 1.0));
   // caustic-like shimmer in the body of the water
   float caust = pow(clamp(0.5 + 0.5 * sin(p.x * 3.1 + sin(p.y * 2.3 + t * 0.9) * 1.6 + t * 0.6) * sin(p.y * 2.8 + t * 0.7), 0.0, 1.0), 6.0);
   base += uShallow * caust * 0.22;

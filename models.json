@@ -441,6 +441,19 @@
       "src": "worlds/usa-deepseek-v4-1-flash/index.html",
       "poster": "gallery/posters/usa-deepseek-v4-1-flash.jpg",
       "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCdMoR3JoADrEQXLTx8xRdgz5YAAP7uzVTAlTLfVSrxcMZe0HwNAJB41bJXzVVk4w6rr9Y1GKuGUbROBgqNj44Xp/EVQFd1GksTrIqYRzE/YSpvXtVY/6dts/bEHEElBcP0zsI/5PGYHZL6gNwF5h0RIj9LnLOU10cAAAA="
+    },
+    {
+      "id": "china-deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "set": "china",
+      "city": "Chongqing",
+      "logo": "deepseek",
+      "via": "OpenCode",
+      "note": "Interrupted by the free usage limit, then continued",
+      "minutes": 83,
+      "src": "worlds/china-deepseek-v4-1-flash/index.html",
+      "poster": "gallery/posters/china-deepseek-v4-1-flash.jpg",
+      "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoYAA8APu1iqk2ppaQiMAgBMB2JQBOgA4ZjatMujsY6VEnj7IAA/svtHRD1ycUMALFgD2lHo5+CQznqHLStRarVuZN66YsVqicR9tD3Yq5d9Y8/yTO7+yZ7mvl3g9izJsK8g4HmELiq5sgcAAA="
     }
   ]
 }

@@ -25,9 +25,9 @@ export function createRaffles(ctx) {
     color: '#d4ecf4', roughness: 0.12, metalness: 0.55, envMapIntensity: 1.7,
     emissive: new THREE.Color('#79dcff'), emissiveIntensity: 0.15,
   });
-  ctx.mood.registerEmissive(crystalMat, { day: 0.2, night: 1.7, curve: 1.15 });
+  ctx.mood.registerEmissive(crystalMat, { day: 0.2, night: 1.0, curve: 1.15 });
   const cyanMat = new THREE.MeshBasicMaterial({ color: '#9fe9ff', toneMapped: false });
-  ctx.mood.registerSign(cyanMat, { day: 0.86, night: 2.0 });
+  ctx.mood.registerSign(cyanMat, { day: 0.86, night: 1.55 });
   const stone = std('#cbbca4', { roughness: 0.78 });
   const gold = std('#d8a748', { roughness: 0.28, metalness: 0.85, envMapIntensity: 1.4 });
 
@@ -71,7 +71,7 @@ export function createRaffles(ctx) {
     // gentle lean: shear local +Y toward +X
     const pos = g.attributes.position;
     for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i) + tw.h / 2;
+      const y = Math.max(0, pos.getY(i) + tw.h / 2);
       pos.setX(i, pos.getX(i) + tw.lean * Math.pow(y / tw.h, 1.25));
     }
     g.computeVertexNormals();
@@ -127,12 +127,12 @@ export function createRaffles(ctx) {
   const ribs = new THREE.Mesh(mergeAll(ribGeoms), std('#f2f6f8', { roughness: 0.3, metalness: 0.5, envMapIntensity: 1.2 }));
   group.add(ribs);
   for (const gz of [-1.15, -0.55, 0.0, 0.55, 1.15]) {
-    ctx.glows.push({ x: 3.36, y: podTop + 5.62, z: gz, color: [0.5, 0.85, 1.0], size: 0.85, phase: gz * 2.0, mode: 'lamp' });
+    ctx.glows.push({ x: 3.36, y: podTop + 5.62, z: gz, color: [0.42, 0.75, 1.0], size: 0.5, phase: gz * 2.0, mode: 'lamp' });
   }
 
   /* signs */
   signs.addNeon('来福士', 0.246, 0.92, 2.74, podTop + 4.1, 1.68, 0);
-  ctx.glows.push({ x: 2.74, y: podTop + 4.1, z: 1.76, color: [0.46, 0.84, 1.0], size: 1.15, phase: 4.2, mode: 'lamp' });
+  ctx.glows.push({ x: 2.74, y: podTop + 4.1, z: 1.76, color: [0.46, 0.84, 1.0], size: 0.75, phase: 4.2, mode: 'lamp' });
   signs.addShop('朝天门', 0.66, 0.22, 3.42, baseY + 0.42, 1.365, 0);
   signs.addShop('两江游', 0.5, 0.167, 2.45, baseY + 0.42, 1.25, -0.55);
 

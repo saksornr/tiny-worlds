@@ -432,7 +432,7 @@ export function createBuildings(ctx) {
       metalness: def.metalness ?? 0.05,
       envMapIntensity: def.style === 'glass' ? 0.95 : 0.5,
     });
-    ctx.mood.registerEmissive(mat, { day: 0.1, night: def.style === 'glass' ? 1.15 : 1.55, curve: 1.3 });
+    ctx.mood.registerEmissive(mat, { day: 0.1, night: def.style === 'glass' ? 0.9 : 1.08, curve: 1.3 });
     return mat;
   });
 

@@ -61,7 +61,8 @@ void main() {
   vec3 col = uHorizon;
   col = mix(col, uMid, smoothstep(0.0, 0.24, y));
   col = mix(col, uTop, smoothstep(0.16, 0.82, y));
-  col = mix(col, uBottom, smoothstep(0.0, -0.24, y));
+  col = mix(col, uBottom, smoothstep(0.0, -0.2, y));
+  col = mix(col, uBottom * vec3(0.5, 0.45, 0.68), smoothstep(-0.2, -0.72, y));
 
   // sun glow & disc
   vec3 sDir = normalize(uSunDir);
@@ -75,11 +76,11 @@ void main() {
   col += uSunColor * pow(az, 5.0) * exp(-abs(y) * 5.0) * 0.32 * uSunGlow;
 
   // stars
-  if (uStars > 0.001 && y > 0.01) {
+  if (uStars > 0.001 && y > -0.02) {
     vec3 st = starLayer(d, 22.0, 0.14, uTime, 0.11)
             + starLayer(d, 46.0, 0.10, uTime * 1.3, 0.17) * 0.7
             + starLayer(d, 92.0, 0.06, uTime * 0.8, 0.22) * 0.4;
-    col += st * uStars * smoothstep(0.0, 0.22, y);
+    col += st * uStars * smoothstep(-0.02, 0.16, y);
   }
 
   // moon

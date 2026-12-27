@@ -237,7 +237,7 @@ export function createNature(ctx) {
   const totalFlowers = 200;
   for (const [region, levels, count] of flowerCounts) {
     scatter(region, levels, count, 0.085, 0.02, (x, z, info) => {
-      if (flowers.length >= totalFlowers) return null;
+      if (flower.length >= totalFlowers) return null;
       // patch bias: flowers prefer to sit near another flower
       if (rng() > 0.5) {
         const near = placed.some((p) => p.kind === 'flower' && Math.abs(p.x - x) < 0.3 && Math.abs(p.z - z) < 0.3);
@@ -245,7 +245,7 @@ export function createNature(ctx) {
       }
       const tint = blossom[Math.floor(rng() * blossom.length)];
       const s = 0.8 + rng() * 0.65;
-      flowers.push({ x, y: info.y, z, s, rot: rng() * TAU, tint, kind: 'flower' });
+      flower.push({ x, y: info.y, z, s, rot: rng() * TAU, tint, kind: 'flower' });
       return { kind: 'flower' };
     }, {});
   }
@@ -290,13 +290,13 @@ export function createNature(ctx) {
   makeInstanced(bambooStalkGeo(), bambooStalkMat, bamboo, { cast: false, tintOf: (it) => it.tint });
   makeInstanced(bambooLeafGeo(), bambooLeafMat, bamboo, { cast: false });
   makeInstanced(bushGeo(), bushMat, bush, { cast: true });
-  makeInstanced(flowerGeo(), flowerMat, flowers, { cast: false });
+  makeInstanced(flowerGeo(), flowerMat, flower, { cast: false });
 
   ctx.scene.add(group);
 
   return {
     group,
-    counts: { round: round.length, pine: pine.length, bamboo: bamboo.length, bush: bush.length, flower: flowers.length },
+    counts: { round: round.length, pine: pine.length, bamboo: bamboo.length, bush: bush.length, flower: flower.length },
     update(t) {
       swayUniforms.uTime.value = t;
     },

@@ -23,6 +23,7 @@ export function createAudio() {
   let riverGain = null, riverFilter = null, windGain = null, windFilter = null;
   let droneGain = null;
   let delaySend = null;
+  let wetGain = null;
   let noiseBuf = null;
   let moodKey = 'dusk';
   let nextNote = 2.2;
@@ -71,8 +72,8 @@ export function createAudio() {
     const fb = ctx.createGain(); fb.gain.value = 0.32;
     const fbFilter = ctx.createBiquadFilter(); fbFilter.type = 'lowpass'; fbFilter.frequency.value = 2200;
     delay.connect(fb); fb.connect(fbFilter); fbFilter.connect(delay);
-    const wet = ctx.createGain(); wet.gain.value = 0.34;
-    delay.connect(wet); wet.connect(master);
+    wetGain = ctx.createGain(); wetGain.gain.value = 0.34;
+    delay.connect(wetGain); wetGain.connect(master);
     delaySend = delay;
 
     noiseBuf = makeNoise();
@@ -137,7 +138,7 @@ export function createAudio() {
     riverFilter.frequency.setTargetAtTime(p.riverF, t, 1.5);
     windGain.gain.setTargetAtTime(p.wind, t, 1.8);
     droneGain.gain.setTargetAtTime(p.drone, t, 1.6);
-    wet.gain.setTargetAtTime(p.wet, t, 1.2);
+    if (wetGain) wetGain.gain.setTargetAtTime(p.wet, t, 1.2);
     noteGap = p.noteGap;
     noteVol = p.noteVol;
   }
@@ -259,6 +260,7 @@ export function createAudio() {
   return {
     toggle() { return setEnabled(!enabled); },
     get enabled() { return enabled; },
+    get state() { return ctx ? ctx.state : 'none'; },
     setMood(key) { moodKey = key; if (started) applyMood(key); },
     boom,
     chime,

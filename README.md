@@ -62,7 +62,7 @@ Order, names and notes can be edited by hand in `models.json`.
 
 The other entries, with their provider and approximate run time, are in `models.json`. Those delegated runs happened in parallel, so their times are only a rough guide. Published copies in `worlds/` had file paths adjusted so they run from any address; no scene code was changed. Flint is published uncompiled because bundling breaks it. Nemotron 3.5 Super VL (`pathMat is not defined`) and Nemotron 3.5 Lightning (a syntax error) still crash in their own scene code after their file paths are corrected, so they are listed without a world.
 
-The city builds are in `cities/<country>/<model>/`, each with the exact prompt it was given. Every model got that prompt once. DeepSeek hit OpenCode's free usage limit during both city runs: its US city is shown as it stood then, and its Chinese city did not start. Gemini 4 Neon's US run ended before a last round of fixes it had planned. Its time leaves out 30 minutes of waiting on its own screenshots.
+The city builds are in `cities/<country>/<model>/`, each with the exact prompt it was given. Every model got that prompt once. DeepSeek hit OpenCode's free usage limit during both city runs: its US city is shown as it stood then, and it was told to continue its Chinese city once the limit reset (83 minutes in total). Gemini 4 Neon's US run ended before a last round of fixes it had planned. Its time leaves out 30 minutes of waiting on its own screenshots.
 
 ## The first two entries
 
