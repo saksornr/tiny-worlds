@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#142632" />
+    <meta name="description" content="A tiny, living Pittsburgh. Wander its rivers, bridges and hillsides in a handmade 3D diorama." />
+    <title>The Miniature American City — Pittsburgh</title>
+    <script type="module" crossorigin src="./assets/index-CzP4fRvB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BKB6kHaF.css">
+  </head>
+  <body>
+    <main class="experience" aria-label="Interactive miniature Pittsburgh">
+      <div id="scene" class="scene"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="brand-mark" aria-hidden="true"><span>✳</span></div>
+        <div>
+          <p class="eyebrow">A pocket-sized place</p>
+          <h1>The Miniature<br /><em>American City</em></h1>
+        </div>
+      </header>
+
+      <div class="city-stamp">
+        <span class="stamp-dot"></span>
+        <span>PITTSBURGH, PA</span>
+        <span class="stamp-rule"></span>
+        <span class="stamp-coord">40°26′N&nbsp; 80°00′W</span>
+      </div>
+
+      <section class="story-card" id="storyCard" aria-live="polite">
+        <div class="story-topline"><span class="story-pin">✳</span><span id="storyKicker">THE CITY OF THREE RIVERS</span></div>
+        <h2 id="storyTitle">Where the waters<br />find each other.</h2>
+        <p id="storyText">Three rivers, a hundred bridges, and a little bit of magic. Click a golden marker to wander closer.</p>
+        <div class="story-foot"><span>BUILT BY HAND</span><span class="tiny-spark">✦</span><span>40.4406° N</span></div>
+      </section>
+
+      <div class="top-right">
+        <button class="round-button" id="labelsButton" aria-label="Toggle landmark labels" title="Toggle landmark labels">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14.6 9l6.2.5-4.7 4.1 1.5 6.1L12 16.5l-5.6 3.2 1.5-6.1-4.7-4.1L9.4 9 12 3.2Z" /></svg>
+        </button>
+        <button class="round-button" id="moodButton" aria-label="Switch to night lighting" title="Change the light">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2.2m0 15.6V22M4.9 4.9l1.6 1.6m11 11 1.6 1.6M2 12h2.2m15.6 0H22M4.9 19.1l1.6-1.6m11-11 1.6-1.6"/></svg>
+        </button>
+        <button class="round-button" id="resetButton" aria-label="Reset camera" title="Reset view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5A8 8 0 1 1 4 13m.5-8v4.5H9"/><path d="M12 7.5v4.8l3.2 1.8"/></svg>
+        </button>
+      </div>
+
+      <div class="bottom-left">
+        <div class="compass" aria-hidden="true"><span class="compass-n">N</span><span class="compass-needle"></span></div>
+        <div class="legend"><span class="legend-line"></span><span>THE THREE RIVERS</span><i>•</i><span>EST. 1758</span></div>
+      </div>
+      <div class="bottom-right">
+        <div class="gesture-hint"><span class="gesture-icon">↗</span><span>DRAG TO EXPLORE<br /><small>SCROLL TO ZOOM</small></span></div>
+        <button class="tour-button" id="tourButton"><span class="tour-glyph">◉</span><span>TAKE A LITTLE TOUR</span><span class="tour-arrow">↗</span></button>
+      </div>
+      <div class="loading" id="loading"><span class="loading-star">✳</span><span>SETTING THE TABLE…</span></div>
+      <div class="tooltip" id="tooltip">Click to explore</div>
+    </main>
+  </body>
+</html>

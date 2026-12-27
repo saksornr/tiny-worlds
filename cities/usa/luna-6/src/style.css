@@ -1,0 +1,92 @@
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f5f1e8;
+  background: #142632;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #f7f1e5;
+  --muted: rgba(247, 241, 229, .64);
+  --gold: #f1c56e;
+  --mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { min-width: 320px; }
+button { font: inherit; }
+.experience { position: relative; width: 100%; height: 100%; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 51% 43%, #3e5960 0%, #273f4a 35%, #172a36 73%, #111f2a 100%); }
+.scene { position: absolute; inset: 0; z-index: 0; }
+.scene canvas { width: 100%; height: 100%; display: block; outline: none; }
+.vignette { pointer-events: none; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(12,24,32,.5) 0%, transparent 25%, transparent 66%, rgba(12,23,30,.36) 100%), radial-gradient(ellipse at 50% 48%, transparent 36%, rgba(9,20,27,.27) 100%); }
+.masthead { position: absolute; z-index: 2; top: clamp(22px, 4.6vh, 48px); left: clamp(24px, 4.5vw, 70px); display: flex; align-items: flex-start; gap: 14px; pointer-events: none; }
+.brand-mark { width: 33px; height: 33px; border: 1px solid rgba(241,197,110,.68); border-radius: 50%; display: grid; place-items: center; margin-top: 4px; color: var(--gold); font-size: 19px; box-shadow: 0 0 22px rgba(241,197,110,.1); }
+.brand-mark span { line-height: 1; transform: translateY(-1px); }
+.eyebrow, .story-topline, .story-foot, .city-stamp, .legend, .gesture-hint, .tour-button, .loading { font: 500 9px/1.3 var(--mono); letter-spacing: .15em; }
+.eyebrow { margin: 1px 0 8px; color: var(--gold); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
+h1 { margin: 0; color: #fbf6ec; font-size: clamp(17px, 1.8vw, 25px); font-weight: 500; line-height: .98; letter-spacing: -.045em; text-shadow: 0 2px 20px rgba(9,19,25,.35); }
+h1 em { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
+.city-stamp { position: absolute; z-index: 2; top: clamp(30px, 5.2vh, 55px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; white-space: nowrap; color: rgba(248,241,226,.8); font-size: 8px; letter-spacing: .16em; text-shadow: 0 2px 12px #13232b; pointer-events: none; }
+.stamp-dot { width: 5px; height: 5px; border-radius: 50%; background: #efbd62; box-shadow: 0 0 8px #efbd62; }
+.stamp-rule { width: 25px; height: 1px; background: rgba(245,236,214,.42); }
+.stamp-coord { color: rgba(247,241,229,.5); font-size: 7px; letter-spacing: .07em; }
+.top-right { z-index: 3; position: absolute; top: clamp(23px, 4.4vh, 46px); right: clamp(24px, 4.5vw, 70px); display: flex; gap: 8px; }
+.round-button { cursor: pointer; width: 35px; height: 35px; border: 1px solid rgba(246,237,218,.28); border-radius: 50%; display: grid; place-items: center; background: rgba(19,34,42,.31); color: rgba(250,243,226,.86); backdrop-filter: blur(12px); transition: transform .2s, background .2s, border-color .2s; }
+.round-button:hover { transform: translateY(-2px); background: rgba(246,237,218,.15); border-color: rgba(246,237,218,.65); }
+.round-button svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.35; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.round-button:first-child svg { fill: none; }
+.story-card { position: absolute; z-index: 2; left: clamp(24px, 4.5vw, 70px); bottom: clamp(88px, 13vh, 132px); width: clamp(206px, 20vw, 285px); padding: 17px 19px 14px; color: var(--ink); background: linear-gradient(145deg, rgba(20,36,43,.67), rgba(24,40,47,.41)); border: 1px solid rgba(250,241,222,.16); border-radius: 3px; box-shadow: 0 14px 50px rgba(5,15,21,.16); backdrop-filter: blur(18px); transition: opacity .25s, transform .25s; }
+.story-card::before { content: ''; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 2px; background: var(--gold); opacity: .85; }
+.story-topline { display: flex; gap: 7px; align-items: center; color: var(--gold); font-size: 7px; letter-spacing: .13em; }
+.story-pin { font-size: 11px; }
+.story-card h2 { margin: 13px 0 8px; font: 500 clamp(21px, 2.1vw, 29px)/1.05 'Playfair Display', Georgia, serif; letter-spacing: -.035em; }
+.story-card p { min-height: 38px; margin: 0; color: rgba(246,240,226,.74); font-size: 10px; line-height: 1.65; max-width: 226px; }
+.story-foot { display: flex; align-items: center; gap: 8px; padding-top: 12px; margin-top: 12px; border-top: 1px solid rgba(244,236,220,.14); color: rgba(244,236,220,.47); font-size: 6px; letter-spacing: .12em; }
+.tiny-spark { color: var(--gold); font-size: 10px; }
+.bottom-left { position: absolute; z-index: 2; left: clamp(24px, 4.5vw, 70px); bottom: 32px; display: flex; align-items: center; gap: 14px; }
+.compass { position: relative; width: 27px; height: 27px; border: 1px solid rgba(238,232,214,.32); border-radius: 50%; display: grid; place-items: center; }
+.compass-n { position: absolute; top: -7px; left: 10px; color: var(--gold); font: 500 6px var(--mono); }
+.compass-needle { width: 1px; height: 15px; background: linear-gradient(var(--gold) 50%, rgba(247,241,229,.65) 50%); transform: rotate(28deg); }
+.legend { display: flex; gap: 8px; align-items: center; color: rgba(242,235,218,.59); font-size: 7px; letter-spacing: .11em; }
+.legend i { font-style: normal; color: var(--gold); font-size: 11px; }
+.legend-line { width: 22px; height: 2px; background: #4aafa9; border-radius: 2px; box-shadow: 0 0 8px rgba(75,190,183,.5); }
+.bottom-right { position: absolute; z-index: 2; right: clamp(24px, 4.5vw, 70px); bottom: 28px; display: flex; align-items: center; gap: 24px; }
+.gesture-hint { display: flex; align-items: center; gap: 8px; color: rgba(245,238,221,.62); font-size: 7px; line-height: 1.8; letter-spacing: .11em; }
+.gesture-hint small { font-size: 6px; letter-spacing: .13em; color: rgba(245,238,221,.4); }
+.gesture-icon { color: var(--gold); font-size: 18px; font-family: sans-serif; }
+.tour-button { cursor: pointer; color: #24323a; background: #eac26f; border: 1px solid #efce88; border-radius: 2px; padding: 12px 14px; display: flex; align-items: center; gap: 11px; font-size: 7px; letter-spacing: .13em; box-shadow: 0 4px 16px rgba(4,13,17,.22); transition: transform .2s, background .2s; }
+.tour-button:hover { transform: translateY(-2px); background: #f4d28d; }
+.tour-glyph { font-size: 12px; }
+.tour-arrow { padding-left: 6px; font-size: 13px; }
+.loading { position: absolute; z-index: 4; top: 50%; left: 50%; display: flex; gap: 10px; align-items: center; color: rgba(244,235,214,.78); transform: translate(-50%,-50%); font-size: 8px; letter-spacing: .18em; transition: opacity .6s; pointer-events: none; }
+.loading-star { color: var(--gold); font-size: 20px; animation: turn 2.8s linear infinite; }
+.loading.hidden { opacity: 0; }
+.tooltip { position: absolute; z-index: 3; display: none; pointer-events: none; padding: 7px 9px; border: 1px solid rgba(243,220,165,.45); background: rgba(19,34,41,.82); color: #f4d68f; font: 7px var(--mono); letter-spacing: .1em; backdrop-filter: blur(8px); }
+.tooltip.visible { display: block; }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+@media (max-width: 700px) {
+  .city-stamp { top: 28px; left: auto; right: 22px; transform: none; font-size: 7px; }
+  .stamp-coord, .stamp-rule { display: none; }
+  .top-right { top: 72px; right: 22px; }
+  .round-button { width: 31px; height: 31px; }
+  .story-card { bottom: 82px; left: 20px; width: min(236px, 62vw); padding: 13px 15px 11px; }
+  .story-card h2 { margin-top: 9px; font-size: 22px; }
+  .story-card p { font-size: 9px; min-height: 32px; }
+  .story-foot { margin-top: 8px; padding-top: 8px; }
+  .bottom-left { left: 20px; bottom: 20px; gap: 9px; }
+  .compass { width: 22px; height: 22px; }
+  .compass-n { left: 8px; }
+  .compass-needle { height: 12px; }
+  .legend { font-size: 6px; gap: 5px; }
+  .legend-line { width: 15px; }
+  .bottom-right { right: 18px; bottom: 16px; gap: 0; }
+  .gesture-hint { display: none; }
+  .tour-button { padding: 10px 11px; gap: 8px; font-size: 6px; }
+}
+
+@media (max-height: 600px) {
+  .story-card { bottom: 73px; }
+  .masthead { top: 20px; }
+  .city-stamp { top: 25px; }
+  .top-right { top: 17px; }
+}

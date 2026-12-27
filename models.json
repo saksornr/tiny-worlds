@@ -596,6 +596,19 @@
       "src": "worlds/china-sol-6/index.html",
       "poster": "gallery/posters/china-sol-6.jpg",
       "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoYAA8APu1kqk4ppaQiMAgBMB2JQBdmUABd0TiMqVEM4/przIAA/txgdSCcBZ5RQGakMVtwI+vk0oBdOFUsn0erUxqgn0UyjQCIeFcLSDNNbm9AFh2OdbIyEUB2L+3Kf5PsBApfPftpuoE/AIk4bYWpInsAIwhEL1D0oB016QeB3eDAAAA="
+    },
+    {
+      "id": "usa-luna-6",
+      "name": "Luna 6",
+      "set": "usa",
+      "city": "Pittsburgh",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 13,
+      "src": "worlds/usa-luna-6/index.html",
+      "poster": "gallery/posters/usa-luna-6.jpg",
+      "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBACdASoYAA8APu1iqk2ppaQiMAgBMB2JQBOmUAS2orWlyvfir3BWwR+GAAD+6dgxquRaGKAFF0cFIud1jpll2DaZTGtU5y2FJYwU/5ZGLwcoOI9gGko0nWh7sUiFxbBp7Zc/g948KQco+2cBypS9Kyy9jUd9dKFkDgAA"
     }
   ]
 }
