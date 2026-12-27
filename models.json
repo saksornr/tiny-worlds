@@ -662,6 +662,30 @@
       "src": "worlds/china-grok-4-6/index.html",
       "poster": "gallery/posters/china-grok-4-6.jpg",
       "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JQBOmUABp9HUd/J9cXMrAAP6CC9zVBc9wTcVye5HQJl2V5Ut8BGf/4+7eEBhDWJF5gVZLwpBYMpGdkuNA5OTuFdfEjGpUfIXmlT1TqmeWS9LM+mAAAA=="
+    },
+    {
+      "id": "usa-composer-2-5",
+      "name": "Composer 2.5",
+      "set": "usa",
+      "city": "New Orleans",
+      "logo": "grok",
+      "via": "Grok Build",
+      "minutes": 2,
+      "src": "worlds/usa-composer-2-5/index.html",
+      "poster": "gallery/posters/usa-composer-2-5.jpg",
+      "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JaACsABu2Q7EoLq9+5E4A/rXrHHVoHJG5jX7YXDI9QC8l2b62UAPfI3O72sMsq/0PcnhgA4tNsLR2X1omNn7yBD++mkhsTnwPTGS9ujvgKe4UGb+ULpoZ6Thbv9s+gw5ANrzWcMCrJvOAZ0QAejV8AAA="
+    },
+    {
+      "id": "china-composer-2-5",
+      "name": "Composer 2.5",
+      "set": "china",
+      "city": "Guilin",
+      "logo": "grok",
+      "via": "Grok Build",
+      "minutes": 1,
+      "src": "worlds/china-composer-2-5/index.html",
+      "poster": "gallery/posters/china-composer-2-5.jpg",
+      "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdABefcEm18Z/xHFAAAMyXqoDX53yTP73FjiHQ6mXgDiUo0e1ASi2ibi4Jyfq6zbnnkaEsoWfYtBp3B+5CyLfroJ5lcUsQYeUr5SFq1pXn1Y0HTOpwdIJ4UAYAAAA="
     }
   ]
 }
