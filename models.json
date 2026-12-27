@@ -531,6 +531,19 @@
       "src": "worlds/china-sol-6-1/index.html",
       "poster": "gallery/posters/china-sol-6-1.jpg",
       "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JQBfnBD32c1/EP4HxaAAA/t+DNBNA1baruyqdV7cS1jB3XMjhbUhiSNF5rY+0D0Oo5bWsQP6AHItrYg2AAA=="
+    },
+    {
+      "id": "usa-sol-6-1",
+      "name": "Sol 6.1",
+      "set": "usa",
+      "city": "New Orleans",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 36,
+      "src": "worlds/usa-sol-6-1/index.html",
+      "poster": "gallery/posters/usa-sol-6-1.jpg",
+      "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JYwAAW7ymP1NSl6wmJyOAAP7qcRnQd8gHDBB//PC/LP9yi1F4FKtd5Y2sjjlbZfmuDCmGJUfiyF3LzHoCGpfhd0hTR61ucYr7Ep+gAAA="
     }
   ]
 }

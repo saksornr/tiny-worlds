@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.browser-cache/
+.npm-cache/
+.apt/
+.browser-libs/
+.vite.log
+tests/*.png
+tests/*verification.json
+.preview.log
+.preview.pid

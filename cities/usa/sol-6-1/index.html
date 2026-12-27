@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e9eee6" />
+  <meta name="description" content="A handcrafted, living miniature of New Orleans. Wander the French Quarter, follow a streetcar, and watch the Mississippi roll by." />
+  <title>Little Big Easy — The Miniature American City</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23263c33'/%3E%3Ctext x='32' y='47' font-family='Georgia' font-size='46' text-anchor='middle' fill='%23edd8a9'%3E⚜%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <main id="app">
+    <div id="world" aria-label="Interactive 3D miniature of New Orleans. Drag to orbit, scroll to zoom, and right drag to pan." tabindex="0"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Little Big Easy home"><span class="brand-mark">⚜</span><span>SMALL WORLDS<span class="brand-sub">A COLLECTION OF LITTLE PLACES</span></span></a>
+      <div class="edition"><span class="live-dot"></span> A LIVING MINIATURE <span class="edition-no">NO. 001</span></div>
+    </header>
+    <section class="intro" aria-labelledby="city-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> NEW ORLEANS, LOUISIANA</div>
+      <h1 id="city-title">Little<br><em>Big Easy.</em></h1>
+      <p>A little soul. A little magic.<br>A whole city to get lost in.</p>
+      <button id="tour" class="primary-button"><span class="button-orbit">↗</span> Take a little tour <span class="button-arrow">→</span></button>
+      <div class="intro-note">Handcrafted in code. Full of life.</div>
+    </section>
+    <div class="top-tools">
+      <button id="info-toggle" class="icon-button" aria-label="About this miniature" title="About this miniature"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6m0-10v1"/></svg></button>
+      <button id="screenshot" class="icon-button" aria-label="Save a postcard" title="Save a postcard"><svg viewBox="0 0 24 24"><path d="M8 6l1.5-2h5L16 6h4v14H4V6z"/><circle cx="12" cy="12.5" r="4"/></svg></button>
+    </div>
+    <div id="location-labels" aria-hidden="true"></div>
+    <aside id="landmark-card" class="landmark-card" hidden>
+      <button id="close-card" class="close-button" aria-label="Close landmark details">×</button>
+      <div id="card-kicker" class="eyebrow"></div><h2 id="card-title"></h2><p id="card-description"></p>
+      <div class="card-bottom"><span id="card-index"></span><button id="next-landmark">Next little stop <span>→</span></button></div>
+    </aside>
+    <aside class="field-note"><span class="note-star">✳</span><div><span class="note-heading">THE BIG EASY, ON A SMALL SCALE</span><span id="field-note-text">Slow down. The streetcar will be along soon.</span></div></aside>
+    <div class="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path class="compass-needle" id="compass-needle" d="M32 10l6 27-6-5-6 5z"/><path d="M32 54V43M10 32h10m24 0h10"/></svg></div>
+    <footer class="bottom-bar">
+      <div class="controls-hint"><svg viewBox="0 0 24 24"><path d="M8 9V6a4 4 0 018 0v3m-10 0h12v7a6 6 0 01-12 0zM12 4v8"/></svg><span>Drag to explore<span class="hint-divider">·</span>Scroll to get closer</span></div>
+      <div class="control-dock" aria-label="Scene controls">
+        <div class="mood-control"><span class="dock-label">THE LIGHT</span><div class="segmented" role="group" aria-label="Time of day"><button data-mood="day" title="Afternoon" aria-label="Afternoon" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2 2m11.6 11.6l2 2M4.2 19.8l2-2M17.8 6.2l2-2"/></svg></button><button data-mood="golden" class="selected" title="Golden hour" aria-label="Golden hour" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 16h18M5 20h14M7 13a5 5 0 0110 0M12 1v3M3 6l2 2m14-2l-2 2"/></svg><span>Golden hour</span></button><button data-mood="night" title="Blue hour" aria-label="Blue hour" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15.5A9 9 0 018.5 4a9 9 0 1011.5 11.5z"/><path d="M17 3v4m-2-2h4"/></svg></button></div></div>
+        <span class="dock-divider"></span>
+        <button id="auto-rotate" class="dock-icon" aria-label="Enable slow orbit" aria-pressed="false" title="Slow orbit"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5.2 7a8 8 0 0113.3-2L20 7M4 17l1.5 2A8 8 0 0019 17"/></svg></button>
+        <button id="pause" class="dock-icon" aria-label="Pause city life" aria-pressed="false" title="Pause city life"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+        <button id="reset" class="dock-icon" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7M6 9v12h12V9M10 21v-7h4v7"/></svg></button>
+      </div>
+      <button class="map-toggle" id="landmarks-toggle" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v15l6-2 6 2 6-2V4l-6 2zM9 4v15m6-13v15"/></svg><span>Little discoveries</span><span id="discovery-count">0 / 5</span></button>
+    </footer>
+    <nav id="landmark-menu" class="landmark-menu" aria-label="Landmarks" hidden><div class="eyebrow">FIVE LITTLE DISCOVERIES</div><div id="landmark-list"></div></nav>
+    <div class="scene-status"><span class="live-dot"></span><span id="time-label">6:24 PM</span><span class="status-divider">/</span><span id="mood-label">GOLDEN HOUR</span></div>
+    <div id="toast" role="status"></div>
+    <dialog id="about-dialog"><button id="close-about" class="close-button" aria-label="Close about">×</button><span class="brand-mark">⚜</span><div class="eyebrow">THE MINIATURE AMERICAN CITY</div><h2>A little place.<br><em>A lot of soul.</em></h2><p>A playful, handcrafted interpretation of New Orleans — its pastel homes, leafy squares, clattering streetcars, and the slow rhythm of the river.</p><p>Every balcony, boat, tree, and tiny resident is built from code. No photographs. No downloaded models. Just a little geometry and a lot of love for place.</p><div class="about-controls"><span>ORBIT</span> Drag or one finger <span>PAN</span> Right drag or two fingers <span>ZOOM</span> Scroll or pinch <span>DISCOVER</span> Select a place marker <span>PAUSE</span> Space <span>HOME</span> R</div><div class="about-footer">A CITY-INSPIRED DIORAMA · NOT A STREET MAP</div></dialog>
+    <div id="loading"><div class="loading-mark">⚜</div><div class="loading-title">A little New Orleans…</div><div class="loading-track"><span></span></div><div class="loading-caption">Putting the soul in the city</div></div>
+    <div id="webgl-error" hidden><h2>A little help from your browser</h2><p>This miniature needs WebGL. Enable hardware acceleration in your browser, then reload the page.</p><button onclick="location.reload()">Try again</button></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
