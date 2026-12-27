@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9e8df" />
+    <meta name="description" content="A tiny, living San Francisco. Explore a lovingly handcrafted, interactive 3D city by the bay." />
+    <title>The Miniature American City — San Francisco</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ed6947'/%3E%3Cpath d='M13 44V20m38 24V20M8 38h48M13 23q19 26 38 0M24 33v5m16-5v5' stroke='%23fff8e7' stroke-width='4' fill='none'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene" aria-label="Interactive miniature San Francisco. Drag to orbit, scroll to zoom, and right-drag to pan." role="application" tabindex="0"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="Small Worlds home">
+          <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m18 4 14 8v15l-14 8L4 27V12Z" stroke="currentColor" stroke-width="1.5"/><path d="m4 12 14 8 14-8M18 20v15M11 16v-6l7-4 7 4v6" stroke="currentColor" stroke-width="1.5"/><path d="m12 25 6 3 6-3" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>SMALL WORLDS<span class="brand-sub">BIG PLACES. LITTLE WONDERS.</span></span>
+        </a>
+        <div class="edition"><span class="edition-dot"></span> THE MINIATURE AMERICAN CITY <span class="edition-number">No. 001</span></div>
+        <button id="help-open" class="round-button" aria-label="How to explore" title="How to explore">?</button>
+      </header>
+      <aside class="editorial">
+        <div class="eyebrow"><span class="tiny-line"></span> CALIFORNIA, USA</div>
+        <h1>San<br /><em>Francisco.</em></h1>
+        <p class="intro">A little fog. A little magic.<br />A whole city to get lost in.</p>
+        <div class="coordinates">37°46′49″N &nbsp; 122°25′09″W</div>
+        <button id="tour" class="tour-button"><span class="tour-icon">↗</span><span id="tour-label">Take the scenic route</span><span class="tour-arrow">→</span></button>
+        <div class="guide">
+          <div class="guide-title">THE LOCAL FIELD GUIDE <span>06 PLACES</span></div>
+          <nav id="places" aria-label="Explore San Francisco landmarks"></nav>
+        </div>
+        <div class="editorial-foot"><span class="live-dot"></span> LIFE IS HAPPENING HERE<span class="foot-line"></span></div>
+      </aside>
+      <div id="labels" aria-hidden="true"></div>
+      <div class="weather"><span class="weather-sun">☀</span><span id="weather-text">The golden kind of afternoon</span><button id="fog" aria-pressed="true" title="Toggle drifting bay fog" aria-label="Toggle drifting bay fog"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13a4 4 0 0 1 1-7 5 5 0 0 1 9-1 4 4 0 1 1 3 8M4 17h16M7 21h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+      <div class="compass" aria-hidden="true"><span>N</span><svg id="compass-needle" viewBox="0 0 48 48"><path d="m24 5 6 19-6-3-6 3Z" fill="#e56849"/><path d="m24 43-6-19 6 3 6-3Z" fill="#a5ada8"/><circle cx="24" cy="24" r="21" fill="none" stroke="#a5ada8" stroke-width=".5" stroke-dasharray="1 4"/></svg></div>
+      <article id="postcard" class="postcard" hidden aria-live="polite">
+        <div class="postcard-top"><span id="place-category">A POSTCARD FROM THE BAY</span><button id="close-card" aria-label="Close landmark details">×</button></div>
+        <div class="postcard-number" id="place-number">01</div>
+        <h2 id="place-title"></h2><p id="place-description"></p>
+        <div class="postcard-foot"><span id="place-note"></span><button id="back-city">See the whole city ↗</button></div>
+      </article>
+      <div id="tour-progress" hidden><span id="tour-progress-text">01 / 06</span><div><i id="tour-progress-bar"></i></div></div>
+      <footer class="explore-footer">
+        <div class="control-dock">
+          <div class="time-control" role="group" aria-label="Time of day">
+            <button data-mood="day" title="Clear morning" aria-label="Clear morning" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Daylight</span></button>
+            <button data-mood="golden" class="active" title="Golden hour" aria-label="Golden hour" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v3M3 8l2 2m14 0 2-2"/></svg><span>Golden hour</span></button>
+            <button data-mood="night" title="Blue hour" aria-label="Blue hour" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/><path d="M17 3v4m-2-2h4"/></svg><span>After dark</span></button>
+          </div>
+          <span class="dock-divider"></span>
+          <button id="pause" class="icon-button" aria-label="Pause city life" aria-pressed="false" title="Pause city life"><svg id="pause-icon" viewBox="0 0 24 24" fill="none"><path d="M9 6v12M15 6v12" stroke-width="2.5"/></svg></button>
+          <button id="reset" class="icon-button" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
+        </div>
+        <div class="instructions"><span>DRAG TO ORBIT</span><i>·</i><span>SCROLL TO ZOOM</span><i>·</i><span>RIGHT-DRAG TO WANDER</span></div>
+      </footer>
+      <div class="scale"><span></span> ONE VERY SMALL SAN FRANCISCO</div>
+      <div id="loading"><div class="loading-mark">sf.</div><div>Putting the little things in place</div><span></span></div>
+      <dialog id="help">
+        <button id="help-close" aria-label="Close help">×</button><div class="eyebrow">WELCOME, WANDERER</div><h2>It's a small world.<br /><em>Make yourself at home.</em></h2>
+        <p>There’s no wrong turn in this tiny San Francisco.</p><dl><div><dt>Look around</dt><dd>Drag with your mouse or one finger.</dd></div><div><dt>Get a little closer</dt><dd>Scroll, pinch, or press + and −.</dd></div><div><dt>Wander sideways</dt><dd>Right-drag, use two fingers, or arrow keys.</dd></div><div><dt>Find a favorite</dt><dd>Pick a landmark in the field guide.</dd></div><div><dt>Take your time</dt><dd>Space pauses city life. R brings you home.</dd></div></dl><div class="help-note">Every building, boat, tree, and tiny person is made with code.<br />An affectionate miniature, with a little artistic license.</div>
+      </dialog>
+      <div id="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

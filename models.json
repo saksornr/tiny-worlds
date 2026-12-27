@@ -544,6 +544,19 @@
       "src": "worlds/usa-sol-6-1/index.html",
       "poster": "gallery/posters/usa-sol-6-1.jpg",
       "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JYwAAW7ymP1NSl6wmJyOAAP7qcRnQd8gHDBB//PC/LP9yi1F4FKtd5Y2sjjlbZfmuDCmGJUfiyF3LzHoCGpfhd0hTR61ucYr7Ep+gAAA="
+    },
+    {
+      "id": "usa-astra-6",
+      "name": "Astra 6",
+      "set": "usa",
+      "city": "San Francisco",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 27,
+      "src": "worlds/usa-astra-6/index.html",
+      "poster": "gallery/posters/usa-astra-6.jpg",
+      "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYAA8APu1kqU4ppaOiMAgBMB2JQBhQBDwMXTGe3zLLecJwAAD+6oJ2Qo6SYlnbHpImsFLk8NE3RBe3Rkcj53uju3oh87UijNJP6SsqzpS121mpoD5Hhnun3DIEVLG8igBoHEq6dhn6Ht90AAA="
     }
   ]
 }
