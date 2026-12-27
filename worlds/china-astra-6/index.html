@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f0ece3" />
+    <meta name="description" content="A little Chongqing, full of life. Explore a handcrafted, interactive 3D mountain city at sunset." />
+    <title>Chongqing · Small Worlds</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b64b32'/%3E%3Cpath d='M14 20v30h36V20M32 10v40' stroke='%23fff4de' stroke-width='5' fill='none'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DtXh2yDq.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-4F-KgRFp.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dq6vwimD.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <a class="brand" href="#" aria-label="Small Worlds, reset view" id="brand-home"><span class="brand-mark">山</span><span>SMALL WORLDS<span class="brand-sub">A collection of places, in miniature.</span></span></a>
+        <div class="edition">THE MINIATURE CHINESE CITY <span>VOL. 001</span></div>
+        <button class="about-button" id="about-button" aria-label="About this miniature">About this world <span>↗</span></button>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="city-name">
+          <p class="eyebrow"><span class="red-line"></span> 29.56° N &nbsp; 106.55° E</p>
+          <p class="chinese-title" lang="zh">重庆</p>
+          <h1 id="city-name">Chongqing<span>A city on<br>another level.</span></h1>
+          <p class="intro-copy">Follow the river. Climb the hills.<br>Find a little wonder around<br>every corner.</p>
+          <button class="primary-button" id="tour-button"><span class="play-symbol">▷</span> Take a little tour <span class="button-arrow">→</span></button>
+          <div class="live-caption"><span class="live-dot"></span> A tiny city, going about its day.</div>
+        </section>
+
+        <div id="scene" role="region" aria-label="Interactive 3D miniature of Chongqing. Drag to orbit, scroll to zoom, right-drag to pan. Use the view buttons for keyboard navigation."></div>
+        <div id="loading" aria-live="polite"><div class="loading-mountain">山</div><p>Building a little world<span id="loading-dots">...</span></p></div>
+        <div id="scene-error" hidden><h2>A little more graphics power is needed.</h2><p>This miniature needs WebGL. Try a browser with hardware acceleration enabled.</p></div>
+        <div id="landmark-labels" aria-label="Explore landmarks"></div>
+
+        <div class="scene-heading"><span class="scene-number">01</span><span>THE MOUNTAIN CITY<span class="scene-heading-cn">山城 · 两江 · 烟火</span></span></div>
+        <div class="weather"><span id="weather-icon">☀</span><div><span id="time-label">18:42</span><span id="mood-label">The golden hour</span></div><span class="weather-line"></span><span class="weather-small">A LITTLE<br>TIME TO WANDER</span></div>
+
+        <aside class="landmark-card" id="landmark-card" aria-live="polite" hidden>
+          <div class="card-topline"><span id="card-number">01 / 05</span><span>PLACES TO PAUSE</span><button id="close-card" aria-label="Close landmark detail">×</button></div>
+          <div class="card-title-row"><h2 id="card-title">Hongya Cave</h2><span id="card-chinese" lang="zh">洪崖洞</span></div>
+          <p id="card-description"></p>
+          <div class="card-footer"><span id="card-detail"></span><div><button id="prev-landmark" aria-label="Previous landmark">←</button><button id="next-landmark" aria-label="Next landmark">→</button></div></div>
+        </aside>
+
+        <div class="view-tools" aria-label="Camera controls"><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><span></span><button id="reset-view" aria-label="Reset camera view" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 10 8-6 8 6v9H4z"/><path d="M9 19v-6h6v6"/></svg></button><button id="rotate-view" aria-label="Enable slow camera rotation" aria-pressed="false" title="Slow orbit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 9c-1-3-5-5-9-4S3 9 4 13s5 7 9 6 5-3 6-5"/><path d="m15 9 5 1V5"/></svg></button><button id="toggle-labels" aria-label="Hide landmark labels" aria-pressed="true" title="Landmark labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg></button></div>
+
+        <div class="hint" id="interaction-hint"><span class="mouse-icon"></span><span>Drag to explore</span><i>·</i><span>Scroll to get closer</span></div>
+        <div id="toast" role="status"></div>
+      </main>
+
+      <footer class="bottom-bar">
+        <div class="world-status"><button id="pause-world" aria-label="Pause city animation" aria-pressed="false"><span id="pause-icon">Ⅱ</span></button><span><strong>LIFE IN MINIATURE</strong><span id="world-status-text">The city is awake</span></span><div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="mood-switch" aria-label="Time of day"><button class="active" data-mood="golden" aria-pressed="true"><span>☀</span> Golden hour</button><button data-mood="night" aria-pressed="false"><span>☾</span> After dark</button></div>
+        <div class="footer-note"><span>Built from little things.</span><span class="tiny-diamond">◇</span><span>Made to be explored.</span></div>
+      </footer>
+    </div>
+
+    <dialog id="about-dialog"><button class="dialog-close" id="close-about" aria-label="Close about dialog">×</button><p class="eyebrow">SMALL WORLDS / VOLUME 001</p><div class="about-kanji" lang="zh">山城</div><h2>A whole city.<br>A little closer.</h2><p>Chongqing rises where the Jialing and Yangtze rivers meet. Its hillside lanes, river crossings, and improbable railways inspired this tiny, living world.</p><p>Every building, boat, tree, and tiny resident is made with code. This is an affectionate miniature, with the city's landmarks brought together in an imagined landscape.</p><div class="about-controls"><span>DRAG <b>Orbit</b></span><span>RIGHT-DRAG <b>Pan</b></span><span>SCROLL / PINCH <b>Zoom</b></span></div><button class="primary-button" id="back-to-world">Back to the little world <span>→</span></button></dialog>
+  </body>
+</html>

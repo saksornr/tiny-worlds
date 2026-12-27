@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.playwright-browsers/
+.browser-libs/
+.browser-temp/
+tests/*.png
+test-results/
