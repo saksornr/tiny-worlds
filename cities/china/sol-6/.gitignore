@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.browsers/
+.browser-libs/
+.npm-cache/
+*.deb
+*.png
+.vite.log

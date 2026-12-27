@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b2a" />
+    <meta name="description" content="Explore a tiny, living Chongqing: rivers, hillside streets, neon nights and the monorail that passes through a building." />
+    <title>The Miniature Chinese City — Chongqing</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="brand"><span class="brand-symbol">✦</span><span>AN ATLAS OF LITTLE WORLDS</span></div>
+        <div class="topbar-right"><span class="live-dot"></span><span>LIVE DIORAMA</span><span class="top-divider"></span><span id="clock">18:42 CST</span></div>
+      </header>
+      <main class="interface">
+        <section class="intro" aria-labelledby="title">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>CHAPTER 01 · CHINA</span></div>
+          <div class="city-script">重庆</div>
+          <h1 id="title">Chongqing<span class="period">.</span></h1>
+          <p class="subtitle">A city between two rivers<br />and a thousand glowing hills.</p>
+          <p class="intro-copy">Follow the monorail through a building. Find the lantern-lit cliff houses. Watch the Yangtze meet the Jialing in a world small enough to hold in your hands.</p>
+          <div class="intro-actions">
+            <button id="explore-button" class="primary-button" type="button"><span>Explore the city</span><span class="button-arrow">↗</span></button>
+            <span class="drag-hint"><span class="mouse-icon"></span> DRAG TO ORBIT</span>
+          </div>
+        </section>
+        <div class="scene-label" data-place="hongya"><span class="label-pin"></span><span class="label-copy"><strong>洪崖洞</strong><small>HONGYADONG</small></span></div>
+        <div class="scene-label" data-place="liziba"><span class="label-pin"></span><span class="label-copy"><strong>李子坝</strong><small>LIZIBA MONORAIL</small></span></div>
+        <div class="scene-label" data-place="chaotianmen"><span class="label-pin"></span><span class="label-copy"><strong>朝天门</strong><small>CHAOTIANMEN</small></span></div>
+        <div class="scene-label" data-place="jiefangbei"><span class="label-pin"></span><span class="label-copy"><strong>解放碑</strong><small>JIEFANGBEI</small></span></div>
+      </main>
+      <div class="bottom-ui">
+        <div class="scene-counter"><span class="counter-index">01 <span class="counter-slash">/</span> 04</span><span class="counter-caption">CITY OF MOUNTAINS</span></div>
+        <div class="controls" aria-label="Scene controls">
+          <div class="location-list" role="group" aria-label="Visit a location">
+            <button class="location-button active" data-focus="overview" type="button">Overview</button>
+            <button class="location-button" data-focus="hongya" type="button">Hongyadong</button>
+            <button class="location-button" data-focus="liziba" type="button">Liziba</button>
+            <button class="location-button" data-focus="chaotianmen" type="button">River meeting</button>
+          </div>
+          <span class="control-separator"></span>
+          <button id="mood-button" class="icon-button mood-button" type="button" aria-label="Switch to night" title="Switch light"><span id="mood-icon">☾</span><span id="mood-text">NIGHT</span></button>
+          <button id="reset-button" class="icon-button reset-button" type="button" aria-label="Reset camera" title="Reset camera">⤾</button>
+        </div>
+        <div class="coordinates"><span>29°33′ N</span><span>106°33′ E</span></div>
+      </div>
+      <div class="loading" id="loading"><span class="loading-star">✦</span><span>Building a little Chongqing...</span></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
