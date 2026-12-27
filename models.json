@@ -557,6 +557,19 @@
       "src": "worlds/usa-astra-6/index.html",
       "poster": "gallery/posters/usa-astra-6.jpg",
       "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYAA8APu1kqU4ppaOiMAgBMB2JQBhQBDwMXTGe3zLLecJwAAD+6oJ2Qo6SYlnbHpImsFLk8NE3RBe3Rkcj53uju3oh87UijNJP6SsqzpS121mpoD5Hhnun3DIEVLG8igBoHEq6dhn6Ht90AAA="
+    },
+    {
+      "id": "usa-sol-6",
+      "name": "Sol 6",
+      "set": "usa",
+      "city": "New Orleans",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 11,
+      "src": "worlds/usa-sol-6/index.html",
+      "poster": "gallery/posters/usa-sol-6.jpg",
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JQBadA+pZsvObeaeheVbpoAD+43zuRsejXjskfJdFoYxJe4iVA2mQKelY+ODOZggzv2FESqiFMhL90dmy3p9e3yZdLjp0q1laGKoYPc0OJdag76V5Mjize/bg9pABN1dqK8FEkAA="
     }
   ]
 }

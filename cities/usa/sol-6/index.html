@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172c35" />
+    <meta name="description" content="Explore a handcrafted, living miniature of New Orleans in your browser." />
+    <title>The Miniature American City — New Orleans</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">✦</span><div>THE MINIATURE<br /><strong>AMERICAN CITY</strong></div></div>
+        <div class="sidebar-main">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LOUISIANA · 29.95° N</div>
+          <h1>New<br /><em>Orleans.</em></h1>
+          <p class="intro">A little city with a very big soul. Follow the streetcar, wander the Quarter, and watch the Mississippi catch the last light.</p>
+          <div class="ornament"><span>✦</span><span>✦</span><span>✦</span></div>
+          <div class="section-label">EXPLORE THE CITY <span>01 — 04</span></div>
+          <div id="places" class="places"></div>
+        </div>
+        <div class="sidebar-footer">
+          <div class="time-title"><span>THE LIGHT</span><span id="time-label">GOLDEN HOUR</span></div>
+          <div class="time-options" role="group" aria-label="Lighting mood">
+            <button data-mood="golden" class="active" aria-label="Golden hour" title="Golden hour"><span class="time-dot golden"></span>Golden</button>
+            <button data-mood="dusk" aria-label="Blue hour" title="Blue hour"><span class="time-dot dusk"></span>Dusk</button>
+            <button data-mood="night" aria-label="Night" title="Night"><span class="time-dot night"></span>Night</button>
+          </div>
+          <div class="tiny-note">MADE OF GEOMETRY, LIGHT & A LITTLE MAGIC</div>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <div id="canvas-wrap" class="canvas-wrap"></div>
+        <div class="stage-top"><div class="stage-kicker"><span class="pulse"></span> A LIVING LITTLE WORLD</div><div class="stage-number">Nº 001 / USA</div></div>
+        <div id="hotspot-layer" class="hotspot-layer"></div>
+        <div id="hover-label" class="hover-label"></div>
+        <div class="stage-bottom">
+          <div class="gesture-hint"><span class="gesture-icon">↔</span><span>DRAG TO ORBIT <i>·</i> SCROLL TO ZOOM <i>·</i> RIGHT DRAG TO PAN</span></div>
+          <div class="stage-actions"><button id="tour-button" class="icon-button tour-button" title="Take a little tour" aria-label="Take a little tour">✧ <span>TOUR</span></button><button id="reset-button" class="icon-button" title="Reset view" aria-label="Reset view">↺</button></div>
+        </div>
+        <div id="detail-card" class="detail-card" aria-live="polite"><button id="close-detail" aria-label="Close detail">×</button><div id="detail-kicker" class="detail-kicker"></div><h2 id="detail-title"></h2><p id="detail-copy"></p></div>
+        <div id="loading" class="loading"><div class="loading-mark">✦</div><div>BUILDING A LITTLE NEW ORLEANS</div><div class="loading-track"><span></span></div></div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
