@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e7e4d8" />
+  <title>Chongqing in Miniature — The Mountain City</title>
+</head>
+<body>
+  <div id="app">
+    <div id="scene" aria-label="Interactive 3D miniature of Chongqing"></div>
+    <div class="grain"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✳</span><span>THE MINIATURE<br><b>CHINESE CITY</b></span></div>
+      <div class="edition"><span class="edition-dot"></span> AN INTERACTIVE DIORAMA <span class="divider">/</span> NO. 01</div>
+      <button id="mood" class="mood" aria-label="Switch to night lighting"><span class="mood-icon">☼</span><span class="mood-label">GOLDEN HOUR</span><span class="mood-arrow">↗</span></button>
+    </header>
+    <main class="intro">
+      <div class="eyebrow"><span></span> 29°33′ N &nbsp; 106°33′ E</div>
+      <div class="title-row"><h1>Chongqing<span>.</span></h1><div class="chinese">C<br>Q</div></div>
+      <p class="subhead">THE CITY THAT CLIMBS</p>
+      <p class="description">A little love letter to the mountain city, where trains slip through buildings and the streets never stay level.</p>
+      <div class="explore"><span class="explore-circle">↗</span><span>GO ON, LOOK AROUND<br><small>Drag to explore the city</small></span></div>
+    </main>
+    <div class="right-note"><span>SHANCHENG</span><i></i> A CITY IN LAYERS</div>
+    <div id="labels" aria-hidden="true"></div>
+    <aside class="location-card"><div class="card-top"><span>FIELD NOTES</span><span>01 / 03</span></div><div class="card-rule"></div><div class="card-content"><div class="card-symbol">⌁</div><div><h2 id="card-title">Where rivers meet</h2><p id="card-copy">Built into the hills above the Yangtze, Chongqing is a city of improbable layers.</p></div></div><div class="card-nav"><button id="prev" aria-label="Previous place">←</button><span id="card-index">01 — 03</span><button id="next" aria-label="Next place">→</button></div></aside>
+    <footer><div class="footer-left"><span class="live-dot"></span> A LITTLE WORLD, ALIVE <span class="footer-line"></span> MADE TO WANDER</div><div class="controls"><span><b>↔</b> DRAG TO ORBIT</span><span><b>⌁</b> SCROLL TO ZOOM</span><span><b>↗</b> RIGHT DRAG TO PAN</span></div><button id="reset" aria-label="Reset camera">↺ <span>RESET VIEW</span></button></footer>
+    <div class="loading" id="loading"><div class="loading-mark">✳</div><span>BUILDING A LITTLE WORLD</span></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

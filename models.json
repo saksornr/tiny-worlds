@@ -479,6 +479,19 @@
       "src": "worlds/usa-terra-6-1/index.html",
       "poster": "gallery/posters/usa-terra-6-1.jpg",
       "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JQBWABDlIM0rfi6PuuwAAAP7nJ/uQkGV0BsinCtIuGeu8YjYcpQUq4BR5kpIHvxVc++rc1oNANinaPlHReIAA"
+    },
+    {
+      "id": "china-terra-6-1",
+      "name": "Terra 6.1",
+      "set": "china",
+      "city": "Chongqing",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 8,
+      "src": "worlds/china-terra-6-1/index.html",
+      "poster": "gallery/posters/china-terra-6-1.jpg",
+      "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoYAA8APu1iqU2ppaQiMAgBMB2JYwAAWp/FOVg2txmuuggAAP7nVeZ3hIs/8Zp5frp+MC092uzhct0fr+ao2bA9cbuvCOtsnle1D7grVIHLblqaFCwUAAAA"
     }
   ]
 }
