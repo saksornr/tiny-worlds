@@ -492,6 +492,19 @@
       "src": "worlds/china-terra-6-1/index.html",
       "poster": "gallery/posters/china-terra-6-1.jpg",
       "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoYAA8APu1iqU2ppaQiMAgBMB2JYwAAWp/FOVg2txmuuggAAP7nVeZ3hIs/8Zp5frp+MC092uzhct0fr+ao2bA9cbuvCOtsnle1D7grVIHLblqaFCwUAAAA"
+    },
+    {
+      "id": "china-astra-6-2",
+      "name": "Astra 6.2",
+      "set": "china",
+      "city": "Suzhou",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 24,
+      "src": "worlds/china-astra-6-2/index.html",
+      "poster": "gallery/posters/china-astra-6-2.jpg",
+      "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZQDG9Bc78oMeafEt7ntAAP7n7hUOqwUK1X0FIwmzPuGibvlNvIVn1MUalqRrHiq7DdIOAomyybHagc4bsp1Gh2Jio6aoc3bRCyOeIdIK6DQA"
     }
   ]
 }

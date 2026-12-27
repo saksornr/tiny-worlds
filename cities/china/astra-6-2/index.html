@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>The Miniature Chinese City · Suzhou | Pocket Atlas</title>
+  <link rel="icon" href="./atlas.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="wordmark"><img src="./atlas.svg" alt="" width="35" height="35"><span>Pocket Atlas</span></div>
+      <span class="mast-divider"></span><span class="collection">The Miniature Chinese City</span>
+      <div class="top-actions">
+        <button id="sound" class="quiet-button" aria-pressed="false" title="Toggle canal ambience"><i data-icon="sound"></i><span>Sound off</span></button>
+        <span class="actions-rule"></span>
+        <button id="guide" class="quiet-button"><i data-icon="book"></i><span>Field guide</span></button>
+      </div>
+    </header>
+    <main class="stage" id="stage" aria-label="Interactive three-dimensional miniature of Suzhou">
+      <div id="scene"></div><canvas id="contours" aria-hidden="true"></canvas>
+      <section class="city-title">
+        <div class="eyebrow"><b></b> JIANGSU PROVINCE, CHINA</div>
+        <div class="city-name"><h1>Suzhou</h1><span class="seal" lang="zh" title="Suzhou">蘇<br>州</span></div>
+        <p>A city of gardens and canals.</p>
+      </section>
+      <div class="light-ui">
+        <button id="light-button" class="light-button" aria-expanded="false" aria-controls="light-menu"><i data-icon="sun"></i><span>Daylight</span><i data-icon="chevron"></i></button>
+        <div id="light-menu" class="light-menu" hidden></div>
+      </div>
+      <div id="pins" aria-label="Landmarks"></div>
+      <div class="camera-tools">
+        <button data-act="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button data-act="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        <span></span>
+        <button data-act="reset" title="Reset view" aria-label="Reset view"><i data-icon="frame"></i></button>
+        <button data-act="pins" title="Show or hide landmarks" aria-label="Show landmarks" aria-pressed="true"><i data-icon="pin"></i></button>
+      </div>
+      <div class="stage-meta"><div class="compass" aria-hidden="true"><b>N</b><div id="needle"></div></div><span>31°18′ N &nbsp; 120°35′ E</span></div>
+      <div class="hint"><i data-icon="orbit"></i><span class="desktop-hint">Drag to orbit <em>·</em> Scroll to zoom <em>·</em> Right-drag to pan</span><span class="touch-hint">Drag to orbit <em>·</em> Pinch to zoom</span></div>
+      <aside id="field-note" class="field-note" hidden><div><span id="note-kicker" class="eyebrow"></span><button id="note-close" aria-label="Close field note"><i data-icon="x"></i></button></div><h2 id="note-name"></h2><p id="note-text"></p><button id="follow-boat" class="follow-boat" hidden>Follow a sculling boat <i data-icon="arrow"></i></button></aside>
+      <div id="loading" role="status"><div class="loading-dot"></div><span>Opening the atlas…</span></div>
+    </main>
+    <nav class="view-dock" aria-label="Viewpoints">
+      <div class="dock-title"><div class="eyebrow">FIELD INDEX</div><h2>Viewpoints</h2></div>
+      <div class="views" id="views"></div>
+    </nav>
+  </div>
+  <dialog id="guide-dialog"><div class="guide-head"><div class="eyebrow"><b></b> POCKET ATLAS &nbsp; / &nbsp; FIELD GUIDE</div><button id="guide-close" aria-label="Close field guide"><i data-icon="x"></i></button></div><h2>Exploring Suzhou</h2><p class="intro">Follow the water through a miniature of Jiangnan. Choose a stop to look closer.</p><div id="guide-stops"></div><div class="guide-help"><i data-icon="orbit"></i><span>Drag to orbit, scroll to zoom, or right-drag to pan. On touchscreens, use two fingers to pan and pinch.</span></div></dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
