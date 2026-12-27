@@ -1,0 +1,146 @@
+:root {
+  --gold: #e8c87a;
+  --gold-dim: rgba(232, 200, 122, .55);
+  --cream: #f7ecd2;
+  --ink: #171423;
+  --panel: rgba(20, 16, 34, .78);
+  --panel-border: rgba(232, 200, 122, .38);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #171423;
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+#app, #app canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#app canvas { cursor: grab; }
+#app canvas:active { cursor: grabbing; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.eyebrow {
+  font-size: 10px; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--gold); font-weight: 700;
+}
+#titlePanel {
+  position: fixed; top: 16px; left: 16px; z-index: 10;
+  padding: 16px 20px 14px; max-width: 352px;
+  border-radius: 16px;
+}
+#titlePanel h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px; line-height: 1.02; font-weight: 700; margin: 6px 0 2px;
+  background: linear-gradient(180deg, #fff6dd, #eecf92 55%, #c99b4e);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 2px 14px rgba(238, 190, 110, .12);
+}
+#titlePanel .subtitle {
+  font-family: Georgia, serif; font-style: italic; font-size: 14px; color: #e9d9ae; margin-bottom: 8px;
+}
+#titlePanel .lede { font-size: 12.5px; line-height: 1.5; color: rgba(247, 236, 210, .82); }
+#titlePanel .hint {
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(232, 200, 122, .22);
+  font-size: 11px; letter-spacing: .02em; color: rgba(247, 236, 210, .62);
+}
+
+#infoCard {
+  position: fixed; right: 16px; bottom: 128px; z-index: 11;
+  width: 318px; max-width: calc(100vw - 32px); padding: 16px 18px 14px;
+}
+#infoCard h2 {
+  font-family: Georgia, serif; font-size: 23px; margin: 5px 0 6px; color: #ffeec0;
+}
+#infoCard p { font-size: 12.5px; line-height: 1.55; color: rgba(247, 236, 210, .86); }
+#infoClose {
+  position: absolute; top: 8px; right: 10px; background: none; border: none;
+  color: rgba(247, 236, 210, .6); font-size: 20px; cursor: pointer; line-height: 1;
+}
+#infoClose:hover { color: var(--gold); }
+#infoFly {
+  margin-top: 12px; background: linear-gradient(180deg, #e8c87a, #c49a48); color: #2a1e08;
+  border: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+}
+#infoFly:hover { filter: brightness(1.08); }
+
+#bottomStack {
+  position: fixed; left: 0; right: 0; bottom: 12px; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+  padding: 0 12px;
+}
+#landmarkChips {
+  pointer-events: auto; display: flex; gap: 6px; max-width: 100%;
+  overflow-x: auto; scrollbar-width: none; padding: 2px;
+}
+#landmarkChips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; white-space: nowrap; cursor: pointer;
+  background: rgba(20, 16, 34, .72); color: rgba(247, 236, 210, .88);
+  border: 1px solid rgba(232, 200, 122, .30); border-radius: 999px;
+  padding: 6px 12px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em;
+  backdrop-filter: blur(8px);
+  transition: all .18s ease;
+}
+.chip:hover { border-color: var(--gold); color: #ffeec0; transform: translateY(-1px); }
+.chip.active { background: linear-gradient(180deg, #e8c87a, #c49a48); color: #2a1e08; border-color: transparent; }
+
+#controlBar {
+  pointer-events: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+  padding: 8px 12px; border-radius: 999px; max-width: 100%;
+}
+.seg { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.seg button {
+  background: rgba(255, 255, 255, .05); color: rgba(247, 236, 210, .85);
+  border: 1px solid rgba(232, 200, 122, .22); border-radius: 999px;
+  padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: all .18s ease; font-family: inherit;
+}
+.seg button:hover { border-color: var(--gold); color: #ffeec0; }
+.seg button.active { background: linear-gradient(180deg, #e8c87a, #c49a48); color: #2a1e08; border-color: transparent; }
+.vr { width: 1px; height: 24px; background: rgba(232, 200, 122, .30); }
+
+#loader {
+  position: fixed; inset: 0; z-index: 50;
+  background: radial-gradient(ellipse at 50% 38%, #3a2b55 0%, #1d1730 55%, #120e20 100%);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .9s ease;
+}
+#loader.hidden { opacity: 0; pointer-events: none; }
+.loaderInner { text-align: center; max-width: 440px; padding: 20px; }
+.loaderCrow { color: var(--gold); font-size: 15px; letter-spacing: .5em; margin-bottom: 10px; }
+.loaderInner h2 {
+  font-family: Georgia, serif; font-size: 44px; color: #ffeec0; margin-bottom: 10px;
+}
+.loaderInner p { font-size: 13.5px; line-height: 1.6; color: rgba(247, 236, 210, .75); }
+.loaderBar {
+  margin: 22px auto 0; width: 230px; height: 5px; border-radius: 99px;
+  background: rgba(255, 255, 255, .12); overflow: hidden;
+}
+.loaderBar span {
+  display: block; height: 100%; width: 40%; border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: loadSlide 1.15s ease-in-out infinite;
+}
+@keyframes loadSlide { 0% { transform: translateX(-110%);} 100% { transform: translateX(600%);} }
+
+#errorBox {
+  position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 60;
+  background: #5d1d22; color: #ffd9d9; border: 1px solid #a04040; border-radius: 10px;
+  padding: 10px 16px; font-size: 12px; max-width: 90vw;
+}
+
+@media (max-width: 760px) {
+  #titlePanel { max-width: calc(100vw - 32px); padding: 12px 16px 10px; }
+  #titlePanel h1 { font-size: 30px; }
+  #titlePanel .lede { display: none; }
+  #infoCard { bottom: 150px; }
+  .vr { display: none; }
+}

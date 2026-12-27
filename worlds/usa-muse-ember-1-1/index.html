@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Miniature American City — New Orleans</title>
+  <script type="module" crossorigin src="./assets/index-DM6oC7B3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CMA0i666.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <header class="panel" id="titlePanel">
+    <div class="eyebrow">★ The Miniature American City ★</div>
+    <h1>New Orleans</h1>
+    <div class="subtitle">Louisiana · The Crescent City · Est. 1718</div>
+    <p class="lede">A hand-built tabletop diorama: French Quarter balconies, live oaks in
+    Spanish moss, Congo Square drums, streetcars, a turning sternwheeler — and the whole
+    city glowing at golden hour on the Mississippi.</p>
+    <div class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Click a landmark</div>
+  </header>
+
+  <aside class="panel" id="infoCard" hidden>
+    <button id="infoClose" aria-label="Close">×</button>
+    <div class="eyebrow" id="infoSub">Welcome</div>
+    <h2 id="infoTitle">Bienvenue!</h2>
+    <p id="infoDesc">Click the Cathedral, Café du Monde, the Natchez steamboat — or any landmark
+    chip below — and the camera will take you there.</p>
+    <button id="infoFly">Fly there →</button>
+  </aside>
+
+  <div id="bottomStack">
+    <nav id="landmarkChips" aria-label="Landmarks"></nav>
+    <div class="panel" id="controlBar">
+      <div class="seg" id="moodSeg" role="group" aria-label="Time of day">
+        <button data-mood="day">☀ Day</button>
+        <button data-mood="golden" class="active">☼ Golden hour</button>
+        <button data-mood="night">☾ Night</button>
+      </div>
+      <div class="vr"></div>
+      <div class="seg views" role="group" aria-label="Views">
+        <button data-view="overview">Overview</button>
+        <button data-view="jackson">Jackson Sq</button>
+        <button data-view="river">Riverfront</button>
+        <button data-view="bourbon">Bourbon St</button>
+        <button data-view="garden">Garden District</button>
+      </div>
+      <div class="vr"></div>
+      <div class="seg toggles" role="group" aria-label="Options">
+        <button id="btnLabels" class="active" aria-pressed="true">Labels</button>
+        <button id="btnOrbit" class="active" aria-pressed="true">Auto-orbit</button>
+        <button id="btnFollow" aria-pressed="false">Ride streetcar</button>
+        <button id="btnJazz" aria-pressed="false">♪ Jazz</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loader">
+    <div class="loaderInner">
+      <div class="loaderCrow">⚜ ⚜ ⚜</div>
+      <h2>New Orleans</h2>
+      <p>Building the Crescent City — hanging the moss, oiling the streetcar, warming the beignets…</p>
+      <div class="loaderBar"><span></span></div>
+    </div>
+  </div>
+  <div id="errorBox" hidden></div>
+
+</body>
+</html>

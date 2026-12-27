@@ -454,6 +454,18 @@
       "src": "worlds/china-deepseek-v4-1-flash/index.html",
       "poster": "gallery/posters/china-deepseek-v4-1-flash.jpg",
       "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoYAA8APu1iqk2ppaQiMAgBMB2JQBOgA4ZjatMujsY6VEnj7IAA/svtHRD1ycUMALFgD2lHo5+CQznqHLStRarVuZN66YsVqicR9tD3Yq5d9Y8/yTO7+yZ7mvl3g9izJsK8g4HmELiq5sgcAAA="
+    },
+    {
+      "id": "usa-muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "set": "usa",
+      "city": "New Orleans",
+      "logo": "muse",
+      "via": "OpenCode",
+      "minutes": 13,
+      "src": "worlds/usa-muse-ember-1-1/index.html",
+      "poster": "gallery/posters/usa-muse-ember-1-1.jpg",
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYAA8APu1iqU2ppaQiMAgBMB2JZgC7MoGv/gPfI81yFCCvzpwA/tj8ZmeDHfBn6RVBCFAgrDxBvjJ6jP/QngVuK2Sor58VUln10GYFr0ogUqDbbaqFr29aqmwGyyqazwPVCW/O//SjawUEhRjHijFK3i1vUmBNgAA="
     }
   ]
 }
