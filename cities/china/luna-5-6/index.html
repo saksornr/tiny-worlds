@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e2b3b" />
+    <title>Guilin — A Miniature Chinese City</title>
+  </head>
+  <body>
+    <main class="experience" id="experience">
+      <div class="scene-shell">
+        <canvas id="scene" aria-label="Interactive 3D miniature of Guilin, China"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+
+        <header class="topbar">
+          <div class="brand-lockup">
+            <div class="brand-mark">桂</div>
+            <div>
+              <p class="eyebrow">A TABLETOP TRAVEL NOTE</p>
+              <h1>Guilin <span>/</span> 桂林</h1>
+            </div>
+          </div>
+          <div class="topbar-note">
+            <span class="live-dot"></span>
+            <span id="weatherLabel">LI RIVER · 27°C</span>
+          </div>
+        </header>
+
+        <section class="hero-copy" aria-label="Scene introduction">
+          <p class="eyebrow accent">SOUTH CHINA · GUANGXI</p>
+          <h2>Where the river<br /><em>makes the mountains.</em></h2>
+          <p class="intro">A tiny evening walk through a city shaped by water, limestone, and the slow glow of lanterns.</p>
+        </section>
+
+        <aside class="city-facts" aria-label="Guilin facts">
+          <div class="fact-row"><span>01</span><strong>LI RIVER</strong><small>碧水</small></div>
+          <div class="fact-row"><span>02</span><strong>KARST COUNTRY</strong><small>奇峰</small></div>
+          <div class="fact-row"><span>03</span><strong>OSMANTHUS CITY</strong><small>桂香</small></div>
+        </aside>
+
+        <div class="scene-tip" id="sceneTip">
+          <span class="tip-icon">✦</span>
+          <span>DRAG TO ORBIT · SCROLL TO DIVE IN</span>
+        </div>
+
+        <div class="hotspot-card" id="hotspotCard" aria-live="polite">
+          <button class="close-hotspot" id="closeHotspot" aria-label="Close landmark details">×</button>
+          <p class="eyebrow accent" id="hotspotKicker">LANDMARK</p>
+          <h3 id="hotspotTitle">Sun &amp; Moon Pagodas</h3>
+          <p id="hotspotText">Two lakeside towers hold the last warm light over Shanhu Lake.</p>
+          <div class="hotspot-rule"></div>
+          <span class="hotspot-coordinate" id="hotspotCoord">25.27° N · 110.29° E</span>
+        </div>
+
+        <nav class="controls" aria-label="Scene controls">
+          <button class="control-button active" id="dayButton" type="button"><span class="control-icon">☼</span><span>GOLDEN HOUR</span></button>
+          <button class="control-button" id="nightButton" type="button"><span class="control-icon">☾</span><span>MOONLIGHT</span></button>
+          <button class="control-button" id="tourButton" type="button"><span class="control-icon">↻</span><span>AUTO TOUR</span></button>
+        </nav>
+
+        <div class="bottom-rail">
+          <div class="rail-caption"><span class="rail-line"></span><span>GUANGXI, CHINA</span></div>
+          <div class="rail-stats">
+            <div><strong>1:280</strong><span>MINIATURE SCALE</span></div>
+            <div><strong id="timeLabel">18:42</strong><span>LOCAL LIGHT</span></div>
+            <div><strong>12.3 km</strong><span>RIVER IN FRAME</span></div>
+          </div>
+        </div>
+
+        <div class="map-pin pin-pagodas" data-hotspot="pagodas"><span></span><b>01</b></div>
+        <div class="map-pin pin-elephant" data-hotspot="elephant"><span></span><b>02</b></div>
+        <div class="map-pin pin-market" data-hotspot="market"><span></span><b>03</b></div>
+
+        <div class="scroll-cue"><span>EXPLORE THE TINY CITY</span><i></i></div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
