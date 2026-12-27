@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node tools/build-site.mjs",
+  "outputDirectory": "gallery-dist",
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {

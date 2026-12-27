@@ -27,6 +27,14 @@ The homepage zooms through the results in steps:
 
 Inside a world, the switch opens the same model's world for the other prompt.
 
+## Deployment build
+
+Vercel runs `node tools/build-site.mjs` and serves only `gallery-dist/`. Run the same command locally and preview with `python3 -m http.server 8000 --directory gallery-dist`. The output directory is recreated on each build.
+
+For a batch, add all submissions locally, verify the packaged gallery, then push once. Place new standalone runtime files under `worlds/<id>/` before using `--static`. Keep the original projects under `cities/`. Missing manifest entry points fail the build.
+
+The deployment omits source maps, unused Three.js examples and duplicate WOFF fallbacks where WOFF2 is available. If the Grok 4.7 Chongqing text changes, regenerate its deployment font using `python3 tools/subset-chongqing.py` with fontTools installed and commit the updated subset. The original font stays in the model's build.
+
 ## Add a model
 
 Put the build in its own folder here, then run

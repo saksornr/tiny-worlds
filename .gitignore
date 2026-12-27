@@ -9,3 +9,5 @@ cities/**/dist/
 cities/**/.tmp/
 cities/**/.local/
 cities/**/.cache/
+
+/gallery-dist/
