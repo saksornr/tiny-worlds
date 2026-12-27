@@ -636,6 +636,19 @@
       "src": "worlds/china-luna-5-6/index.html",
       "poster": "gallery/posters/china-luna-5-6.jpg",
       "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdMoR4GCPb1eDAoyyQQAAA1unPcP0yPaieRJ0e8h0JwnIGtlTTcqM6Z7zjjPnIlSvpIdWbH31tT8uifiXLSaw8fIdo3NjBxO7DxAA="
+    },
+    {
+      "id": "usa-grok-4-6",
+      "name": "Grok 4.6",
+      "set": "usa",
+      "city": "New Orleans",
+      "logo": "grok",
+      "via": "Grok Build",
+      "effort": "xhigh",
+      "minutes": 11,
+      "src": "worlds/usa-grok-4-6/index.html",
+      "poster": "gallery/posters/usa-grok-4-6.jpg",
+      "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCxG1yB3MGKi6vIESiqj1IAAP7Myq+ZoX6k1QvdcpXODn8wTlRL7Ous/LVp86RN7lo07PnXkz9fniKf3AotGtrrGTe9Q2PKrCjL5BiJlq3G48aHf81WYpLANyNZQHn9I+e23/DST3w8O7cv4dPqT9VzTgAA"
     }
   ]
 }

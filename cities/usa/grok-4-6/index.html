@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Miniature American City — New Orleans</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="labels"></div>
+
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <div id="loader">
+        <p>Setting the table in the French Quarter…</p>
+      </div>
+
+      <header class="plaque" id="plaque">
+        <p class="kicker">The Miniature American City</p>
+        <h1>New Orleans</h1>
+        <p class="sub">The Crescent City · Louisiana</p>
+        <p class="rule"></p>
+        <p class="blurb">
+          A living diorama of the French Quarter at golden hour — iron lace,
+          streetcars, riverboats, and a brass band that never quite quits.
+        </p>
+      </header>
+
+      <div class="hint" id="hint">
+        Drag to orbit · Scroll to zoom · 1–6 landmarks · [ ] time of day
+      </div>
+
+      <aside class="legend" id="legend">
+        <button type="button" data-focus="cathedral">Cathedral</button>
+        <button type="button" data-focus="square">Jackson Square</button>
+        <button type="button" data-focus="cafe">Café du Monde</button>
+        <button type="button" data-focus="jazz">Jazz Corner</button>
+        <button type="button" data-focus="river">The River</button>
+        <button type="button" data-focus="streetcar">Streetcar</button>
+      </aside>
+
+      <footer class="dock">
+        <label class="tod">
+          <span id="tod-name">Golden Hour</span>
+          <input id="tod" type="range" min="0" max="1000" value="740" />
+        </label>
+        <div class="toggles">
+          <button type="button" id="auto-rotate" class="on" title="Idle orbit">Orbit</button>
+          <button type="button" id="labels-toggle" class="on" title="Landmark labels">Labels</button>
+          <button type="button" id="parade" title="Cue the second line">Second Line</button>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
