@@ -466,6 +466,19 @@
       "src": "worlds/usa-muse-ember-1-1/index.html",
       "poster": "gallery/posters/usa-muse-ember-1-1.jpg",
       "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYAA8APu1iqU2ppaQiMAgBMB2JZgC7MoGv/gPfI81yFCCvzpwA/tj8ZmeDHfBn6RVBCFAgrDxBvjJ6jP/QngVuK2Sor58VUln10GYFr0ogUqDbbaqFr29aqmwGyyqazwPVCW/O//SjawUEhRjHijFK3i1vUmBNgAA="
+    },
+    {
+      "id": "usa-terra-6-1",
+      "name": "Terra 6.1",
+      "set": "usa",
+      "city": "New Orleans",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 8,
+      "src": "worlds/usa-terra-6-1/index.html",
+      "poster": "gallery/posters/usa-terra-6-1.jpg",
+      "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JQBWABDlIM0rfi6PuuwAAAP7nJ/uQkGV0BsinCtIuGeu8YjYcpQUq4BR5kpIHvxVc++rc1oNANinaPlHReIAA"
     }
   ]
 }
