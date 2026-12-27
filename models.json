@@ -609,6 +609,20 @@
       "src": "worlds/usa-luna-6/index.html",
       "poster": "gallery/posters/usa-luna-6.jpg",
       "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBACdASoYAA8APu1iqk2ppaQiMAgBMB2JQBOmUAS2orWlyvfir3BWwR+GAAD+6dgxquRaGKAFF0cFIud1jpll2DaZTGtU5y2FJYwU/5ZGLwcoOI9gGko0nWh7sUiFxbBp7Zc/g948KQco+2cBypS9Kyy9jUd9dKFkDgAA"
+    },
+    {
+      "id": "china-luna-6",
+      "note": "The rivers are not visible in the opening view.",
+      "name": "Luna 6",
+      "set": "china",
+      "city": "Chongqing",
+      "logo": "openai",
+      "via": "Codex",
+      "effort": "xhigh",
+      "minutes": 15,
+      "src": "worlds/china-luna-6/index.html",
+      "poster": "gallery/posters/china-luna-6.jpg",
+      "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABwAwCdASoYAA8APu1iqk2ppaQiMAgBMB2JZwAAW/EWpvPP5kAA/uy8sj4XlsmfDpuTz2MfpvXQATUrl0VI+i5lDFrA/koweorsadAAAAA="
     }
   ]
 }

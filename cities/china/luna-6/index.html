@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101f2a" />
+    <meta name="description" content="A tiny living Chongqing, suspended between two rivers." />
+    <title>The Miniature Chinese City — Chongqing</title>
+  </head>
+  <body>
+    <main id="experience" aria-label="Interactive miniature of Chongqing">
+      <div id="canvas-wrap"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="brand-copy">
+          <div class="eyebrow">A LIVING CITY, IN MINIATURE</div>
+          <h1>The Miniature<br /><em>Chinese City</em></h1>
+        </div>
+      </header>
+
+      <section class="location-card" aria-label="Selected city">
+        <div class="location-overline"><span class="live-dot"></span> FIELD STUDY  ·  NO. 01</div>
+        <div class="city-name"><span class="hanzi">重庆</span><span class="city-divider"></span><span>CHONG<br />QING</span></div>
+        <p>Where two rivers meet<br />and the city climbs the clouds.</p>
+        <div class="coordinates">29°33′N &nbsp; 106°34′E</div>
+      </section>
+
+      <aside class="landmark-card" aria-label="Landmarks in the miniature">
+        <div class="card-heading"><span>ATLAS NOTES</span><span class="card-index">CQ · 29</span></div>
+        <ul>
+          <li><i class="landmark-icon rivers"></i><span><b>Two rivers</b><small>Yangtze × Jialing</small></span></li>
+          <li><i class="landmark-icon stairs"></i><span><b>Hongyadong</b><small>Cliffside stilt houses</small></span></li>
+          <li><i class="landmark-icon rail"></i><span><b>Mountain transit</b><small>Monorail & cableway</small></span></li>
+        </ul>
+        <div class="card-footer"><span>HILLSIDE CITY</span><span>29.56° / 106.55°</span></div>
+      </aside>
+
+      <div class="scene-caption"><span class="caption-line"></span><span>CHAO TIAN MEN</span><span class="caption-dot">·</span><span>THE CONFLUENCE</span></div>
+
+      <div class="control-dock">
+        <div class="interaction-hint"><span class="mouse-icon"><i></i></span><span><b>EXPLORE THE CITY</b><small>Drag to orbit &nbsp;·&nbsp; right drag to pan &nbsp;·&nbsp; scroll to zoom</small></span></div>
+        <div class="dock-actions">
+          <button id="mood-toggle" class="mood-button" type="button" aria-label="Switch to daylight">
+            <span class="mood-icon">☼</span><span class="mood-label">DAYLIGHT</span>
+          </button>
+          <button id="reset-view" class="reset-button" type="button" aria-label="Reset camera view" title="Reset view">↺</button>
+        </div>
+      </div>
+
+      <div class="corner-note">A SMALL WORLD<br />WITH A BIG HEART <span>✳</span></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
