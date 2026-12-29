@@ -135,7 +135,6 @@ function listen() {
     previewsBtn.addEventListener('pointerdown', warm);
     previewsBtn.addEventListener('focus', warm);
   }
-  addEventListener('resize', fit);
   document.addEventListener('visibilitychange', () => { if (document.hidden) sleep(); });
 }
 
@@ -212,19 +211,6 @@ function prefetchWorld(m) {
   document.head.append(el('link', { rel: 'prefetch', as: 'document', href: m.src }));
 }
 
-// Choose the column count that shows every model on one screen with the squarest cells.
-function fit() {
-  const w = innerWidth, h = innerHeight - $('#bar').offsetHeight - (phone.matches ? 86 : 14), n = models.length;
-  let best;
-  for (let c = 2; c <= Math.max(2, Math.floor(w / (w < 600 ? 92 : 118))); c++) {
-    const r = Math.ceil(n / c), ratio = (w / c) / Math.max(116, h / r);
-    const score = Math.abs(Math.log(ratio / (w < 600 ? .75 : 1.15))) + (r * c - n) / n * 3 + (h / r < 116 ? 2 : 0);
-    if (!best || score < best.score) best = { c, r, score };
-  }
-  grid.style.setProperty('--cols', best.c);
-  grid.style.setProperty('--rows', best.r);
-}
-
 function read() {
   const h = decodeURIComponent(location.hash.slice(1));
   const [, city, previews] = h.match(/^(?:(usa|china)(?:\/|$))?(previews)?$/) ?? [];
@@ -260,6 +246,7 @@ function tag() {
 
 function draw() {
   const { level, ids } = state, full = ids.length > 0;
+  const changingSet = state.set !== set;
   use(state.set);
   document.body.dataset.level = level;
   if (ids[0]) last = ids[0];
@@ -279,7 +266,6 @@ function draw() {
   document.title = (full ? ids.map(id => byId[id].name).join(' and ') + ' · ' : '') + SETS[set].title;
   paper(byId[last]);
   current();
-  fit();
   if (level === 'wall') {
     hydrateWall(last);
     const cell = byId[last].src ? grid.querySelector(`[data-id="${CSS.escape(last)}"]`) : grid.querySelector('.lost');
@@ -287,7 +273,11 @@ function draw() {
     if (started) cell.querySelector('.open')?.focus({ preventScroll: true });
   } else {
     scrollTo({ top: 0, behavior: 'instant' });
-    if (started && level === 'index') grid.querySelector(`[data-id="${CSS.escape(last)}"] .open`).focus({ preventScroll: true });
+    if (started && level === 'index' && !changingSet) {
+      const button = grid.querySelector(`[data-id="${CSS.escape(last)}"] .open`);
+      button.focus({ preventScroll: true });
+      button.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
   }
   started = true;
 }

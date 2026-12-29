@@ -74,30 +74,32 @@ h1 a{color:inherit;text-decoration:none}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Level 1: a home screen */
-[data-level=index] #grid{padding:var(--bar) var(--gap) var(--gap);grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(116px,calc((100svh - var(--bar) - var(--gap) - var(--foot,0px))/var(--rows)))}
+/* Keep tile sizes consistent across sets as the gallery grows. */
+[data-level=index] #grid{--cols:6;padding:var(--bar) var(--gap) var(--gap);grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+@media(max-width:1180px){[data-level=index] #grid{--cols:5}}
+@media(max-width:900px){[data-level=index] #grid{--cols:4}}
+@media(max-width:640px){[data-level=index] #grid{--cols:3}}
+@media(max-width:480px){[data-level=index] #grid{--cols:2}}
+[data-level=index] .cell{container-type:inline-size}
 [data-level=index] .lost,[data-level=wall] .off,[data-level=index] .view,[data-level=index] .add,[data-level=index] .label small{display:none}
-[data-level=index] .label{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.3vh,13px);text-align:center;padding:0 4px}
-[data-level=index] .icon{--p:clamp(62px,min(11.5vh,8vw),112px);position:relative;flex:none;width:var(--p);height:var(--p);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+[data-level=index] .label{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.3vh,13px);text-align:center;padding:12px 4px}
+[data-level=index] .icon{--p:min(78cqi,190px);position:relative;flex:none;width:var(--p);height:var(--p);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
 .tiny{display:none}
 [data-level=index] .tiny{display:block;width:100%;height:100%;object-fit:cover;border-radius:26%;background:var(--blur) center/cover;box-shadow:0 0 0 1px #ffffff8c,0 8px 20px #0b1a2a30}
 [data-level=index] .tiny+.plate{position:absolute;right:-6%;bottom:-6%;width:38%;height:38%;--m:calc(var(--p)*.23);box-shadow:0 0 0 1px #0b1a2a14,0 2px 6px #0b1a2a40;background:#fff}
 [data-level=index] .plate:only-child{width:100%;height:100%;--m:calc(var(--p)*.5)}
 @supports(corner-shape:squircle){[data-level=index] .tiny{border-radius:44%;corner-shape:squircle}}
-[data-level=index] .label strong{font-size:clamp(12px,1.05vw,16px);line-height:1.2;text-wrap:balance}
+[data-level=index] .label strong{font-size:15px;line-height:1.2;text-wrap:balance}
 @media(hover:hover){[data-level=index] .cell:hover .icon{transform:scale(1.1)}}
 [data-level=index] .cell:active .icon{transform:scale(.93)}
-[data-level=index] .open{border-radius:var(--r)}
+[data-level=index] .open{border-radius:var(--r);scroll-margin:var(--bar) 0 var(--foot,0px)}
 [data-level=index] .off .plate{opacity:.5}[data-level=index] .off .mark{filter:grayscale(1)}
 [data-level=index] .off strong{color:var(--soft);font-weight:500}
 [data-level=index] .off .label small{display:block;font-size:12px;color:var(--soft)}
 
-[data-level=index] .label>span:last-child{height:2.5em;font-size:clamp(12px,1.05vw,16px)}
-/* The city sets have fewer models, so everything is larger, with the chosen city under the name. */
+[data-level=index] .label>span:last-child{min-height:2.9em}
 .city{display:none}
-body:not([data-set=garden])[data-level=index] .icon{--p:clamp(84px,min(21vh,15vw),190px)}
-body:not([data-set=garden])[data-level=index] .city{display:block;font-size:13px;line-height:1.4;color:var(--soft)}
-body:not([data-set=garden])[data-level=index] .label strong{font-size:15px}
-body:not([data-set=garden])[data-level=index] .label>span:last-child{height:auto;min-height:2.9em}
+[data-level=index] .city{display:block;font-size:13px;line-height:1.4;color:var(--soft)}
 
 /* Level 2: two rows of three. The whole picture shows, with its caption underneath. */
 html:has([data-level=wall]){scroll-snap-type:y proximity;scroll-padding-top:var(--bar)}
@@ -191,7 +193,7 @@ pre{margin:0;padding:4px 28px 28px;overflow:auto;font:inherit;line-height:1.5;wh
   .lead:has(.step){justify-self:stretch;padding:0}
   #crumb{flex:1;gap:4px}#crumb .step{width:44px;height:44px}#crumb .name{flex:1}#crumb .name select{width:100%;font-size:15px}#crumb .plate{margin:0}
   [data-level=index] #grid{padding-bottom:calc(var(--foot) + 8px)}
-  [data-level=index] .label>span:last-child{font-size:12px}
+  [data-level=index] .label strong{font-size:14px}
   [data-level=wall] #grid{grid-template-columns:minmax(0,1fr);padding-bottom:calc(var(--foot) + 8px);grid-auto-rows:calc((100vw - 20px)*.625 + var(--cap))}
   [data-level=wall] .lost{grid-row-end:span 1}
   .add{height:40px;bottom:9px}

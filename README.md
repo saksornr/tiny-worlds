@@ -20,7 +20,7 @@ Every model gets the same prompt. There are three, and the switch at the top rig
 
 The homepage zooms through the results in steps:
 
-1. **Models** shows a small picture, logo and name for each, on one screen.
+1. **Models** uses the same responsive grid for Garden, China and USA. Scroll to see more models.
 2. **Previews** shows six at a time (2 rows, 3 columns) and scrolls to the rest. Rest the pointer on one to run it in place. Models that didn’t finish are listed at the end.
 3. **World** opens one world. Its name is a menu of every model. The arrow keys move between models and Escape steps back.
 4. **Compare** asks for two worlds and runs them side by side. Phones show one at a time, with a switch. The address can be shared, for example `#opus5-6+sonnet5-6`. Only worlds from the same prompt can be compared.
