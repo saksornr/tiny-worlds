@@ -712,6 +712,114 @@
       "src": "worlds/china-sonnet-5-6/index.html",
       "poster": "gallery/posters/china-sonnet-5-6.jpg",
       "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCdMoMrZDXX3npDpT6PcxEAB4AA/szSRafTnU6vCq8wM+KDXJn3rtOWcwGHgNCGDS0QbT6hcfRJJZjOuwh1hEHo5sAnPCdSLDyB8Ul5iPRnJTjGHnAU93aZ7Q0RAZ02HaQly5sBqmJysrAJfmdOgSfWAAAA"
+    },
+    {
+      "id": "china-muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "set": "china",
+      "city": "Chongqing",
+      "logo": "muse",
+      "via": "OpenCode",
+      "minutes": 20,
+      "src": "worlds/china-muse-ember-1-1/index.html",
+      "poster": "gallery/posters/china-muse-ember-1-1.jpg",
+      "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBACdASoYAA8APu1iqU2ppaQiMAgBMB2JbACdLpXTAAGFYbhpK65zwG8AwAD6YNymabNpqKHnnWAVqBXQDdsuUJRy8SqGZULjllJ59xOij5spjq0tvXP4qUmRcI9NT4FNKVPks0oZQxGsolziKkMy2Eb1KP6SZ0l+8c6i3eHqJfbjg3E+z7SUZya0cE+9j9Z+HgQifguHTIl/GQAAAA=="
+    },
+    {
+      "id": "usa-flint-1-1",
+      "name": "Flint 1.1",
+      "set": "usa",
+      "city": "Santa Fe",
+      "logo": "opencode",
+      "via": "OpenCode",
+      "minutes": 22,
+      "src": "worlds/usa-flint-1-1/index.html",
+      "poster": "gallery/posters/usa-flint-1-1.jpg",
+      "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYAA8APu1kqU2ppaQiMAgBMB2JZTuAHkw38Jx6MlNt2NQAAP7vMgWoBpJa7CjAbPx45EHOM6G6I8xNW5Co4TDrMN48ppZSepETRQd7Ibq5i6vNiv9uR2oKfwXu45n5ztdUP7fiP5MSUX3ZssXGMu5NR60+Ez4SHVqIeBxDJpzrGBEinfwAAA=="
+    },
+    {
+      "id": "china-flint-1-1",
+      "name": "Flint 1.1",
+      "set": "china",
+      "city": "Zhujiajiao",
+      "logo": "opencode",
+      "via": "OpenCode",
+      "minutes": 35,
+      "src": "worlds/china-flint-1-1/index.html",
+      "poster": "gallery/posters/china-flint-1-1.jpg",
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JQBakKAAW2aLioF6AAAD+xVRiXGZhTOHdVFh732kAVtMKAgxGV8Os2oTSlB2kf+zsNsEOgFu+iq57A2wQVjS6cwQAAA=="
+    },
+    {
+      "id": "usa-big-pickle",
+      "name": "Big Pickle",
+      "set": "usa",
+      "city": "Savannah",
+      "logo": "opencode",
+      "via": "OpenCode",
+      "minutes": 29,
+      "src": "worlds/usa-big-pickle/index.html",
+      "poster": "gallery/posters/usa-big-pickle.jpg",
+      "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYAA8APu1iqU2ppaQiMAgBMB2JQAALU0fo98j2MaS5HZQAAP7T21xf1DSJxoOaTwOWJG87Iw6keMoU3OMDK0cQ5Sh2X08lLsEOuFbAN7hsvjkVXsyaMi/kpWisEWF6sZYZW0EsQvqKambmmqZl/6E5dZa27Ua5YAA="
+    },
+    {
+      "id": "china-big-pickle",
+      "name": "Big Pickle",
+      "set": "china",
+      "city": "Guilin",
+      "logo": "opencode",
+      "via": "OpenCode",
+      "minutes": 11,
+      "src": "worlds/china-big-pickle/index.html",
+      "poster": "gallery/posters/china-big-pickle.jpg",
+      "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCsAB5tXFEazxoDD4AA/udTjigXnxlbClIqoxM/iDbFP9UAnMseTPsCbrBIV1KLNiyf9FvlQUt3g4Hj+eEzWNYj9n1iSm/bRWlxs9ZNlYaWASq2Z7XvE0KNmH2yMUGAWGBVxvkelrDq4ZYtai6tXizUOABFlEIMhAAA"
+    },
+    {
+      "id": "usa-iceman",
+      "name": "Iceman",
+      "set": "usa",
+      "city": "Savannah",
+      "logo": "opencode",
+      "via": "OpenCode",
+      "minutes": 17,
+      "src": "worlds/usa-iceman/index.html",
+      "poster": "gallery/posters/usa-iceman.jpg",
+      "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JYwCw7B6C29QUsENmOeAA/rdefZs+N6PVO2LVwRAMZHE4fBC1qdQJQnUj0kwgrUpXJ+kZmfX/Xbheae02sojXctTtYUV21tV+z6Kn9jXH2VPjwoAwbEuJIAA="
+    },
+    {
+      "id": "china-iceman",
+      "name": "Iceman",
+      "set": "china",
+      "city": "Lijiang",
+      "logo": "opencode",
+      "via": "OpenCode",
+      "minutes": 15,
+      "src": "worlds/china-iceman/index.html",
+      "poster": "gallery/posters/china-iceman.jpg",
+      "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JQBWABDvhI7NZY3zalrkooAD+6oSBWk4DJYjlpKqnjNvwaZ3iVISE/rS2ZJB8rv9ThoxOTbG1FdGH8NFzmWASws3SGi2b9/z6HwpJbJQ679xc8VPcZkvbNhRFuvvLESc1be2gyDSSiAAA"
+    },
+    {
+      "id": "usa-hy4-1-flash",
+      "name": "Hy4.1 Flash",
+      "set": "usa",
+      "city": "New Orleans",
+      "logo": "hunyuan",
+      "via": "OpenCode",
+      "minutes": 30,
+      "src": "worlds/usa-hy4-1-flash/index.html",
+      "poster": "gallery/posters/usa-hy4-1-flash.jpg",
+      "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZACdABuvfUrNlTECgdQfMADeXud5/LpK0TwFyOs1VefRI3iensuAnlwpNroWGkzZ1APnj0V+qROOlqY4/Do5K/uB/ksD85EUex/o+lR9FaIRzafFm3vScvTr645jYaTe350/wFQrNu7KfvaWJnKa6gSx7hbAEeU5XjIAAAA="
+    },
+    {
+      "id": "china-hy4-1-flash",
+      "name": "Hy4.1 Flash",
+      "set": "china",
+      "city": "Chongqing",
+      "logo": "hunyuan",
+      "via": "OpenCode",
+      "minutes": 73,
+      "src": "worlds/china-hy4-1-flash/index.html",
+      "poster": "gallery/posters/china-hy4-1-flash.jpg",
+      "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYAA8APu1kqU4ppaOiMAgBMB2JZgC7MoABOtnfQCpsQJdSAAD+zFS3BaJjy0spjF74qNVERByysgJ53ImW5hJ5ccEkxolrwkaBlctAbq8bv4JaDlWaVYcjl4wDsEKM08JTKOios1H8ZfQeFAWU3vIAAAA="
     }
   ]
 }

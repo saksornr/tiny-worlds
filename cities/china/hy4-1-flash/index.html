@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重庆 · The Miniature Mountain City</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23121c33'/><text x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2c477' font-family='serif'>渝</text></svg>" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="canvas-host"></div>
+
+  <div id="loading">
+    <div class="load-inner">
+      <div class="load-glyph">重 庆</div>
+      <div class="load-sub">THE MINIATURE MOUNTAIN CITY</div>
+      <div class="load-bar"><div id="load-fill"></div></div>
+      <div class="load-note" id="load-note">正在搭建山城 · Building the 8D city…</div>
+    </div>
+  </div>
+
+  <div id="hud">
+    <header id="title-card">
+      <div class="title-row">
+        <span class="seal">山城</span>
+        <h1>重庆</h1>
+      </div>
+      <div class="title-en">CHONGQING</div>
+      <div class="title-tag">两江交汇 · 八D魔幻之城 · A miniature world on a table</div>
+      <div class="title-clock"><span id="clock-icon">◐</span> <span id="clock-label">蓝调时刻 · Blue Hour</span> <span id="clock-time">18:50</span></div>
+    </header>
+
+    <aside id="control-panel">
+      <div class="panel-head"><span>光 影</span><small>LIGHT &amp; MOOD</small></div>
+      <input id="time-slider" type="range" min="0" max="24" step="0.05" value="18.8" aria-label="Time of day" />
+      <div class="presets">
+        <button data-time="6.5">清晨</button>
+        <button data-time="12">正午</button>
+        <button data-time="17.2">鎏金</button>
+        <button data-time="18.8" class="active">蓝调</button>
+        <button data-time="22">夜色</button>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="toggles">
+        <button id="btn-orbit" class="tog" title="自动环绕 (Space)">⟳ 自动环绕</button>
+        <button id="btn-labels" class="tog on" title="地标标注 (L)">◈ 地标标注</button>
+        <button id="btn-lanterns" class="tog on" title="放天灯 (K)">✦ 放天灯</button>
+        <button id="btn-mist" class="tog on" title="江雾">☁ 江 雾</button>
+        <button id="btn-sound" class="tog" title="环境声">♪ 环境声</button>
+      </div>
+    </aside>
+
+    <div id="hotspots"></div>
+    <div id="info-card" class="hidden">
+      <button id="info-close" aria-label="Close">×</button>
+      <div class="info-zh" id="info-zh"></div>
+      <div class="info-en" id="info-en"></div>
+      <p id="info-text"></p>
+    </div>
+
+    <nav id="camera-bar">
+      <button data-view="overview" class="active">全景</button>
+      <button data-view="hongyadong">洪崖洞</button>
+      <button data-view="liziba">李子坝</button>
+      <button data-view="bridge">千厮门大桥</button>
+      <button data-view="cableway">长江索道</button>
+      <button data-view="jiefangbei">解放碑</button>
+      <button data-view="shibati">十八梯</button>
+      <button data-view="river">江面</button>
+    </nav>
+
+    <div id="hint">拖拽旋转 · 滚轮缩放 · 右键平移 · 点击地标 explore</div>
+    <div id="fps"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

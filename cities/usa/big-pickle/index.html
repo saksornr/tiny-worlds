@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Miniature American City — Savannah, Georgia</title>
+    <meta name="description" content="A living miniature 3D diorama of Savannah, Georgia. Explore its squares, riverfront, live oaks, and charming streets." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <div class="overlay ui-top">
+        <div class="brand-card">
+          <p class="eyebrow">The Miniature American City</p>
+          <h1>Savannah, <span>Georgia</span></h1>
+          <p class="tagline">A tiny living diorama of moss-draped squares, riverfront brick, and golden southern light.</p>
+        </div>
+      </div>
+
+      <div class="overlay ui-left">
+        <div class="info-card">
+          <div class="info-row">
+            <span class="dot"></span>
+            <div>
+              <p class="label">You are exploring</p>
+              <p class="value" id="locationLabel">Forsyth Park & the Historic District</p>
+            </div>
+          </div>
+          <p class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</p>
+        </div>
+      </div>
+
+      <div class="overlay ui-right">
+        <div class="controls-card">
+          <p class="controls-title">Atmosphere</p>
+          <button class="mode-btn active" data-mode="golden" id="btnGolden">
+            <span class="btn-icon">☀</span>
+            <span class="btn-text">
+              <strong>Golden Hour</strong>
+              <small>Warm afternoon glow</small>
+            </span>
+          </button>
+          <button class="mode-btn" data-mode="night" id="btnNight">
+            <span class="btn-icon">☾</span>
+            <span class="btn-text">
+              <strong>Evening</strong>
+              <small>Lanterns & lit windows</small>
+            </span>
+          </button>
+          <div class="divider"></div>
+          <div class="mini-stats">
+            <div class="stat"><span class="stat-num" id="statPeople">0</span><span class="stat-label">locals strolling</span></div>
+            <div class="stat"><span class="stat-num" id="statVehicles">0</span><span class="stat-label">vehicles moving</span></div>
+          </div>
+          <div class="divider"></div>
+          <p class="controls-title views-title">Views · keys 1–4</p>
+          <div class="view-grid">
+            <button class="view-btn" data-view="overview">Overview</button>
+            <button class="view-btn" data-view="park">Forsyth Park</button>
+            <button class="view-btn" data-view="river">River Street</button>
+            <button class="view-btn" data-view="district">District</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay ui-bottom">
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="--c:#7a9a6a"></span>Forsyth Park</span>
+          <span class="legend-item"><span class="swatch" style="--c:#c9a87c"></span>Historic District</span>
+          <span class="legend-item"><span class="swatch" style="--c:#8ab5c9"></span>Savannah River</span>
+          <span class="legend-item"><span class="swatch" style="--c:#b8846a"></span>River Street</span>
+        </div>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-inner">
+          <p class="loading-eyebrow">The Miniature American City</p>
+          <h2>Savannah</h2>
+          <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
+          <p class="loading-text" id="loadingText">Planting the live oaks...</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

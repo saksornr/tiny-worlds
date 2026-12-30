@@ -1,0 +1,8 @@
+html, body { margin: 0; padding: 0; overflow: hidden; height: 100%; background: #0b1020; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+#ui { position: fixed; top: 14px; left: 18px; color: #fff; pointer-events: none; z-index: 10; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+#title { font-size: 26px; margin: 0; letter-spacing: 1px; }
+#subtitle { font-size: 14px; margin: 4px 0 0; opacity: .9; }
+#hints { font-size: 12px; margin-top: 6px; opacity: .75; }
+#controls { position: fixed; bottom: 16px; left: 18px; pointer-events: auto; display: flex; gap: 8px; }
+#controls button { pointer-events: auto; background: rgba(20,26,44,.72); color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; backdrop-filter: blur(4px); }
+#controls button:hover { background: rgba(40,52,80,.85); }

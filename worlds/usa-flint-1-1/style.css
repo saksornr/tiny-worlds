@@ -1,0 +1,15 @@
+html, body { margin:0; height:100%; overflow:hidden; background:#1a1030; font-family: Georgia, 'Times New Roman', serif; }
+#ui {
+  position: fixed; top: 14px; left: 16px; color: #f5e9d0;
+  background: rgba(20, 12, 34, 0.55); padding: 12px 18px; border-radius: 12px;
+  pointer-events: none; user-select: none; text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+#ui h1 { font-size: 22px; margin: 0; letter-spacing: .5px; }
+#ui .sub { margin: 2px 0 0; font-size: 14px; font-style: italic; opacity: .9; }
+#ui .hint { margin-top: 6px; font-size: 12px; opacity: .75; }
+#ui button {
+  position: absolute; bottom: 16px; right: 16px; pointer-events: auto;
+  font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px;
+  background: rgba(255, 214, 150, .18); color: #ffe9c4; border: 1px solid rgba(255, 220, 180, .5); cursor: pointer;
+}
+#ui button:hover { background: rgba(255, 214, 150, .32); }

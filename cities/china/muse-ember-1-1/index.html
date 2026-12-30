@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重庆 · The Miniature Chinese City — Chongqing</title>
+</head>
+<body>
+  <div id="scene"></div>
+  <div id="vignette"></div>
+
+  <header class="hud hud-title">
+    <div class="title-zh">重庆</div>
+    <div class="title-main">
+      <h1>CHONGQING</h1>
+      <p class="subtitle">山城 · 雾都 · 桥都 — The Miniature Mountain City</p>
+      <p class="subline">两江交汇处，洪崖洞的灯火与轻轨穿楼的奇观，都缩在这一方小小的天地里。</p>
+    </div>
+  </header>
+
+  <div class="hud hud-compass" title="North">
+    <div id="compassNeedle">N ↑</div>
+  </div>
+
+  <nav class="hud hud-controls" aria-label="Scene controls">
+    <div class="control-group" role="group" aria-label="Time of day">
+      <button class="btn preset" data-preset="morning">晨雾<span>Morning Mist</span></button>
+      <button class="btn preset active" data-preset="golden">黄昏<span>Golden Hour</span></button>
+      <button class="btn preset" data-preset="night">夜霓虹<span>Neon Night</span></button>
+    </div>
+    <div class="control-sep"></div>
+    <button class="btn toggle active" id="btnLabels">标签 Labels</button>
+    <button class="btn toggle active" id="btnOrbit">环游 Auto-orbit</button>
+    <button class="btn toggle active" id="btnMist">云雾 Mist</button>
+    <button class="btn" id="btnReset">复位 Reset view</button>
+  </nav>
+
+  <div class="hud hud-hint">拖拽旋转 · 滚轮缩放 · 点击地标打卡<br/>Drag to orbit · Scroll to zoom · Click a landmark</div>
+
+  <aside id="infoCard" class="hud-info">
+    <button id="btnInfoClose" aria-label="Close">×</button>
+    <div id="infoTag" class="info-tag">欢迎来到山城</div>
+    <h2><span id="infoZh">重庆</span> <span id="infoEn">Chongqing</span></h2>
+    <p id="infoDesc">一座建在陡峭山坡上的城市：嘉陵江与长江在此交汇，索道横跨江面，轻轨穿楼而过。点击任意地标，镜头将带你飞过去。</p>
+    <p id="infoFact" class="info-fact">小贴士：切换到「夜霓虹」，整座小城会亮起来——桥上灯带、洪崖洞的吊脚楼、江面游船，一起发光。</p>
+  </aside>
+
+  <div id="labels"></div>
+
+  <div class="hud-scale">Miniature diorama · 纯代码程序化生成 · No external assets</div>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-zh">重庆</div>
+      <div class="loader-bar"><span></span></div>
+      <p>正在砌山、引江、点灯……</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Miniature American City — Savannah, Georgia</title>
+    <meta name="description" content="An interactive 3D miniature diorama of Savannah, Georgia — moss-draped oaks, historic squares, riverfront charm, and tiny lives in motion." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="./assets/index-DAjOr9cp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BiJlJBE4.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="c"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="title-card">
+          <p class="eyebrow">The Miniature American City</p>
+          <h1><span class="city">Savannah</span><span class="state">Georgia</span></h1>
+          <p class="tagline">A tiny living diorama of moss, brick, riverlight &amp; slow southern charm</p>
+          <button id="enterBtn" class="enter-btn" aria-label="Enter the miniature city">
+            <span>Step inside</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+        <p class="hint">Drag to orbit &middot; Scroll to zoom &middot; Right-drag to pan</p>
+      </div>
+
+      <div class="hud" id="hud">
+        <div class="hud-brand">
+          <span class="hud-eyebrow">The Miniature American City</span>
+          <span class="hud-city">Savannah, <em>Georgia</em></span>
+        </div>
+        <div class="hud-controls">
+          <button class="chip" id="btnDay" aria-pressed="true" title="Toggle day / golden hour / night">
+            <span class="chip-dot" id="timeDot"></span>
+            <span id="timeLabel">Golden Hour</span>
+          </button>
+          <button class="chip" id="btnTour" aria-pressed="false" title="Toggle cinematic tour">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+            <span id="tourLabel">Cinematic tour</span>
+          </button>
+          <button class="chip" id="btnInfo" aria-pressed="false" title="Show city notes">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v.01M12 11v6"/></svg>
+            <span>City notes</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="info-panel" id="infoPanel" aria-hidden="true">
+        <div class="info-inner">
+          <p class="info-kicker">A love letter in miniature</p>
+          <h2>Savannah, Georgia</h2>
+          <p class="info-body">
+            Founded in 1733 on the bluff above the Savannah River, this is a city of 
+            <span class="hl">live oaks draped in Spanish moss</span>, 
+            <span class="hl">cobblestone riverfront warehouses</span>, 
+            and a famous grid of <span class="hl">leafy public squares</span>. 
+            Look for the gold-domed City Hall, the Forsyth Park fountain, the riverfront 
+            streetcar gliding along the tracks, a paddlewheeler at the quay, and the 
+            cable-stayed Talmadge Memorial Bridge stretching across the horizon. 
+            The tiny locals? They're just enjoying the slow southern evening.
+          </p>
+          <div class="legend">
+            <span><i style="--c:#d4a853"></i>City Hall dome</span>
+            <span><i style="--c:#7fb5a2"></i>Forsyth fountain</span>
+            <span><i style="--c:#8fb06a"></i>Mossy squares</span>
+            <span><i style="--c:#d98e7a"></i>River Street</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-inner">
+          <div class="loading-ring"></div>
+          <p>Building the miniature...</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "miniature-american-city",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "^0.180.0"
+  }
+}

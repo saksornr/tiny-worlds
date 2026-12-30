@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Miniature Chinese City — Guilin</title>
+    <meta name="description" content="An interactive 3D miniature diorama of Guilin, Guangxi, China." />
+    <script type="module" crossorigin src="./assets/index-BLCFuQjN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-GfINwV3P.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="c"></canvas>
+      <div class="overlay">
+        <div class="title-card">
+          <p class="eyebrow">The Miniature Chinese City</p>
+          <h1><span class="cn">桂林</span> <span class="en">Guilin</span></h1>
+          <p class="tagline">A tiny Guilin riverside world, where karst peaks, osmanthus, and the Li River meet.</p>
+        </div>
+        <div class="hint">
+          <span class="dot"></span>
+          Drag to orbit · Scroll to zoom · Right-drag to pan
+        </div>
+      </div>
+      <div class="controls">
+        <button id="btn-time" class="btn" aria-label="Toggle time of day" title="Toggle day / golden hour / night">
+          <span class="btn-icon" id="time-icon">☀️</span>
+          <span class="btn-label" id="time-label">Day</span>
+        </button>
+        <button id="btn-views" class="btn" aria-label="Cycle camera view" title="Cycle scenic views">
+          <span class="btn-icon">◎</span>
+          <span class="btn-label">View</span>
+        </button>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="swatch" style="--c:#7fb069"></span>Karst peaks & bamboo</div>
+        <div class="legend-item"><span class="swatch" style="--c:#6db3d8"></span>Li River (漓江)</div>
+        <div class="legend-item"><span class="swatch" style="--c:#e8a86d"></span>West Street & old town</div>
+      </div>
+    </div>
+  </body>
+</html>

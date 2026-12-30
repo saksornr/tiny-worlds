@@ -1,0 +1,193 @@
+/* Subsetted CJK webfonts (only the characters used by this piece) — guarantees
+   Chinese renders identically on any machine, online or off. */
+@font-face {
+  font-family: "MiniCJK Sans"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("./assets/noto-sans-sc-500.ttf") format("truetype");
+}
+@font-face {
+  font-family: "MiniCJK Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("./assets/noto-sans-sc-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: "MiniCJK Serif"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("./assets/noto-serif-sc-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: "MiniCJK Serif"; font-style: normal; font-weight: 900; font-display: swap;
+  src: url("./assets/noto-serif-sc-900.ttf") format("truetype");
+}
+
+:root {
+  --ink: #10131f;
+  --panel: rgba(14, 16, 28, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.16);
+  --gold: #e8b04b;
+  --gold-soft: #f2cd85;
+  --red: #e4573d;
+  --text: #f4ead8;
+  --text-dim: rgba(244, 234, 216, 0.72);
+  --serif: "MiniCJK Serif", "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  --sans: "MiniCJK Sans", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #1a1e30; color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#scene { position: fixed; inset: 0; }
+#scene canvas { display: block; }
+
+#vignette {
+  position: fixed; inset: 0; pointer-events: none; z-index: 3;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(8, 8, 18, 0.28) 100%),
+    linear-gradient(to bottom, rgba(8,8,18,0.18), transparent 18%, transparent 82%, rgba(8,8,18,0.22));
+}
+
+.hud { position: fixed; z-index: 10; }
+
+/* ---------- Title ---------- */
+.hud-title {
+  top: 22px; left: 26px; display: flex; gap: 16px; align-items: flex-start;
+  pointer-events: none; max-width: 460px;
+}
+.title-zh {
+  font-family: var(--serif); font-size: 64px; line-height: 1; font-weight: 700;
+  color: var(--gold-soft); letter-spacing: 0.08em;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.45), 0 0 1px rgba(0,0,0,0.6);
+  writing-mode: vertical-rl;
+  padding: 6px 2px; border-left: 2px solid rgba(232,176,75,0.55);
+}
+.title-main h1 {
+  font-family: var(--serif); font-size: 30px; letter-spacing: 0.34em; font-weight: 700;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.5);
+}
+.subtitle { margin-top: 6px; font-size: 13px; letter-spacing: 0.12em; color: var(--gold-soft); text-shadow: 0 1px 8px rgba(0,0,0,0.55); }
+.subline { margin-top: 7px; font-size: 12.5px; line-height: 1.65; color: var(--text-dim); text-shadow: 0 1px 8px rgba(0,0,0,0.55); max-width: 340px; }
+
+/* ---------- Compass ---------- */
+.hud-compass {
+  top: 24px; right: 26px; width: 58px; height: 58px; border-radius: 50%;
+  background: var(--panel); border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  display: grid; place-items: center; pointer-events: none;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+#compassNeedle {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-soft);
+  transform-origin: 50% 50%; will-change: transform; text-align: center;
+}
+
+/* ---------- Controls ---------- */
+.hud-controls {
+  left: 50%; bottom: 20px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  background: var(--panel); border: 1px solid var(--panel-border); border-radius: 16px;
+  padding: 10px 12px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 14px 44px rgba(0,0,0,0.42); max-width: calc(100vw - 24px);
+}
+.control-group { display: flex; gap: 6px; }
+.control-sep { width: 1px; height: 30px; background: rgba(255,255,255,0.15); margin: 0 2px; }
+.btn {
+  appearance: none; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+  color: var(--text); font-family: var(--sans); font-size: 13px; font-weight: 600;
+  padding: 8px 13px; border-radius: 10px; cursor: pointer; line-height: 1.25;
+  transition: all 0.18s ease; white-space: nowrap;
+}
+.btn span { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: 0.06em; opacity: 0.65; text-transform: uppercase; }
+.btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+.btn.active { background: linear-gradient(160deg, #d99a36, #b97a1e); border-color: rgba(255,220,150,0.6); color: #1d1503; box-shadow: 0 4px 16px rgba(217,154,54,0.35); }
+.btn.active span { opacity: 0.75; }
+.btn.toggle:not(.active) { opacity: 0.55; }
+
+/* ---------- Hint / scale ---------- */
+.hud-hint {
+  right: 26px; bottom: 96px; text-align: right; font-size: 11.5px; line-height: 1.7;
+  color: var(--text-dim); pointer-events: none; text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+}
+.hud-scale {
+  position: fixed; left: 26px; bottom: 96px; z-index: 10; font-size: 11px;
+  letter-spacing: 0.06em; color: rgba(244,234,216,0.5); pointer-events: none;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+}
+
+/* ---------- Info card ---------- */
+.hud-info {
+  position: fixed; left: 26px; bottom: 96px; z-index: 11; width: 330px; max-width: calc(100vw - 52px);
+  background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px;
+  padding: 20px 22px 18px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.hud-info.hidden-card { opacity: 0; transform: translateY(14px); pointer-events: none; }
+#btnInfoClose {
+  position: absolute; top: 10px; right: 12px; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: var(--text);
+  font-size: 16px; line-height: 1; cursor: pointer;
+}
+#btnInfoClose:hover { background: rgba(255,255,255,0.16); }
+.info-tag {
+  display: inline-block; font-size: 11px; letter-spacing: 0.18em; color: #1d1503; font-weight: 700;
+  background: linear-gradient(160deg, var(--gold-soft), var(--gold)); border-radius: 999px; padding: 3px 11px; margin-bottom: 10px;
+}
+.hud-info h2 { font-family: var(--serif); font-size: 24px; letter-spacing: 0.06em; margin-bottom: 9px; }
+.hud-info h2 #infoEn { font-size: 14px; letter-spacing: 0.16em; color: var(--gold-soft); font-family: var(--sans); font-weight: 600; margin-left: 6px; }
+.hud-info p { font-size: 13px; line-height: 1.75; color: var(--text-dim); }
+.hud-info .info-fact {
+  margin-top: 11px; padding-top: 11px; border-top: 1px dashed rgba(255,255,255,0.18);
+  font-size: 12.5px; color: var(--gold-soft);
+}
+
+/* ---------- Projected labels ---------- */
+#labels { position: fixed; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+.label3d {
+  position: absolute; transform: translate(-50%, -130%); pointer-events: auto; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 0; user-select: none;
+  transition: opacity 0.3s ease; will-change: left, top;
+}
+.label3d .pill {
+  background: rgba(12, 14, 26, 0.78); border: 1px solid rgba(255, 209, 128, 0.45);
+  border-radius: 999px; padding: 4px 11px 5px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--text); white-space: nowrap; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4); transition: all 0.18s ease;
+}
+.label3d .pill small { display: block; text-align: center; font-size: 8.5px; letter-spacing: 0.14em; opacity: 0.62; text-transform: uppercase; font-weight: 500; }
+.label3d:hover .pill { background: rgba(217,154,54,0.92); color: #1d1503; border-color: rgba(255,225,160,0.9); }
+.label3d .stem { width: 1px; height: 14px; background: linear-gradient(to bottom, rgba(255,209,128,0.7), rgba(255,209,128,0.15)); }
+.label3d .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 0 10px rgba(232,176,75,0.8); }
+
+/* ---------- Loader ---------- */
+#loader {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+  background: linear-gradient(170deg, #232a4a 0%, #191d33 55%, #12141f 100%);
+  transition: opacity 0.9s ease;
+}
+#loader.done { opacity: 0; pointer-events: none; }
+.loader-inner { text-align: center; }
+.loader-zh { font-family: var(--serif); font-size: 72px; font-weight: 700; color: var(--gold-soft); letter-spacing: 0.14em; text-indent: 0.14em; animation: breathe 1.8s ease-in-out infinite; }
+.loader-bar { width: 210px; height: 3px; margin: 22px auto 14px; background: rgba(255,255,255,0.14); border-radius: 3px; overflow: hidden; }
+.loader-bar span { display: block; height: 100%; width: 40%; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--red)); animation: slide 1.2s ease-in-out infinite; }
+#loader p { font-size: 13px; letter-spacing: 0.22em; color: var(--text-dim); }
+@keyframes breathe { 0%,100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(280%); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .hud-title { top: 14px; left: 14px; max-width: calc(100vw - 90px); }
+  .title-zh { font-size: 40px; }
+  .title-main h1 { font-size: 20px; letter-spacing: 0.24em; }
+  .subtitle { font-size: 11px; }
+  .subline { display: none; }
+  .hud-compass { top: 14px; right: 14px; width: 46px; height: 46px; }
+  .hud-hint, .hud-scale { display: none; }
+  .hud-info { left: 12px; bottom: 132px; width: 300px; padding: 16px 18px 14px; }
+  .hud-info h2 { font-size: 20px; }
+  .hud-controls { bottom: 12px; padding: 8px 10px; gap: 6px; }
+  .btn { font-size: 12px; padding: 7px 10px; }
+  .control-sep { display: none; }
+}

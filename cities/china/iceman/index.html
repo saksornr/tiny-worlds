@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Miniature Chinese City — Lijiang 丽江</title>
+    <meta name="description" content="A living miniature diorama of Lijiang Old Town, Yunnan, China. Explore canals, Naxi houses, lanterns, and daily life in an interactive 3D world." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="c"></canvas>
+
+      <div class="overlay top-left">
+        <div class="badge">
+          <span class="badge-eyebrow">The Miniature Chinese City</span>
+          <h1 class="title">
+            <span class="title-cn">丽江</span>
+            <span class="title-en">Lijiang</span>
+          </h1>
+          <p class="subtitle">Old Town &bull; Yunnan, China</p>
+        </div>
+      </div>
+
+      <div class="overlay top-right">
+        <div class="panel">
+          <button id="btn-time" class="btn" aria-label="Toggle time of day" title="Toggle day / golden hour / night">
+            <span class="btn-icon" id="time-icon">☀️</span>
+            <span class="btn-label" id="time-label">Daylight</span>
+          </button>
+          <button id="btn-tour" class="btn" aria-label="Toggle camera tour" title="Toggle gentle camera tour">
+            <span class="btn-icon">🎞️</span>
+            <span class="btn-label" id="tour-label">Tour: Off</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overlay bottom-left">
+        <div class="legend">
+          <div class="legend-title">A tiny living diorama</div>
+          <ul>
+            <li><span class="dot" style="--c:#7ec8e3"></span>Canals of Dayan Old Town</li>
+            <li><span class="dot" style="--c:#e8a0a0"></span>Naxi wooden houses &amp; lanterns</li>
+            <li><span class="dot" style="--c:#b7d88a"></span>Jade Dragon Snow Mountain</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="overlay bottom-right">
+        <div class="hint">
+          <span class="hint-desktop">Drag to orbit &bull; Scroll to zoom &bull; Right-drag to pan</span>
+          <span class="hint-mobile">Drag to orbit &bull; Pinch to zoom &bull; Two-finger pan</span>
+        </div>
+      </div>
+
+      <div class="overlay center-bottom">
+        <div class="caption" id="caption">
+          <span class="caption-icon">✦</span>
+          <span id="caption-text">Morning light over the canals of Dayan Ancient Town</span>
+        </div>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="loading-inner">
+          <div class="loading-mark">丽江</div>
+          <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+          <div class="loading-text" id="loading-text">Building the miniature...</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

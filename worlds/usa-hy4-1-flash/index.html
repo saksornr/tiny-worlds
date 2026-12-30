@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Orleans — The Miniature American City</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='50' font-size='50'>✿</text></svg>" />
+    <script type="module" crossorigin src="./assets/index-DuMMhHcn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-d3HcvaYj.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="loading">
+      <div class="loading-fleur">✿</div>
+      <div class="loading-title">NEW ORLEANS</div>
+      <div class="loading-sub">Building the miniature French Quarter…</div>
+    </div>
+
+    <header class="title-card">
+      <div class="fleur">✿</div>
+      <div class="title-text">
+        <div class="eyebrow">THE MINIATURE AMERICAN CITY</div>
+        <h1>New Orleans</h1>
+        <div class="subtitle">French Quarter &amp; the Mississippi · Louisiana</div>
+      </div>
+    </header>
+
+    <aside class="panel" id="panel">
+      <div class="panel-section">
+        <div class="panel-label">LIGHT &amp; MOOD</div>
+        <div class="mood-row" id="mood-row">
+          <button data-mood="golden" class="active">Golden Hour</button>
+          <button data-mood="day">Daylight</button>
+          <button data-mood="blue">Blue Hour</button>
+          <button data-mood="night">Night</button>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-label">VIEWPOINTS</div>
+        <div class="view-row" id="view-row">
+          <button data-view="overview" class="active">Overview</button>
+          <button data-view="square">Jackson Sq.</button>
+          <button data-view="river">The River</button>
+          <button data-view="street">Street Level</button>
+        </div>
+      </div>
+      <div class="panel-section toggles">
+        <label><input type="checkbox" id="orbit-toggle" /> <span>Auto-orbit</span></label>
+        <label><input type="checkbox" id="labels-toggle" checked /> <span>Landmark pins</span></label>
+      </div>
+      <div class="hint">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
+    </aside>
+
+    <div id="pins"></div>
+
+    <div class="footer-note">
+      <span class="dot"></span> Living diorama · click a mood or viewpoint · watch for the steamboat, streetcars &amp; brass band
+    </div>
+
+  </body>
+</html>
